@@ -1,9 +1,14 @@
-import type { CV, CVVariant, VariantId } from './types';
+import type { CV, CVVariant, ExperienceEntry, ProjectEntry, VariantId } from './types';
+
+// Every number and client description below was checked against commit history or a primary
+// document before it went in. Client names under NDA are replaced with a description of the
+// client. Keep it that way when editing: a precise modest claim beats a vague grand one.
+// Each variant must still print on two A4 pages, so adding a line means cutting one.
 
 // ─── Shared data ───────────────────────────────────────────────
 
 const contact: CV['contact'] = {
-  location: 'Klaipeda, Lithuania',
+  location: 'Klaipėda, Lithuania',
   email: 'hello@simaszurauskas.com',
   phone: '+370 666 97781',
   websiteLabel: 'simaszurauskas.com',
@@ -15,107 +20,148 @@ const contact: CV['contact'] = {
 };
 
 const languages: CV['languages'] = [
-  { name: 'English', level: 'Fluent' },
-  { name: 'Lithuanian', level: 'Native' },
+  { name: 'English', level: 'fluent' },
+  { name: 'Lithuanian', level: 'native' },
 ];
 
 const education: CV['education'] = [
   {
-    title: 'Turing College — AI Engineering',
-    meta: '2025 · LLMs, RAG, Agents',
+    title: 'Turing College, AI Engineering',
+    meta: '2025 · 200+ hours · LLMs, RAG, agents',
   },
 ];
 
 const skills: CV['skills'] = [
-  { category: 'AI & LLM', items: ['LangGraph', 'LangChain', 'OpenAI & Anthropic APIs', 'RAG Pipelines', 'Multi-Agent Systems', 'Evals & Cost Metering'] },
-  { category: 'AI Enablement', items: ['AI Dev Policies', 'Team Agent Workflows', 'Standards & Audits'] },
-  { category: 'Frontend', items: ['TypeScript', 'React', 'Next.js', 'styled-components'] },
-  { category: 'Mobile', items: ['React Native', 'Expo'] },
-  { category: 'Backend', items: ['Node.js', 'GraphQL', 'MongoDB', 'Socket.IO', 'Stripe'] },
-  { category: 'Infrastructure', items: ['AWS (S3, EC2)', 'Docker', 'CI/CD', 'Vercel'] },
+  { category: 'AI & LLM', items: ['LangGraph', 'LangChain', 'Anthropic & OpenAI APIs', 'RAG (Pinecone)', 'evals', 'cost metering'] },
+  {
+    category: 'Agent engineering',
+    items: ['Claude Code', 'Codex', 'MCP', 'agent skills', 'multi-agent orchestration', 'review workflows'],
+  },
+  {
+    category: 'Web & mobile',
+    items: ['TypeScript', 'React', 'Next.js', 'Apollo GraphQL', 'React Native', 'Expo', 'Kotlin for Android modules'],
+  },
+  { category: 'Backend', items: ['Node.js', 'Express', 'MongoDB', 'REST & OpenAPI', 'Socket.IO', 'Stripe'] },
+  {
+    category: 'Infrastructure & testing',
+    items: ['AWS (S3, EC2, ECS Fargate)', 'Docker', 'GitHub Actions', 'Vercel', 'Vitest', 'Cypress'],
+  },
 ];
 
 // ─── Experience entries ────────────────────────────────────────
 
-const radicalSenior = (points: string[]) => ({
+// The Radical title changed from Full-Stack Developer to Tech Lead & AI Engineer in 2026.
+// To show the month, set this to e.g. 'Sep 2026'.
+const RADICAL_TITLE_CHANGE = '2026';
+const RADICAL = 'Radical Company · UK · Remote · Full-time';
+
+const radicalLead = (points: string[]): ExperienceEntry => ({
   role: 'Tech Lead & AI Engineer',
-  date: '2023 — Present',
-  company: 'Radical Company · UK · Remote · Full-time',
+  date: `${RADICAL_TITLE_CHANGE} – Present`,
+  company: RADICAL,
   points,
 });
 
-const radicalJunior = (points: string[]) => ({
+const radicalDev = (points: string[]): ExperienceEntry => ({
   role: 'Full-Stack Developer',
-  date: 'Mar 2021 — 2023',
-  company: 'Radical Company · UK · Remote · Full-time',
+  date: `Mar 2021 – ${RADICAL_TITLE_CHANGE}`,
+  company: RADICAL,
   points,
 });
 
-const frontIT = (points: string[]) => ({
+const frontIT = (points: string[]): ExperienceEntry => ({
   role: 'Mobile Engineer',
-  date: 'Apr 2025 — Present',
+  date: 'Apr 2025 – Jul 2026',
   company: 'FrontIT · Lithuania · Remote · Part-time',
   points,
 });
 
-const freelance = (points: string[]) => ({
+const freelance = (points: string[]): ExperienceEntry => ({
   role: 'Freelance Engineer',
-  date: '2023 — Present',
+  date: '2023 – Present',
   company: 'Independent',
   points,
 });
 
-// ─── Projects pool ─────────────────────────────────────────────
+// ─── Bullet pool ───────────────────────────────────────────────
+// Written once and picked per variant, so the same fact never reads two ways.
 
-const striveLearning: CV['projects'][number] = {
-  name: 'Strive Learning',
+const lead = {
+  scope: 'Technical lead on client projects: architecture, code review, releases. Still in the code most days.',
+  policy:
+    'Wrote the company’s AI development policy, in force since August 2026: which AI tools and data are allowed, an approved plan before an agent writes code, a human review before anything merges, and engineering standards tied to OWASP ASVS and NIST.',
+  audit:
+    'Ran a multi-agent audit of a 266-file client codebase against those standards. Every Critical finding had to survive an independent second check before it was reported, which cut four Criticals to one.',
+  aiVideo:
+    'Sole engineer on a seasonal consumer AI video app, rebuilt this year across four repositories in about two months: multi-provider video generation, a job queue safe to run on several instances, and a migration of nearly 60,000 records from Firebase and Postgres to MongoDB.',
+};
+
+const dev = {
+  cyber:
+    'On the same cyber-risk SaaS since 2021 and its main engineer since late 2023, merging most of what ships. The frontend is 140,000 lines of TypeScript (React, Apollo GraphQL) with Cypress end-to-end tests.',
+  reports:
+    'Built its report service: a one-shot AWS Fargate task that turns one page schema into PDF, PowerPoint and Word board reports, rendering charts server-side with no headless browser in the container.',
+  clients:
+    'Since 2022, lead or sole engineer on other client builds, including a working-capital tool for a FTSE 100 bank and a claims portal for a Lloyd’s of London insurer.',
+  storybook:
+    'Shipped client LLM products from 2025, including a storybook generator that repaints a child’s toy from a photo into one reference character and keeps it consistent on every illustrated page.',
+};
+
+const fleet = {
+  team: 'Largest contributor in a three-engineer team on the Android driver app of an EU truck logistics platform: 137 tickets and 23 releases in 16 months, plus both native Kotlin modules (HERE Maps navigation, background GPS).',
+  gps: 'Traced an 18-hour gap in a driver’s GPS data to a tracking service that could not recover after Android restarted it, moved buffering and recovery into native code, and verified the fix on the tablets drivers use.',
+};
+
+const solo = {
+  construction:
+    'Sole engineer since 2023 on a construction company’s project management platform: separate views for site managers, contractors and office staff, payment-cycle tracking, bonus calculation and live updates over Socket.IO.',
+  ownership: 'I work directly with the owner on what gets built next, and handle releases and support myself.',
+};
+
+// ─── Own product ───────────────────────────────────────────────
+
+const strive: ProjectEntry = {
+  name: 'Strive',
   meta: 'Founder · EdTech',
+  linkLabel: 'strive-learning.com',
+  linkUrl: 'https://www.strive-learning.com',
   description:
-    'AI learning platform where LangGraph agents generate complete courses on demand — roadmap, lessons, quizzes, narration. Every generation is metered in microcents against its measured per-provider cost, so pricing holds through model migrations. Credits sold via Stripe. Built end-to-end: Next.js, MongoDB. Sole owner of product, engineering, and infrastructure.',
-  featured: true,
+    'AI course platform. A learner describes a goal or uploads material, and LangGraph agents plan the course and write each lesson with quizzes, recall cards and optional narration. Credits are sold through Stripe and every generation is billed against its measured provider cost. When a model upgrade raised token costs by about a third, I held the learner price and took it out of margin. Built and run alone, with around 1,700 API tests.',
 };
 
-const withinly: CV['projects'][number] = {
-  name: 'Withinly',
-  meta: 'Tech Lead · HealthTech',
+// ─── Agent systems ─────────────────────────────────────────────
+// My own skills for Claude Code and Codex (~/dev/ai/SKILLS). Only the ones that are mine to show.
+
+const engRulebook: ProjectEntry = {
+  name: 'eng-rulebook',
+  meta: 'Standards & audits',
   description:
-    'Mental wellness application featuring a RAG-powered companion chat grounded in psychology literature, four personality assessments, and AI-generated psychological portraits. Built with a co-founder engineer. Owned architecture decisions, infrastructure setup, and the full AI integration layer.',
+    'Engineering standards for coding agents, 23 guides from security to AI features. Agents load the relevant checks before writing. In a full audit a fresh agent must confirm each serious finding before it is reported.',
 };
 
-const circleOfTrust: CV['projects'][number] = {
-  name: 'Circle of Trust',
-  meta: 'Mobile Lead · Social',
+const blueprint: ProjectEntry = {
+  name: 'blueprint',
+  meta: 'Product definition',
   description:
-    'Professional networking app built on trust-based recommendations — users vouch for connections, growing the network through verified relationships. Built cross-platform iOS and Android apps in React Native with QR-based in-person connections, Branch.io deep linking, and a GraphQL API.',
+    'Turns notes and client documents into a product spec before any code exists. It never guesses: a sentence traces to a source or becomes an open question. Parallel reviewer agents attack each draft through five adversarial lenses.',
 };
 
-const ukTaxAdviser: CV['projects'][number] = {
-  name: 'WiseMind AI',
-  meta: 'AI Engineer · FinTech',
+const ameriks: ProjectEntry = {
+  name: 'ameriks',
+  meta: 'Delivery orchestration',
   description:
-    'Tax consultation platform with a LangGraph-powered advisory agent. Users upload financial documents; the agent interprets them and provides step-by-step tax guidance. Built the multi-step onboarding flow and document processing pipeline. Next.js, Node.js, MongoDB.',
+    'Takes a product from spec and design system through build cycles. An orchestrator assigns tickets to builder agents on separate scopes, holds claims on shared repos, devices and databases, and accepts work only after checking its evidence. Runs four of my own products.',
 };
 
-const ppPlatform: CV['projects'][number] = {
-  name: 'PP Platform',
-  meta: 'Solo · Construction',
+const wikiSystem: ProjectEntry = {
+  name: 'wiki-system',
+  meta: 'Codebase maps',
   description:
-    'Project management system for a construction company with role-based views for site managers, contractors, and admin. Tracks payment cycles, calculates bonuses, and delivers real-time updates via Socket.IO. Solo-built: React, Node.js, AWS S3.',
+    'Builds a source-backed map of a codebase for agents to navigate by: where behaviour starts, how parts connect, what must change together. Installed in every Radical Company project workspace.',
 };
 
-const mcrPerks: CV['projects'][number] = {
-  name: "Manchester's Finest",
-  meta: 'Tech Lead · Lifestyle',
-  description:
-    'Local venue discovery app for Manchester with an AI-powered randomiser, favourites, and RevenueCat subscriptions. Sole engineer across all four repos. Managed App Store releases and integrated WordPress CMS for editorial content. React Native.',
-};
-
-const daraIntellitech: CV['projects'][number] = {
-  name: 'Dara Intellitech',
-  meta: 'Tech Lead · SaaS',
-  description:
-    'Document platform that restructures raw CVs into polished, agency-branded PDFs via a schema-locked LLM agent and a custom JSX-to-PDF rendering engine (headless Chromium). Chat-driven refinement until client-ready. Next.js, TypeScript.',
-};
+const systemsNote = 'My own skills for Claude Code and Codex. Each coordinates several agents and keeps review separate from authorship.';
+const systems = [engRulebook, blueprint, ameriks, wikiSystem];
 
 // ─── Variants ──────────────────────────────────────────────────
 
@@ -126,141 +172,63 @@ export const variants: CVVariant[] = [
   { id: 'contract', label: 'Contract' },
 ];
 
+const shared = { contact, skills, languages, education, projects: [strive], systemsNote, systems };
+
 export const cvVariants: Record<VariantId, CV> = {
   // ── General ────────────────────────────────────────────────
   general: {
-    header: {
-      name: 'Simas Žurauskas',
-      title: 'AI Engineer',
-    },
-    contact,
-    skills,
-    languages,
-    education,
+    ...shared,
+    header: { name: 'Simas Žurauskas', title: 'AI Engineer & Tech Lead' },
     summary:
-      'AI engineer with five years of production experience across web, mobile, and AI — now focused on LLM and agent systems in TypeScript. I build end-to-end: RAG pipelines, multi-agent orchestration with LangGraph, and the React/Next.js and Node.js layers around them. Shipped products across banking, insurance, cybersecurity, logistics, healthcare, and edtech.\n\nFounder of Strive, a live AI learning platform that meters every generation in microcents against its measured per-provider cost. And I treat agent output as untrusted — in a recent multi-agent codebase audit, independent verification revised down three of my four Critical findings before anything was reported.',
+      'AI engineer and tech lead with more than five years of production work in TypeScript: React and Next.js, React Native, Node.js. Since 2025 much of what I build runs on LLMs, with LangGraph for retrieval, agents and generation pipelines.\n\nAt Radical Company I lead delivery for UK clients in banking, insurance and cyber risk, and I wrote the AI development policy the team works under. I design my own multi-agent systems, where one agent’s work is checked by another before a person approves it, and I run Strive, an AI course platform I built alone.',
     experience: [
-      radicalSenior([
-        'Lead technical delivery across engineering teams — architecture decisions, CI/CD, code reviews, mentorship, and the company’s AI development policy and standards.',
-        'Delivered production AI systems: RAG chatbots for domain-specific Q&A, psychological assessment tools, and multi-agent workflows coordinating complex business processes.',
-        'Served clients in banking, cyber risk management, and insurance — translating complex domain requirements into reliable technical solutions.',
-      ]),
-      radicalJunior([
-        'Shipped web and mobile applications in React, Next.js, and React Native across multiple industries. Progressed from feature implementation to full project ownership including architecture and client communication.',
-        'Built real-time collaboration features, complex form flows, and data visualisation dashboards. Worked directly with founders and operations teams.',
-      ]),
-      frontIT([
-        'Building a fleet management mobile app with real-time vehicle tracking (HERE Maps), tachograph compliance, and driver workflow tools.',
-        'Engineered offline-first data sync and background location tracking for reliable operation in low-connectivity environments.',
-      ]),
-      freelance([
-        'End-to-end delivery for founders and small teams — requirements, architecture, development, deployment, and ongoing support.',
-        'Built a real-time collaboration platform for construction project management with live document sync and multi-user editing.',
-      ]),
+      radicalLead([lead.scope, lead.policy, lead.aiVideo]),
+      radicalDev([dev.cyber, dev.reports, dev.clients]),
+      freelance([solo.construction]),
+      frontIT([fleet.team, fleet.gps]),
     ],
-    projectsNote: 'Additional enterprise client work under NDA.',
-    projects: [striveLearning, withinly, ukTaxAdviser, ppPlatform],
   },
 
   // ── Freelance ──────────────────────────────────────────────
   freelance: {
-    header: {
-      name: 'Simas Žurauskas',
-      title: 'AI Engineer',
-    },
-    contact,
-    skills,
-    languages,
-    education,
+    ...shared,
+    header: { name: 'Simas Žurauskas', title: 'AI Engineer' },
     summary:
-      'AI and full-stack engineer who takes products from concept to production without needing a team of specialists. Five years, 25+ products across 10+ industries — web, mobile, and AI. Experienced in both building and leading: architecture decisions, hands-on development, deployment, and ongoing support.\n\nWork directly with founders and stakeholders on projects that need end-to-end ownership — AI features (RAG, agents), full-stack web apps, and cross-platform mobile apps. I also run Strive, my own AI SaaS, where every generation is metered against its real provider cost — I know what AI costs to run because I pay for mine.',
+      'I build web, mobile and AI products for founders and small teams, usually as the only engineer, from the first conversation through launch and support. More than five years and around 25 products in TypeScript: React and Next.js, React Native, Node.js, and LangGraph for the AI parts.\n\nI work with coding agents under multi-agent workflows I designed myself, each with a separate review step, which is how one engineer can cover web, mobile and backend properly. I also run my own AI product, Strive, so I know what AI features cost to run because I pay for mine.',
     experience: [
-      freelance([
-        'End-to-end delivery for founders and small companies — requirements, architecture, development, deployment, and ongoing support.',
-        'Built a real-time collaboration platform for construction project management with live document sync. Direct stakeholder collaboration, no intermediaries.',
-        'Clients range from solo founders to growing teams. Deliver full product builds, AI feature integration, and technical consulting.',
-      ]),
-      radicalSenior([
-        'Lead technical delivery on client teams — architecture decisions, CI/CD, code reviews, and mentoring.',
-        'Delivered production AI systems: RAG chatbots, document processing pipelines, assessment tools, and multi-agent workflows serving real users.',
-      ]),
-      radicalJunior([
-        'Shipped web and mobile apps across banking, insurance, and cybersecurity. Progressed from feature work to full project ownership.',
-        'Developed ability to translate business problems into technical solutions through direct engagement with founders and operations teams.',
-      ]),
-      frontIT([
-        'Fleet management mobile app — real-time vehicle tracking (HERE Maps), tachograph compliance, offline-first sync for low-connectivity environments.',
-      ]),
+      freelance([solo.construction, solo.ownership]),
+      radicalLead([lead.scope, lead.aiVideo]),
+      radicalDev([dev.clients, dev.storybook, dev.cyber]),
+      frontIT([fleet.team]),
     ],
-    projectsNote: 'Additional enterprise client work under NDA.',
-    projects: [striveLearning, ppPlatform, ukTaxAdviser, mcrPerks],
   },
 
   // ── Full-time ──────────────────────────────────────────────
   fulltime: {
-    header: {
-      name: 'Simas Žurauskas',
-      title: 'Senior AI Engineer',
-    },
-    contact,
-    skills,
-    languages,
-    education,
+    ...shared,
+    header: { name: 'Simas Žurauskas', title: 'AI Engineer & Tech Lead' },
     summary:
-      'AI engineer with five years building production software across web, mobile, and AI — now focused on LLM and agent systems in TypeScript. Led small engineering teams with combined architecture ownership, mentorship, and hands-on delivery. Operate across every layer of the stack without ramp-up.\n\nProduction AI experience covers RAG pipelines, LangGraph agents, and the unglamorous parts — cost metering, evals, and verifying that agent-written code is safe to ship. Favour working systems over clever abstractions.',
+      'AI engineer and tech lead with more than five years of production work in TypeScript. I lead delivery at Radical Company for UK clients in banking, insurance and cyber risk, and since 2025 much of what I ship runs on LLMs: retrieval, LangGraph agents, generated media.\n\nI care about the unglamorous parts: tests, cost metering, and making sure agent-written code is safe to merge. I wrote my company’s AI development policy, I design the multi-agent systems behind it, and one client platform has kept me for five years, the last three as its main engineer.',
     experience: [
-      radicalSenior([
-        'Lead technical delivery across engineering teams — architecture ownership, CI/CD pipelines, code reviews, and mentoring junior and mid-level developers.',
-        'Delivered production AI systems for banking, cyber-risk, and insurance clients: RAG chatbots, document processing, psychological assessment tools, and multi-agent coordination.',
-        'Lead the team’s adoption of AI-assisted development — authoring the company’s AI development policy: agent workflows, verified documentation, and standards anchored to OWASP ASVS and NIST. Ran a multi-agent codebase audit where independent verification revised down three of my own four Critical findings before reporting.',
-      ]),
-      radicalJunior([
-        'Delivered web and mobile apps in React, Next.js, and React Native. Progressed from feature implementation to full project ownership — architecture, client communication, sprint planning.',
-        'Built real-time collaboration features, complex multi-step forms, and data dashboards. Engaged directly with stakeholders on requirements.',
-      ]),
-      frontIT([
-        'Building a fleet management mobile app with real-time tracking (HERE Maps) and tachograph compliance for driver workflows.',
-        'Designed offline-first data sync architecture for reliable operation in low-connectivity environments.',
-      ]),
-      freelance([
-        'Direct client engagements including a real-time collaboration platform for construction project management. End-to-end delivery.',
-      ]),
+      radicalLead([lead.scope, lead.policy, lead.audit, lead.aiVideo]),
+      radicalDev([dev.cyber, dev.reports, dev.clients]),
+      freelance([solo.construction]),
+      frontIT([fleet.team, fleet.gps]),
     ],
-    projectsNote: 'Additional enterprise client work under NDA.',
-    projects: [striveLearning, withinly, daraIntellitech, circleOfTrust],
   },
 
   // ── Contract / B2B ─────────────────────────────────────────
   contract: {
-    header: {
-      name: 'Simas Žurauskas',
-      title: 'AI Engineer',
-    },
-    contact,
-    skills,
-    languages,
-    education,
+    ...shared,
+    header: { name: 'Simas Žurauskas', title: 'AI Engineer' },
     summary:
-      'Five years delivering production software across web, mobile, and AI — banking, insurance, cybersecurity, logistics, healthcare, edtech, construction, fintech. I pick up domain context fast, and work equally well embedded in a client team or as a sole engineer.\n\nTypeScript end-to-end: React/Next.js, Node.js, React Native, and LLM/agent systems via LangGraph (RAG, multi-agent workflows, document intelligence). I verify what agents write before it ships — in a recent multi-agent codebase audit, independent verification revised down three of my own four Critical findings before anything was reported.',
+      'More than five years of production software for UK and EU clients in banking, insurance, cyber risk, logistics and consumer apps, leading inside a client’s team or as the only engineer. TypeScript throughout: React, Next.js, React Native, Node.js, and LangGraph for LLM features.\n\nI pick up a domain quickly and I stay: one cyber-risk platform has kept me for five years. Where agents write the code, it gets checked before it ships. I design the multi-agent workflows I use, each with an independent review step, and I wrote the review and audit rules my current company works under.',
     experience: [
-      radicalSenior([
-        'Technical lead on client projects across banking, cyber risk, and insurance — owning architecture, CI/CD, code quality, delivery timelines, and the company’s AI development standards.',
-        'Delivered production AI systems: RAG chatbots for domain-specific Q&A, document processing pipelines, assessment tools, and multi-agent workflows.',
-        "Rapid context-switching between domains, adapting to each client's regulatory, technical, and organisational constraints.",
-      ]),
-      radicalJunior([
-        'Built web and mobile applications across multiple client engagements. Progressed from individual contributor to architecture ownership and client-facing communication.',
-        'Delivered real-time features, complex data flows, and cross-platform mobile apps. Consistent delivery against timelines.',
-      ]),
-      frontIT([
-        'Fleet management mobile app — real-time vehicle tracking (HERE Maps), offline-first sync, tachograph compliance. Rapid domain ramp-up and delivery.',
-      ]),
-      freelance([
-        'Direct client engagements from requirements through deployment. Built a real-time construction project management platform as sole engineer.',
-      ]),
+      radicalLead([lead.scope, lead.policy, lead.audit, lead.aiVideo]),
+      radicalDev([dev.cyber, dev.reports, dev.clients]),
+      freelance([solo.construction]),
+      frontIT([fleet.team, fleet.gps]),
     ],
-    projectsNote: 'Additional enterprise client work under NDA.',
-    projects: [striveLearning, ukTaxAdviser, withinly, circleOfTrust],
   },
 };
 

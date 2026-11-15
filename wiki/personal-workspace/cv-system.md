@@ -1,6 +1,6 @@
 # CV System
 
-A development-only tool for generating, previewing, and exporting a multi-variant CV as a styled PDF. Accessible at `/cv` in local development; returns `notFound()` in production.
+A development-only tool for previewing a multi-variant CV and exporting it as a two-page A4 PDF. Accessible at `/cv` in local development; returns `notFound()` in production unless `CV_ENABLED=true`.
 
 **Related**: [Developer Tools](developer-tools.md) | [System Overview](../architecture/system-overview.md)
 
@@ -10,10 +10,10 @@ A development-only tool for generating, previewing, and exporting a multi-varian
 
 ```ts
 // src/app/cv/page.tsx
-const isDev = process.env.NODE_ENV === 'development';
+const isEnabled = process.env.NODE_ENV === 'development' || process.env.CV_ENABLED === 'true';
 
 export default function CVPage() {
-  if (!isDev) notFound();
+  if (!isEnabled) notFound();
   return <CVPageClient />;
 }
 ```
@@ -26,7 +26,7 @@ The `/cv` route is excluded from the i18n middleware so it does not require a lo
 
 ```
 page.tsx (Server Component)
-  |-- Guards: notFound() if production
+  |-- Guards: notFound() unless enabled
   |-- Renders: <CVPageClient />
 
 CVPageClient.tsx (Client Component, 'use client')
@@ -35,161 +35,60 @@ CVPageClient.tsx (Client Component, 'use client')
   |-- Provides variant selector + print export
 ```
 
-The server component exists solely to gate access. All rendering and interaction logic lives in the client component.
-
 ---
 
 ## CV Variants
-
-Four variants are defined by the `VariantId` union type:
 
 ```ts
 type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';
 ```
 
-| Variant    | `header.title`                                | Emphasis                                           |
-| ---------- | --------------------------------------------- | -------------------------------------------------- |
-| General    | Software Engineer -- Full-Stack, Mobile & AI  | Balanced overview of all roles                     |
-| Freelance  | Full-Stack & AI Engineer                      | Direct client work, independence, fast turnaround  |
-| Full-time  | Senior Software Engineer                      | Team leadership, mentorship, reliability           |
-| Contract   | Software Engineer -- Full-Stack, Mobile & AI  | Domain breadth, context-switching, delivery speed  |
+| Variant   | `header.title`          | Emphasis                                                      |
+| --------- | ----------------------- | ------------------------------------------------------------- |
+| General   | AI Engineer & Tech Lead | Balanced: lead role, AI policy, client delivery               |
+| Freelance | AI Engineer             | Freelance entry first; sole-engineer delivery for founders    |
+| Full-time | AI Engineer & Tech Lead | Leadership, policy, audit, long tenure on one platform        |
+| Contract  | AI Engineer             | Regulated domains, fast ramp-up, review of agent-written code |
 
-Each variant selects different:
-- **Summary** text
-- **Experience entries** (same factory functions, different bullet points and ordering)
-- **Project selections** from a shared pool
+Variants differ in the summary and in which bullets each role shows. Contact, skills, education, languages, the own product (Strive) and the agent systems are shared.
 
 ---
 
-## CV Type Structure
+## Sections, in order
 
-Defined in `src/app/cv/comps/CVPageClient/types.ts`:
+Header, contact (two rows, GitHub included), Summary, Skills, Experience, Own Product, Agent Systems, Education & Languages.
 
-```ts
-type CV = {
-  header:     { name: string; title: string };
-  contact:    { location, email, phone?, websiteLabel, websiteUrl,
-                linkedinLabel, linkedinUrl, githubLabel, githubUrl };
-  skills:     SkillGroup[];       // { category: string; items: string[] }
-  languages:  Array<{ name: string; level: string }>;
-  education:  Array<{ title: string; meta: string }>;
-  summary:    string;
-  experience: ExperienceEntry[];  // { role, date, company, points: string[] }
-  projects:   ProjectEntry[];     // { name, meta, description, featured? }
-  projectsNote?: string;
-};
-```
+- **Own Product** holds Strive only. Smaller client and side projects were removed on purpose; client work is described inside Experience without names.
+- **Agent Systems** lists the owner's own Claude Code / Codex skills (eng-rulebook, blueprint, ameriks, wiki-system). Skills that belong to an employer are not listed.
 
 ---
 
-## Data Composition Pattern
+## Data
 
 **File**: `src/app/cv/comps/CVPageClient/cvData.ts`
 
-The data layer uses a composition pattern with three tiers:
+1. **Shared constants**: `contact`, `languages`, `education`, `skills`.
+2. **Role factories**: `radicalLead`, `radicalDev`, `frontIT`, `freelance`. Each takes the bullets to show. The Radical title change date is one constant, `RADICAL_TITLE_CHANGE`.
+3. **Bullet pool**: `lead`, `dev`, `fleet`, `solo`. Every bullet is written once and picked per variant, so a fact never reads two ways.
+4. **Own product and agent systems**: `strive`, then `engRulebook`, `blueprint`, `ameriks`, `wikiSystem`.
+5. **Variant assembly**: `cvVariants` spreads the shared block and adds header, summary and experience.
 
-### 1. Shared Constants
+Content rules, also stated at the top of the file:
 
-Values reused across all variants without modification:
-
-```ts
-const contact: CV['contact'] = { /* ... */ };
-const languages: CV['languages'] = [ /* ... */ ];
-const education: CV['education'] = [ /* ... */ ];
-const skills: CV['skills'] = [ /* ... */ ];
-```
-
-### 2. Experience Factory Functions
-
-Each role is a function that accepts variant-specific bullet points:
-
-```ts
-const radicalSenior = (points: string[]) => ({
-  role: 'Tech Lead & AI Engineer',
-  date: '2023 -- Present',
-  company: 'Radical Company . UK . Remote . Full-time',
-  points,
-});
-```
-
-Other factories: `radicalJunior`, `frontIT`, `freelance`. The role metadata stays constant; only the `points` array varies per variant.
-
-### 3. Project Pool
-
-Individual project objects are defined as standalone constants:
-
-```ts
-const striveLearning: CV['projects'][number] = { name: '...', meta: '...', description: '...' };
-const withinly: CV['projects'][number] = { /* ... */ };
-// ... 7 total projects in the pool
-```
-
-### 4. Variant Assembly
-
-Each variant picks from the shared parts:
-
-```ts
-export const cvVariants: Record<VariantId, CV> = {
-  general: {
-    header: { name: 'Simas Zurauskas', title: 'Software Engineer -- ...' },
-    contact,
-    skills,
-    languages,
-    education,
-    summary: '...',
-    experience: [
-      radicalSenior([/* general-specific bullets */]),
-      radicalJunior([/* ... */]),
-      frontIT([/* ... */]),
-      freelance([/* ... */]),
-    ],
-    projects: [striveLearning, withinly, ukTaxAdviser, ppPlatform],
-  },
-  // freelance, fulltime, contract follow the same pattern
-};
-```
+- Every number and client description was checked against commit history or a primary document. Do not add a figure that cannot be shown on request.
+- Clients under NDA are described, not named.
+- Each variant must print on two A4 pages. Adding a line means cutting one.
 
 ---
 
 ## PDF Export
 
-Export uses the `useReactToPrint` hook from `react-to-print`:
+Export uses `useReactToPrint`. The page box is set in `pageStyle`; all other print rules live in `styles.ts` under `@media print`.
 
-```ts
-const handlePrint = useReactToPrint({
-  contentRef: cvRef,
-  documentTitle: 'Simas_Zurauskas_CV',
-  pageStyle: `
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    @page {
-      size: 850px 2340px;
-      margin: 0;
-    }
-    @media print {
-      body {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      * {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      }
-    }
-  `,
-});
-```
+- **Page size**: A4, margins from `PRINT_MARGIN` (`13mm 14mm`) in `styles.ts`.
+- **On-screen sheet**: 210mm wide with the same values as padding, so text wraps on screen as it does in the PDF.
+- **Page breaks**: a bullet or a project block never splits; a role header stays with its first bullet; a role may continue onto the next page.
+- **Fonts**: Inter 400/500/600/700 via `@fontsource/inter`.
+- The browser's print dialog doubles as "Save as PDF". Turn off the browser's own headers and footers there.
 
-Key details:
-- **Page size**: 850 x 2340 px (a tall single-page layout, not standard A4)
-- **Fonts**: Inter at weights 400/500/600/700, imported via `@fontsource/inter` (not Geist)
-- **Colour preservation**: `-webkit-print-color-adjust: exact` ensures backgrounds and colours render in the PDF
-- The browser's print dialog doubles as "Save as PDF"
-
----
-
-## UI
-
-The page layout consists of:
-
-1. **Variant selector** -- a row of buttons at the top, one per variant. The active variant is visually highlighted (`$active` styled-component prop).
-2. **Print button** -- triggers `handlePrint()`, labelled "Print / Save PDF" with a `<Printer>` icon.
-3. **CV preview** -- a scrollable container (`CVContainer`) rendered at the actual print dimensions, displaying all CV sections in order: Header, Contact Bar, Summary, Technical Skills, Experience, Selected Projects, Education, Languages.
+After editing copy, check all four variants still come out at two pages.

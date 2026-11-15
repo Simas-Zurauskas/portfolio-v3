@@ -194,6 +194,15 @@
       ]
     },
     "PROJECTS": {
+      "kas-pirmas": {
+        "INDUSTRY": "EdTech",
+        "DESCRIPTION": "Programėlė B kategorijos teorijos egzaminui, jau veikia „Google Play“. Prie kiekvieno atsakymo yra paaiškinimas ir KET punktas, o kur įmanoma, atsakymą apskaičiuoja taisyklių variklis, o ne žmogus ranka. Daugiau nei 4 000 klausimų su 3D scenomis, kasdienis planas pagal intervalinį kartojimą, o visa nemokama dalis veikia be interneto ir be paskyros. Viską sukūriau pats: turinio gamybą, programėlę, backend, svetainę ir dizaino sistemą.",
+        "HIGHLIGHTS": [
+          "Nuo idėjos iki „Google Play“ per dešimt savaičių, vienas",
+          "4 000+ klausimų iš mano turinio gamybos grandinės",
+          "Atsakymus apskaičiuoja taisyklių variklis"
+        ]
+      },
       "strive": {
         "INDUSTRY": "EdTech",
         "DESCRIPTION": "Pasakykite, ko norite išmokti — arba įkelkite savo medžiagą — ir LangGraph agentų grandinė suprojektuoja kursą bei sugeneruoja kiekvieną pamoką. Kiekvienoje pamokoje laukia AI mentorius, o intervalinis kartojimas padeda įsiminti ilgam. Šitą pasidariau sau.",

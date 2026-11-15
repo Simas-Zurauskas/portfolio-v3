@@ -164,7 +164,7 @@ The title is hardcoded ("I build / Software") rather than pulled from messages, 
 **File:** `src/screens/HomeScreen/sections/WorkSection/WorkSection.tsx`
 
 - **Bento grid layout**: 5 columns at desktop, responsive down to single column
-- 7 projects with variable card sizes: `large` (span 5), `wide` (span 3), default (span 2)
+- 8 projects with variable card sizes: `large` (span 5), `wide` (span 3), default (span 2)
 - NDA disclaimer and industry chips (17 industries) shown above the grid
 - SectionWrapper: `id="work"`, `index="03"`, `alternate` (surface background)
 

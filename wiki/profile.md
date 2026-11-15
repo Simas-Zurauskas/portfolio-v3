@@ -27,12 +27,12 @@ This document is the canonical reference for assessing skill fit, scoping engage
 Full-stack engineer who takes projects from first conversation to production — web, mobile, and AI. Works directly with founders and stakeholders without middlemen. Comfortable as the sole engineer on a product or leading a small team (up to 8). Has shipped 35+ production projects across 10+ industry domains.
 
 Current positions:
-- **Tech Lead & AI Engineer** at Radical Company (UK, remote, full-time) — 2023–present
-- **Mobile Engineer** at FrontIT (Lithuania, remote, part-time) — Apr 2025–present
+- **Tech Lead & AI Engineer** at Radical Company (UK, remote, full-time) — 2026–present
 - **Freelance Engineer** — 2023–present
 
 Previous:
-- **Full-Stack Developer** at Radical Company — Mar 2021–2023
+- **Full-Stack Developer** at Radical Company — Mar 2021–2026 (lead or sole engineer on client builds from 2022)
+- **Mobile Engineer** at FrontIT (Lithuania, remote, part-time) — Apr 2025–Jul 2026
 
 ---
 
@@ -70,7 +70,7 @@ Previous:
 
 | Technology | Tier | Production evidence |
 |---|---|---|
-| React Native (CLI + Expo) | Expert | Fleetmaster mobile, Circle of Trust (700+ screens), OBC Courier, MCR, Quiz/Trivia, CyclicalTasks |
+| React Native (CLI + Expo) | Expert | Kas Pirmas (Expo SDK 57, New Architecture, local-first SQLite + Drizzle), Fleetmaster mobile, Circle of Trust (700+ screens), OBC Courier, MCR, Quiz/Trivia, CyclicalTasks |
 | Expo SDK 50+ | Expert | Fleetmaster mobile, MCR, Quiz/Trivia, CyclicalTasks |
 | NativeWind | Advanced | Fleetmaster mobile |
 | React Navigation / Expo Router | Expert | All mobile projects |
@@ -81,7 +81,7 @@ Previous:
 | App Store / Google Play deployment | Expert | Circle of Trust, Fleetmaster, OBC, MCR — full release pipeline via EAS Build & Submit |
 | Background location tracking | Advanced | Fleetmaster — battery-optimized, offline-first |
 | Biometric auth | Advanced | OBC Courier — PIN + biometrics |
-| RevenueCat (in-app purchases) | Advanced | MCR |
+| RevenueCat (in-app purchases) | Advanced | MCR, Kas Pirmas (one-off passes, webhook into Supabase) |
 
 ### Backend
 
@@ -139,7 +139,7 @@ Ranked by depth of engagement (projects delivered, complexity, domain knowledge 
 | **Logistics / Fleet** | Deep | Fleetmaster (1300+ files, web + mobile, long-term), OBC Courier |
 | **FinTech / Banking** | Significant | Lloyds Working Capital Manager, CBS Building Society, UK Tax Adviser |
 | **HealthTech / Wellness** | Significant | Withinly/Anima Sync (AI companion, personality assessments, founder role) |
-| **EdTech** | Significant | Strive (AI learning platform, founder role), UKVS Education Platform |
+| **EdTech** | Significant | Kas Pirmas (driving theory exam app, solo founder, live on Google Play), Strive (AI learning platform, founder role), UKVS Education Platform |
 | **Social / Networking** | Significant | Circle of Trust (700+ screens, long-term) |
 | **Construction** | Moderate | PP Platform (multi-role project management, solo build) |
 | **HR / Talent** | Moderate | TeamSalient (performance assessment), Parkhouse Bell (talent pipeline) |
@@ -156,7 +156,7 @@ Evidence of ability to work at different scales:
 
 | Scale | Examples |
 |---|---|
-| **Enterprise (1000+ files)** | Cydea (1122 files), Fleetmaster web (1304 files), Circle of Trust (1030 files), Toughlex (976 files) |
+| **Enterprise (1000+ files)** | Kas Pirmas (solo: ~170k LOC app, ~240k LOC Python content pipeline, Supabase backend, website; ~4,000 tests across pytest/Jest/Vitest/pgTAP/Maestro), Cydea (1122 files), Fleetmaster web (1304 files), Circle of Trust (1030 files), Toughlex (976 files) |
 | **Large (500–999 files)** | TeamSalient (759 files), CBS (624 files), OBC Courier (547 files) |
 | **Medium (200–499 files)** | Withinly (527 files across client+api), Strive (220 files), Fleetmaster mobile (431 files), UKVS (273 files), Lloyds (245 files) |
 | **Small (<200 files)** | Spruzoo (165 files), Parkhouse Bell (145 files), UK Tax Adviser (165 files), Brit Energy (93+15 files) |
@@ -232,7 +232,7 @@ When evaluating whether a pitch/opportunity is a good fit, check against these c
 
 4. **Domain adaptability** — has delivered in 10+ industries. Picks up domain context fast (banking compliance, logistics regulations, insurance workflows, construction project management).
 
-5. **Founder experience** — has built his own SaaS products (Strive, Withinly). Understands product decisions, not just code execution.
+5. **Founder experience** — has built his own products (Kas Pirmas, Strive, Withinly); Kas Pirmas went from idea to Google Play in ten weeks, solo. Understands product decisions, not just code execution.
 
 6. **Scale range** — comfortable with 75-file marketing sites and 1300-file enterprise platforms. Adapts approach to project scope.
 

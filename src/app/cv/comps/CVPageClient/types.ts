@@ -14,7 +14,9 @@ export type ProjectEntry = {
   name: string;
   meta: string;
   description: string;
-  featured?: boolean;
+  /** Shown next to the name and clickable in the exported PDF. */
+  linkLabel?: string;
+  linkUrl?: string;
 };
 
 export type CV = {
@@ -38,8 +40,10 @@ export type CV = {
   education: Array<{ title: string; meta: string }>;
   summary: string;
   experience: ExperienceEntry[];
-  projectsNote?: string;
   projects: ProjectEntry[];
+  /** Agent skills and workflows of my own, shown as their own section. */
+  systemsNote?: string;
+  systems: ProjectEntry[];
 };
 
 export type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';

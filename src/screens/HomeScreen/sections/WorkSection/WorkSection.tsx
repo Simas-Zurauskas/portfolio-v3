@@ -110,12 +110,17 @@ const BentoGrid = styled(motion.div)`
   }
 `;
 
-type ProjectId = 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust' | 'pp-platforma';
+type ProjectId = 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust' | 'pp-platforma';
 
 type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights'> & { id: ProjectId };
 
 // Role definitions for each project
 const projectRoles: Record<ProjectId, ProjectRole> = {
+  'kas-pirmas': {
+    title: 'Solo',
+    scope: ['Product', 'Mobile', 'Backend', 'Content Pipeline', 'Design', 'App Store'],
+    teamSize: 1,
+  },
   strive: {
     title: 'Solo',
     scope: ['Frontend', 'Backend', 'AI', 'DevOps'],
@@ -154,6 +159,15 @@ const projectRoles: Record<ProjectId, ProjectRole> = {
 };
 
 const projectsBase: ProjectBase[] = [
+  {
+    id: 'kas-pirmas',
+    title: 'Kas Pirmas',
+    tech: ['React Native', 'Expo', 'Supabase', 'SQLite', 'Python', 'RevenueCat'],
+    role: projectRoles['kas-pirmas'],
+    size: 'large',
+    link: 'https://kaspirmas.lt',
+    images: ['/images/proj/kas_pirmas_1.png', '/images/proj/kas_pirmas_2.png', '/images/proj/kas_pirmas_3.png'],
+  },
   {
     id: 'strive',
     title: 'Strive Learning',

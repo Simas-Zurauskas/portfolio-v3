@@ -194,6 +194,15 @@
       ]
     },
     "PROJECTS": {
+      "kas-pirmas": {
+        "INDUSTRY": "EdTech",
+        "DESCRIPTION": "A prep app for the Lithuanian driving theory exam, live on Google Play. Every answer shows why, with the traffic-code paragraph behind it, and where it can, a rules engine works out the answer key instead of a person typing it. Over 4,000 questions with 3D-rendered scenes, a daily plan built on spaced repetition, and the whole free tier works offline with no account. I built all of it, from the content pipeline to the app, backend, website and design system.",
+        "HIGHLIGHTS": [
+          "From idea to Google Play in ten weeks, solo",
+          "4,000+ questions from my own content pipeline",
+          "Rules engine behind the answer key"
+        ]
+      },
       "strive": {
         "INDUSTRY": "EdTech",
         "DESCRIPTION": "Tell it what you want to learn — or upload your own material — and a chain of LangGraph agents designs the course and writes every lesson. An AI mentor sits inside each one, and spaced review makes it stick. I built this one for myself.",

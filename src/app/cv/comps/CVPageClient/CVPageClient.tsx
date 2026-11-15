@@ -2,22 +2,21 @@
 
 import React, { useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
-import { Printer, Mail, Globe, MapPin, Linkedin, Phone } from 'lucide-react';
+import { Printer, Mail, Globe, MapPin, Linkedin, Github, Phone } from 'lucide-react';
 
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 
-import type { VariantId } from './types';
+import type { ProjectEntry, VariantId } from './types';
 import { cvVariants, variants } from './cvData';
 import {
   ContactBar,
-  ContactDivider,
   ContactItem,
+  ContactRow,
   Controls,
   CVContainer,
-  EducationContent,
   EducationItem,
   EducationList,
   EducationMeta,
@@ -31,7 +30,6 @@ import {
   ExperiencePoints,
   ExperienceRole,
   Header,
-  LanguageItem,
   LanguagesContainer,
   Name,
   PageWrapper,
@@ -39,9 +37,11 @@ import {
   ProjectDesc,
   ProjectHeader,
   ProjectItem,
+  ProjectLink,
   ProjectMeta,
   ProjectName,
   ProjectsList,
+  PRINT_MARGIN,
   Section,
   SectionNote,
   SectionTitle,
@@ -54,6 +54,19 @@ import {
   VariantButton,
 } from './styles';
 
+const ProjectBlock: React.FC<{ project: ProjectEntry }> = ({ project }) => (
+  <ProjectItem>
+    <ProjectHeader>
+      <ProjectName>
+        {project.name}
+        {project.linkUrl && project.linkLabel && <ProjectLink href={project.linkUrl}>{project.linkLabel}</ProjectLink>}
+      </ProjectName>
+      <ProjectMeta>{project.meta}</ProjectMeta>
+    </ProjectHeader>
+    <ProjectDesc>{project.description}</ProjectDesc>
+  </ProjectItem>
+);
+
 export const CVPageClient: React.FC = () => {
   const cvRef = useRef<HTMLDivElement>(null);
   const [activeVariant, setActiveVariant] = useState<VariantId>('general');
@@ -62,13 +75,18 @@ export const CVPageClient: React.FC = () => {
   const handlePrint = useReactToPrint({
     contentRef: cvRef,
     documentTitle: 'Simas_Zurauskas_CV',
+    // Layout rules for print live in styles.ts (@media print). Only the page box is set here.
     pageStyle: `
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
       @page {
-        size: 850px 2340px;
-        margin: 0;
+        size: A4;
+        margin: ${PRINT_MARGIN};
       }
       @media print {
+        html,
+        body {
+          background: #ffffff !important;
+        }
         body {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
@@ -103,59 +121,47 @@ export const CVPageClient: React.FC = () => {
 
         {/* Contact */}
         <ContactBar>
-          {cv.contact.location && (
-            <>
-              <ContactItem>
-                <MapPin />
-                <span>{cv.contact.location}</span>
-              </ContactItem>
-              <ContactDivider>|</ContactDivider>
-            </>
-          )}
-          {cv.contact.email && (
-            <>
-              <ContactItem>
-                <Mail />
-                <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
-              </ContactItem>
-              <ContactDivider>|</ContactDivider>
-            </>
-          )}
-          {cv.contact.phone && (
-            <>
+          <ContactRow>
+            <ContactItem>
+              <MapPin />
+              <span>{cv.contact.location}</span>
+            </ContactItem>
+            <ContactItem>
+              <Mail />
+              <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
+            </ContactItem>
+            {cv.contact.phone && (
               <ContactItem>
                 <Phone />
                 <a href={`tel:${cv.contact.phone.replaceAll(' ', '')}`}>{cv.contact.phone}</a>
               </ContactItem>
-              <ContactDivider>|</ContactDivider>
-            </>
-          )}
-          {cv.contact.websiteUrl && cv.contact.websiteLabel && (
-            <>
-              <ContactItem>
-                <Globe />
-                <a href={cv.contact.websiteUrl}>{cv.contact.websiteLabel}</a>
-              </ContactItem>
-              <ContactDivider>|</ContactDivider>
-            </>
-          )}
-          {cv.contact.linkedinUrl && cv.contact.linkedinLabel && (
+            )}
+          </ContactRow>
+          <ContactRow>
+            <ContactItem>
+              <Globe />
+              <a href={cv.contact.websiteUrl}>{cv.contact.websiteLabel}</a>
+            </ContactItem>
             <ContactItem>
               <Linkedin />
               <a href={cv.contact.linkedinUrl}>{cv.contact.linkedinLabel}</a>
             </ContactItem>
-          )}
+            <ContactItem>
+              <Github />
+              <a href={cv.contact.githubUrl}>{cv.contact.githubLabel}</a>
+            </ContactItem>
+          </ContactRow>
         </ContactBar>
 
         {/* Summary */}
         <Section>
-          <SectionTitle>Professional Summary</SectionTitle>
+          <SectionTitle>Summary</SectionTitle>
           <Summary>{cv.summary}</Summary>
         </Section>
 
         {/* Skills - categorized */}
         <Section>
-          <SectionTitle>Technical Skills</SectionTitle>
+          <SectionTitle>Skills</SectionTitle>
           <SkillsContainer>
             {cv.skills.map((group) => (
               <SkillCategory key={group.category}>
@@ -168,7 +174,7 @@ export const CVPageClient: React.FC = () => {
 
         {/* Experience */}
         <Section>
-          <SectionTitle>Professional Experience</SectionTitle>
+          <SectionTitle>Experience</SectionTitle>
           <ExperienceList>
             {cv.experience.map((e) => (
               <ExperienceItem key={`${e.company}-${e.role}-${e.date}`}>
@@ -187,51 +193,39 @@ export const CVPageClient: React.FC = () => {
           </ExperienceList>
         </Section>
 
-        {/* Selected Projects */}
+        {/* Own product */}
         <Section>
-          <SectionTitle>Selected Projects</SectionTitle>
-          {cv.projectsNote && <SectionNote>{cv.projectsNote}</SectionNote>}
+          <SectionTitle>{cv.projects.length > 1 ? 'Own Products' : 'Own Product'}</SectionTitle>
           <ProjectsList>
             {cv.projects.map((p) => (
-              <ProjectItem key={`${p.name}-${p.meta}`}>
-                <ProjectHeader>
-                  <ProjectName>{p.name}</ProjectName>
-                  <ProjectMeta>{p.meta}</ProjectMeta>
-                </ProjectHeader>
-                <ProjectDesc>{p.description}</ProjectDesc>
-              </ProjectItem>
+              <ProjectBlock key={p.name} project={p} />
             ))}
           </ProjectsList>
         </Section>
 
-        {/* Education */}
+        {/* Agent systems */}
         <Section>
-          <SectionTitle>Education</SectionTitle>
+          <SectionTitle>Agent Systems</SectionTitle>
+          {cv.systemsNote && <SectionNote>{cv.systemsNote}</SectionNote>}
+          <ProjectsList>
+            {cv.systems.map((p) => (
+              <ProjectBlock key={p.name} project={p} />
+            ))}
+          </ProjectsList>
+        </Section>
+
+        {/* Education & languages */}
+        <Section>
+          <SectionTitle>Education & Languages</SectionTitle>
           <EducationList>
             {cv.education.map((e) => (
               <EducationItem key={`${e.title}-${e.meta}`}>
-                <EducationContent>
-                  <EducationTitle>{e.title}</EducationTitle>
-                  <EducationMeta>{e.meta}</EducationMeta>
-                </EducationContent>
+                <EducationTitle>{e.title}</EducationTitle>
+                <EducationMeta>{e.meta}</EducationMeta>
               </EducationItem>
             ))}
+            <LanguagesContainer>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</LanguagesContainer>
           </EducationList>
-        </Section>
-
-        {/* Languages */}
-        <Section>
-          <SectionTitle>Languages</SectionTitle>
-          <LanguagesContainer>
-            {cv.languages.map((l, i) => (
-              <React.Fragment key={`${l.name}-${l.level}`}>
-                <LanguageItem>
-                  {l.name} ({l.level})
-                </LanguageItem>
-                {i < cv.languages.length - 1 && ', '}
-              </React.Fragment>
-            ))}
-          </LanguagesContainer>
         </Section>
       </CVContainer>
     </PageWrapper>
