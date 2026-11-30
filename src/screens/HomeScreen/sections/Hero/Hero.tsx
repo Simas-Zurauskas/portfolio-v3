@@ -151,28 +151,6 @@ const Section = styled.section`
       }
     }
 
-    &__overline {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.accent};
-
-      @media (max-width: 480px) {
-        margin-top: auto; /* Push text group down from top */
-      }
-    }
-
-    &__overline-line {
-      width: 48px;
-      height: 2px;
-      background: ${({ theme }) => theme.colors.accent};
-      transform-origin: left;
-    }
-
     &__title {
       font-size: clamp(2.75rem, 10vw, 8rem);
       font-weight: 800;
@@ -585,17 +563,6 @@ const slideInVariants: Variants = {
   },
 };
 
-const lineExpandVariants: Variants = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: {
-      duration: 0.6,
-      ease: smoothEase,
-    },
-  },
-};
-
 const pulseVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -790,11 +757,6 @@ export const Hero = () => {
         <div className="hero-main__container">
           <div className="hero-main__layout">
             <div className="hero-main__content">
-              <motion.span className="hero-main__overline" variants={revealUpVariants}>
-                <motion.span className="hero-main__overline-line" variants={lineExpandVariants} />
-                {t('AVAILABLE_FOR_PROJECTS')}
-              </motion.span>
-
               <motion.h1
                 className="hero-main__title"
                 variants={revealUpVariants}
@@ -830,7 +792,7 @@ export const Hero = () => {
                 <Button
                   variant="ghost"
                   size="lg"
-                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   {t('CTA_SECONDARY')}
                 </Button>

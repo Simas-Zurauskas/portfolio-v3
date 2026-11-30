@@ -16,8 +16,8 @@ const HomeScreen: React.FC = () => {
       <Nav />
       <Hero1 />
       <ServicesSection />
-      <ProcessSection />
       <WorkSection />
+      <ProcessSection />
       <ContactSection />
       <Footer />
     </Main>

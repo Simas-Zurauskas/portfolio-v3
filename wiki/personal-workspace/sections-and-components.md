@@ -117,23 +117,9 @@ With `alternate` background for visual rhythm:
 
 ## Hero Section
 
-**File:** `src/screens/HomeScreen/sections/Hero/Hero.tsx`
+**File:** `src/screens/HomeScreen/sections/Hero/variants/Hero1.tsx`
 
-The Hero does **not** use `SectionWrapper`. It has a completely custom 2-column grid:
-
-```
-| Main content area (1fr) | Right metrics sidebar (80px) |
-```
-
-### Features
-
-- **Spotlight effect** -- a radial gradient that follows mouse position via direct DOM manipulation (`transform` on a ref), not React state
-- **Floating shapes** -- 3 overlapping rectangles with mouse-proximity parallax (spring physics via Framer Motion's `useSpring`), floating vertical oscillation
-- **Animated counters** -- years, projects, clients count up on load using `useMotionValue` + `animate`
-- **Tech marquee** -- CSS-only infinite scroll (`animation: marquee-scroll 33s linear infinite`) with items from `Hero.MARQUEE.ITEMS` messages plus interpolated stat strings
-- **Mobile metrics** -- below 480px the right sidebar hides and metrics appear inline as a 4-column grid
-
-The title is hardcoded ("I build / Software") rather than pulled from messages, with a sketch-mark grid overlay on the "ware" segment.
+The introduction is text-only in both languages. The headline, short bio and enquiry buttons share one column, centered on desktop and left-aligned on phones. Project screenshots and case descriptions belong in Selected Work. The secondary action opens Selected Work. The three experience metrics appear once.
 
 ---
 
@@ -143,8 +129,8 @@ The title is hardcoded ("I build / Software") rather than pulled from messages, 
 
 **File:** `src/screens/HomeScreen/sections/ServicesSection/ServicesSection.tsx`
 
-- **8 service items**: Web, Mobile, AI, Backend, Design, UI/UX Implementation, Consulting, Existing Projects
-- Each item rendered via `ServiceItemWithParallax` with parallax index numbers (`01`--`08`)
+- **5 service items**: AI features, AI workflow testing, custom internal tools, web and mobile development, existing software
+- Each item rendered via `ServiceItemWithParallax` with parallax index numbers (`01`--`05`)
 - Data: tech pills (e.g., `['React', 'Next.js', 'TypeScript']`), project counts, and credential badges
 - Title and descriptions pulled from `Services.ITEMS.{KEY}` messages
 - SectionWrapper: `id="services"`, `index="01"`
@@ -156,17 +142,17 @@ The title is hardcoded ("I build / Software") rather than pulled from messages, 
 - **4-phase workflow**: Discovery, Design, Build, Launch
 - Rendered as a horizontal `ProcessFlow` strip (stacks vertically on mobile at 800px)
 - Each phase card shows: large background number, title, description, and duration footer
-- **6 commitment cards** below in a 2-column grid: Iterative Delivery, Transparent Scope, No Middlemen, Full Ownership, Flexible Engagement, Post-Launch Support
-- SectionWrapper: `id="process"`, `index="02"`
+- **4 project terms** cover pricing, contact, code ownership and maintenance.
+- SectionWrapper: `id="process"`, `index="03"`
 
 ### WorkSection
 
 **File:** `src/screens/HomeScreen/sections/WorkSection/WorkSection.tsx`
 
 - **Bento grid layout**: 5 columns at desktop, responsive down to single column
-- 8 projects with variable card sizes: `large` (span 5), `wide` (span 3), default (span 2)
-- NDA disclaimer and industry chips (17 industries) shown above the grid
-- SectionWrapper: `id="work"`, `index="03"`, `alternate` (surface background)
+- 7 projects with variable card sizes: `large` (span 5), `wide` (span 3), default (span 2)
+- Strive opens the gallery. A disclosure below the projects holds confidential-client context and industry experience.
+- SectionWrapper: `id="work"`, `index="02"`, `alternate` (surface background)
 
 **ProjectCard** (`src/screens/HomeScreen/sections/WorkSection/comps/ProjectCard.tsx`):
 - Image area with `ImageSlider` (keen-slider), industry badge overlay
@@ -209,13 +195,13 @@ Uses `IntersectionObserver` with `rootMargin: '-40% 0px -40% 0px'` to detect whe
 
 - Brand name + role subtitle (left)
 - Section links with active highlight (center)
-- Actions group (right): "Available" pulse indicator, LanguageSwitch, theme switcher (light/dark/system), contact CTA button
+- Actions group (right): LanguageSwitch, theme switcher (light/dark/system), contact CTA button
 
 ### Mobile (<=1024px)
 
 - Brand + hamburger toggle
 - Full-screen overlay menu via `createPortal` to `document.body` with `AnimatePresence` transitions
-- Menu content: section links with index numbers, availability badge, theme switcher (shown only below 768px), full-width contact CTA
+- Menu content: section links with index numbers, theme switcher (shown only below 768px), full-width contact CTA
 - Body scroll locked when menu is open
 
 ### Theme Switcher

@@ -12,7 +12,7 @@ import { LanguageSwitch } from './comps';
 
 type NavLinkId = 'services' | 'process' | 'work' | 'contact';
 
-const NAV_LINK_IDS: NavLinkId[] = ['services', 'process', 'work', 'contact'];
+const NAV_LINK_IDS: NavLinkId[] = ['services', 'work', 'process', 'contact'];
 
 const NAV_LINK_KEYS: Record<NavLinkId, string> = {
   services: 'SERVICES',
@@ -31,16 +31,6 @@ const StyledNav = styled.nav`
   background: color-mix(in srgb, var(--background) 90%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.4;
-    }
-  }
 
   .nav {
     &__inner {
@@ -153,33 +143,6 @@ const StyledNav = styled.nav`
         @media (max-width: 1024px) {
           display: none;
         }
-      }
-    }
-
-    &__availability {
-      display: none;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.muted};
-      padding-right: 16px;
-      border-right: 1px solid ${({ theme }) => theme.colors.border};
-
-      @media (min-width: 1025px) {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      &::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: ${({ theme }) => theme.colors.success};
-        box-shadow: 0 0 8px ${({ theme }) => theme.hex.success}80;
-        animation: pulse 2s ease-in-out infinite;
       }
     }
 
@@ -321,51 +284,6 @@ const MobileMenuFooter = styled(motion.div)`
   gap: 24px;
   padding-top: 32px;
   margin-top: auto;
-`;
-
-const MobileMenuRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  /* Hide the theme switcher row on tablets (theme switcher visible in main nav) */
-  &.theme-row {
-    @media (min-width: 769px) {
-      display: none;
-    }
-  }
-`;
-
-const MobileAvailability = styled.span`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.muted};
-
-  &::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.colors.success};
-    box-shadow: 0 0 12px ${({ theme }) => theme.hex.success}80;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.4;
-    }
-  }
 `;
 
 const MobileThemeSwitcher = styled.div`
@@ -538,7 +456,7 @@ export const Nav: React.FC = () => {
       <div className="nav__inner">
         <div className="nav__brand" onClick={handleBrandClick}>
           <span className="nav__name">Simas Žurauskas</span>
-          <span className="nav__role">Full-Stack · Web · Mobile · AI</span>
+          <span className="nav__role">{t('ROLE')}</span>
         </div>
 
         <div className="nav__links">
@@ -554,7 +472,6 @@ export const Nav: React.FC = () => {
         </div>
 
         <div className="nav__actions">
-          <span className="nav__availability">{t('AVAILABLE')}</span>
 
           <LanguageSwitch />
 
@@ -622,35 +539,29 @@ export const Nav: React.FC = () => {
                 </MobileMenuContent>
 
                 <MobileMenuFooter variants={footerVariants}>
-                  <MobileMenuRow>
-                    <MobileAvailability>{t('AVAILABLE')}</MobileAvailability>
-                  </MobileMenuRow>
-
-                  <MobileMenuRow className="theme-row">
-                    <MobileThemeSwitcher>
-                      <button
-                        className={mounted && theme === 'light' ? 'active' : ''}
-                        onClick={() => setTheme('light')}
-                        aria-label={tc('THEME_LIGHT')}
-                      >
-                        <Sun />
-                      </button>
-                      <button
-                        className={mounted && theme === 'dark' ? 'active' : ''}
-                        onClick={() => setTheme('dark')}
-                        aria-label={tc('THEME_DARK')}
-                      >
-                        <Moon />
-                      </button>
-                      <button
-                        className={mounted && (theme === 'system' || theme === undefined) ? 'active' : ''}
-                        onClick={() => setTheme('system')}
-                        aria-label={tc('THEME_SYSTEM')}
-                      >
-                        <Monitor />
-                      </button>
-                    </MobileThemeSwitcher>
-                  </MobileMenuRow>
+                  <MobileThemeSwitcher>
+                    <button
+                      className={mounted && theme === 'light' ? 'active' : ''}
+                      onClick={() => setTheme('light')}
+                      aria-label={tc('THEME_LIGHT')}
+                    >
+                      <Sun />
+                    </button>
+                    <button
+                      className={mounted && theme === 'dark' ? 'active' : ''}
+                      onClick={() => setTheme('dark')}
+                      aria-label={tc('THEME_DARK')}
+                    >
+                      <Moon />
+                    </button>
+                    <button
+                      className={mounted && (theme === 'system' || theme === undefined) ? 'active' : ''}
+                      onClick={() => setTheme('system')}
+                      aria-label={tc('THEME_SYSTEM')}
+                    >
+                      <Monitor />
+                    </button>
+                  </MobileThemeSwitcher>
 
                   <Button fullWidth size="lg" onClick={() => scrollToSection('contact')}>
                     {t('EMAIL_ME')}

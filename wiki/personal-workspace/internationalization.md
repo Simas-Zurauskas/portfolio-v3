@@ -137,7 +137,7 @@ declare global {
 
 This augments next-intl's `IntlMessages` interface with the exact shape of `en.json`. As a result:
 
-- `useTranslations('Nav')` knows that valid keys are `SERVICES`, `PROCESS`, `WORK`, `CONTACT`, `AVAILABLE`, `EMAIL_ME`
+- `useTranslations('Nav')` knows that valid keys are `SERVICES`, `PROCESS`, `WORK`, `CONTACT`, `EMAIL_ME`
 - Accessing `t('NONEXISTENT')` produces a TypeScript error
 - Nested paths like `t('FORM.NAME_LABEL')` are type-checked
 

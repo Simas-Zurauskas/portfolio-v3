@@ -45,20 +45,20 @@ type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';
 
 | Variant   | `header.title`          | Emphasis                                                      |
 | --------- | ----------------------- | ------------------------------------------------------------- |
-| General   | AI Engineer & Tech Lead | Balanced: lead role, AI policy, client delivery               |
-| Freelance | AI Engineer             | Freelance entry first; sole-engineer delivery for founders    |
-| Full-time | AI Engineer & Tech Lead | Leadership, policy, audit, long tenure on one platform        |
-| Contract  | AI Engineer             | Regulated domains, fast ramp-up, review of agent-written code |
+| General   | Applied AI Engineer & Tech Lead | Balanced: lead role, AI policy, client delivery               |
+| Freelance | Full-Stack & Applied AI Engineer             | Custom internal tools, owner collaboration and support    |
+| Full-time | Senior Applied AI Engineer | Leadership, policy, audit, long tenure on one platform        |
+| Contract  | Applied AI & Full-Stack Engineer             | Long-term ownership, bank and insurer workflows |
 
-Variants differ in the summary and in which bullets each role shows. Contact, skills, education, languages, the own product (Strive) and the agent systems are shared.
+Variants differ in the summary and in which bullets each role shows. Contact, skills, education, languages, the two owned products (Strive and Kas Pirmas) and the agent systems are shared.
 
 ---
 
 ## Sections, in order
 
-Header, contact (two rows, GitHub included), Summary, Skills, Experience, Own Product, Agent Systems, Education & Languages.
+Header, contact (two rows, GitHub included), Summary, Skills, Experience, Own Products, Agent Systems, Education & Languages.
 
-- **Own Product** holds Strive only. Smaller client and side projects were removed on purpose; client work is described inside Experience without names.
+- **Own Products** pairs Strive’s AI cost decisions with Kas Pirmas’s mobile release and Python content pipeline. Client work appears in Experience with identifying details omitted where needed.
 - **Agent Systems** lists the owner's own Claude Code / Codex skills (eng-rulebook, blueprint, ameriks, wiki-system). Skills that belong to an employer are not listed.
 
 ---
@@ -70,7 +70,7 @@ Header, contact (two rows, GitHub included), Summary, Skills, Experience, Own Pr
 1. **Shared constants**: `contact`, `languages`, `education`, `skills`.
 2. **Role factories**: `radicalLead`, `radicalDev`, `frontIT`, `freelance`. Each takes the bullets to show. The Radical title change date is one constant, `RADICAL_TITLE_CHANGE`.
 3. **Bullet pool**: `lead`, `dev`, `fleet`, `solo`. Every bullet is written once and picked per variant, so a fact never reads two ways.
-4. **Own product and agent systems**: `strive`, then `engRulebook`, `blueprint`, `ameriks`, `wikiSystem`.
+4. **Own product and agent systems**: `strive`, `kasPirmas`, then `engRulebook`, `blueprint`, `ameriks`, `wikiSystem`.
 5. **Variant assembly**: `cvVariants` spreads the shared block and adds header, summary and experience.
 
 Content rules, also stated at the top of the file:

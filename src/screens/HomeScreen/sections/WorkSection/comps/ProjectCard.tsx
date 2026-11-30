@@ -463,7 +463,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <div className="project-card__role">
           <span className="project-card__role-badge">
             {isSolo ? <User /> : <Users />}
-            {role.title}
+            {t(`ROLES.${role.title}`)}
           </span>
           {!isSolo && (
             <span className="project-card__role-team">

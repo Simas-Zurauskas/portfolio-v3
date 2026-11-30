@@ -10,7 +10,7 @@ const PERSON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Simas Žurauskas',
-  jobTitle: 'AI Engineer',
+  jobTitle: 'Tech Lead & AI Engineer',
   url: BASE_URL,
   sameAs: ['https://www.linkedin.com/in/simas-zurauskas', 'https://github.com/Simas-Zurauskas'],
 };

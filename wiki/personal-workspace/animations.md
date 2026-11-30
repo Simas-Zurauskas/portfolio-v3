@@ -126,24 +126,8 @@ The wrapping `<TitleLine>` styled-component sets `display: block; overflow: hidd
 **Description:** Decorative horizontal lines scale from zero width to full width using `scaleX: 0 -> 1` with `transform-origin: left`. This avoids layout shifts that would occur with width animation.
 
 **Where it is used:**
-- Hero overline accent bar (`lineExpandVariants`)
 - SectionWrapper label line (`lineVariants`)
 - SectionWrapper divider below titles (`expandVariants`)
-
-**Code (Hero.tsx):**
-
-```ts
-const lineExpandVariants: Variants = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: {
-      duration: 0.6,
-      ease: smoothEase,
-    },
-  },
-};
-```
 
 **Code (SectionWrapper.tsx) -- with additional opacity and delay:**
 
@@ -352,11 +336,10 @@ The counters are sequentially delayed: 0.7 s, 0.9 s, and 1.1 s respectively, cre
 
 ### i. Pulse Animation
 
-**Description:** An infinite opacity oscillation used for ambient "breathing" indicators. The opacity cycles through `[0.4, 0.8, 0.4]` over 4 seconds using Framer Motion in the Hero orbit, and through a CSS `@keyframes` in the Nav availability indicator.
+**Description:** An infinite opacity oscillation used for ambient "breathing" indicators. The opacity cycles through `[0.4, 0.8, 0.4]` over 4 seconds using Framer Motion in the Hero orbit.
 
 **Where it is used:**
 - Hero orbit ring (`pulseVariants`)
-- Nav "available for projects" dot (CSS `@keyframes pulse`)
 
 **Code (Framer Motion -- Hero orbit):**
 
@@ -373,20 +356,6 @@ const pulseVariants: Variants = {
   },
 };
 ```
-
-**Code (CSS -- Nav availability dot):**
-
-```css
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.4; }
-}
-
-/* Applied via: */
-animation: pulse 2s ease-in-out infinite;
-```
-
-The Nav uses CSS rather than Framer Motion because the dot is a `::before` pseudo-element, which cannot be animated by Framer Motion.
 
 ---
 
@@ -559,7 +528,6 @@ Two cases where CSS `@keyframes` are used instead of Framer Motion:
 | Element | Reason |
 |---|---|
 | Marquee scroll | Runs continuously at 60 fps. A JS-driven animation would compete with React on the main thread. CSS `transform` animations run on the compositor thread. |
-| Nav pulse dot | Animates a `::before` pseudo-element, which Framer Motion cannot target. |
 
 ### Raw DOM Manipulation for High-Frequency Updates
 

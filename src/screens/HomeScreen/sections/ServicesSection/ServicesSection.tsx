@@ -17,27 +17,20 @@ const ServicesList = styled.div`
   flex-direction: column;
 `;
 
-type ServiceI18nKey = 'WEB' | 'MOBILE' | 'AI' | 'BACKEND' | 'DESIGN' | 'UIUX' | 'CONSULTING' | 'EXISTING';
+type ServiceI18nKey = 'AI' | 'CONSULTING' | 'INTERNAL' | 'MOBILE' | 'EXISTING';
 
 const servicesBase: Array<{
   key: ServiceI18nKey;
   index: Service['index'];
   tech: Service['tech'];
-  projectCount: Service['projectCount'];
+  projectCount?: Service['projectCount'];
 }> = [
-  { key: 'AI', index: '01', tech: ['LangGraph', 'OpenAI', 'Anthropic', 'RAG', 'Multi-Agent Systems'], projectCount: 8 },
-  { key: 'CONSULTING', index: '02', tech: ['AI Strategy', 'Agent Workflows', 'Code Reviews', 'Architecture', 'Mentorship'], projectCount: 10 },
-  { key: 'WEB', index: '03', tech: ['React', 'Next.js', 'TypeScript', 'GraphQL', 'Node.js'], projectCount: 20 },
-  { key: 'MOBILE', index: '04', tech: ['React Native', 'Expo', 'iOS', 'Android'], projectCount: 8 },
-  { key: 'BACKEND', index: '05', tech: ['Node.js', 'PostgreSQL', 'AWS', 'Docker', 'CI/CD'], projectCount: 15 },
-  { key: 'DESIGN', index: '06', tech: ['Product Strategy', 'UX Flows', 'Wireframes', 'Prototypes'], projectCount: 8 },
-  { key: 'UIUX', index: '07', tech: ['Design Systems', 'Responsive UI', 'Framer Motion', 'A11y'], projectCount: 25 },
-  { key: 'EXISTING', index: '08', tech: ['Bug Fixes', 'Refactoring', 'Performance', 'Features'], projectCount: 15 },
+  { key: 'AI', index: '01', tech: ['LangGraph', 'OpenAI', 'Anthropic', 'RAG'], projectCount: 8 },
+  { key: 'CONSULTING', index: '02', tech: ['Claude Code', 'Codex', 'Playwright'] },
+  { key: 'INTERNAL', index: '03', tech: ['React', 'Node.js', 'PostgreSQL', 'MongoDB'] },
+  { key: 'MOBILE', index: '04', tech: ['Next.js', 'React Native', 'Expo', 'AWS'] },
+  { key: 'EXISTING', index: '05', tech: ['TypeScript', 'Node.js', 'GitHub Actions'] },
 ];
-
-// Animation variants
-
-// Service item component with parallax
 
 export const ServicesSection: React.FC = () => {
   const t = useTranslations('Services');
@@ -54,10 +47,8 @@ export const ServicesSection: React.FC = () => {
     <SectionWrapper
       id="services"
       index="01"
-      label={t('LABEL')}
       title={title}
       sidebarText={t('SIDEBAR_LEFT')}
-      sidebarRightText={t('SIDEBAR_RIGHT')}
     >
       <Content>
         <ServicesList>

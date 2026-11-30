@@ -17,36 +17,22 @@ const Disclaimer = styled.p`
   font-size: 0.8rem;
   line-height: 1.6;
   color: ${({ theme }) => theme.colors.muted};
-  margin-bottom: 32px;
+  margin: 8px 0 16px;
   max-width: 600px;
 `;
 
-const Industries = styled.div`
-  margin-bottom: 40px;
+const Industries = styled.details`
+  margin-top: 32px;
   max-width: 900px;
 
-  @media (max-width: 480px) {
-    margin-bottom: 32px;
+  summary {
+    width: fit-content;
+    padding: 10px 0;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .work-industries {
-    &__title {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.muted};
-      margin-bottom: 10px;
-    }
-
-    &__desc {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: ${({ theme }) => theme.colors.muted};
-      margin-bottom: 16px;
-      max-width: 720px;
-    }
-
     &__chips {
       display: flex;
       flex-wrap: wrap;
@@ -110,64 +96,50 @@ const BentoGrid = styled(motion.div)`
   }
 `;
 
-type ProjectId = 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust' | 'pp-platforma';
+type ProjectId = 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust';
 
 type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights'> & { id: ProjectId };
 
 // Role definitions for each project
 const projectRoles: Record<ProjectId, ProjectRole> = {
   'kas-pirmas': {
-    title: 'Solo',
+    title: 'SOLO',
     scope: ['Product', 'Mobile', 'Backend', 'Content Pipeline', 'Design', 'App Store'],
     teamSize: 1,
   },
   strive: {
-    title: 'Solo',
+    title: 'SOLO',
     scope: ['Frontend', 'Backend', 'AI', 'DevOps'],
     teamSize: 1,
   },
   withinly: {
-    title: 'Tech Lead',
+    title: 'TECH_LEAD',
     scope: ['Frontend', 'Backend', 'AI', 'DevOps'],
     teamSize: 2,
   },
   mcr: {
-    title: 'Solo',
+    title: 'SOLO',
     scope: ['Mobile', 'Backend', 'CMS', 'App Store'],
     teamSize: 1,
   },
   dara: {
-    title: 'Solo',
+    title: 'SOLO',
     scope: ['Frontend', 'AI Integration'],
     teamSize: 1,
   },
   'uk-tax': {
-    title: 'AI Engineer',
+    title: 'AI_ENGINEER',
     scope: ['Frontend AI', 'Backend AI'],
     teamSize: 1,
   },
   'circle-of-trust': {
-    title: 'Mobile Lead',
+    title: 'MOBILE_LEAD',
     scope: ['Mobile Frontend'],
     teamSize: 2,
-  },
-  'pp-platforma': {
-    title: 'Solo',
-    scope: ['Frontend', 'Backend', 'Infrastructure', 'DevOps'],
-    teamSize: 1,
   },
 };
 
 const projectsBase: ProjectBase[] = [
-  {
-    id: 'kas-pirmas',
-    title: 'Kas Pirmas',
-    tech: ['React Native', 'Expo', 'Supabase', 'SQLite', 'Python', 'RevenueCat'],
-    role: projectRoles['kas-pirmas'],
-    size: 'large',
-    link: 'https://kaspirmas.lt',
-    images: ['/images/proj/kas_pirmas_1.png', '/images/proj/kas_pirmas_2.png', '/images/proj/kas_pirmas_3.png'],
-  },
   {
     id: 'strive',
     title: 'Strive Learning',
@@ -183,6 +155,15 @@ const projectsBase: ProjectBase[] = [
       '/images/proj/strive_5.png',
       '/images/proj/strive_6.png',
     ],
+  },
+  {
+    id: 'kas-pirmas',
+    title: 'Kas Pirmas',
+    tech: ['React Native', 'Expo', 'Supabase', 'SQLite', 'Python', 'RevenueCat'],
+    role: projectRoles['kas-pirmas'],
+    size: 'large',
+    link: 'https://kaspirmas.lt',
+    images: ['/images/proj/kas_pirmas_1.png', '/images/proj/kas_pirmas_2.png', '/images/proj/kas_pirmas_3.png'],
   },
   {
     id: 'withinly',
@@ -221,14 +202,8 @@ const projectsBase: ProjectBase[] = [
     title: 'Circle of Trust',
     tech: ['React Native', 'GraphQL', 'Firebase', 'Branch.io'],
     role: projectRoles['circle-of-trust'],
-    size: 'wide',
+    size: 'large',
     images: ['/images/proj/cot_4.png', '/images/proj/cot_1.png', '/images/proj/cot_2.png', '/images/proj/cot_3.png'],
-  },
-  {
-    id: 'pp-platforma',
-    title: 'PP Platform',
-    tech: ['React', 'Node.js', 'MongoDB', 'Socket.IO', 'AWS S3'],
-    role: projectRoles['pp-platforma'],
   },
 ];
 
@@ -257,28 +232,12 @@ export const WorkSection: React.FC = () => {
   return (
     <SectionWrapper
       id="work"
-      index="03"
-      label={t('LABEL')}
+      index="02"
       title={title}
       sidebarText={t('SIDEBAR_LEFT')}
-      sidebarRightText={t('SIDEBAR_RIGHT')}
       alternate
     >
       <Content>
-        <Disclaimer>{t('DISCLAIMER')}</Disclaimer>
-
-        <Industries>
-          <div className="work-industries__title">{t('INDUSTRIES.TITLE')}</div>
-          <div className="work-industries__desc">{t('INDUSTRIES.DESCRIPTION')}</div>
-          <div className="work-industries__chips">
-            {industries.map((item) => (
-              <span key={item.label} className="work-industries__chip">
-                {item.label}
-              </span>
-            ))}
-          </div>
-        </Industries>
-
         <BentoGrid
           initial="hidden"
           whileInView="visible"
@@ -289,6 +248,18 @@ export const WorkSection: React.FC = () => {
             <ProjectCard key={project.id} project={project} />
           ))}
         </BentoGrid>
+
+        <Industries>
+          <summary>{t('INDUSTRIES.TITLE')}</summary>
+          <Disclaimer>{t('DISCLAIMER')}</Disclaimer>
+          <div className="work-industries__chips">
+            {industries.map((item) => (
+              <span key={item.label} className="work-industries__chip">
+                {item.label}
+              </span>
+            ))}
+          </div>
+        </Industries>
       </Content>
     </SectionWrapper>
   );

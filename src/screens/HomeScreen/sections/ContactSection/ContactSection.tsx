@@ -377,10 +377,8 @@ export const ContactSection: React.FC = () => {
     <SectionWrapper
       id="contact"
       index="04"
-      label={t('LABEL')}
       title={sectionTitle}
       sidebarText={t('SIDEBAR_LEFT')}
-      sidebarRightText={t('SIDEBAR_RIGHT')}
     >
       <Content>
         <IntroCol>
@@ -439,7 +437,6 @@ export const ContactSection: React.FC = () => {
             <TextArea
               id="message"
               name="message"
-              placeholder={t('FORM.MESSAGE_PLACEHOLDER')}
               value={formData.message}
               onChange={handleChange}
               required

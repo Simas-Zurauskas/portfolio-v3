@@ -11,7 +11,7 @@ This document is the canonical reference for assessing skill fit, scoping engage
 | **Name** | Simas Zurauskas |
 | **Location** | Klaipeda, Lithuania |
 | **Role** | Senior Full-Stack & AI Engineer |
-| **Experience** | 5+ years professional (10+ including earlier work) |
+| **Experience** | 6+ years professional (10+ including earlier work) |
 | **Availability** | Available for projects — freelance, contract, or full-time |
 | **Languages** | English (fluent), Lithuanian (native) |
 | **Education** | Turing College — AI Engineering (2025) — LLMs, RAG, Agents |
@@ -24,7 +24,7 @@ This document is the canonical reference for assessing skill fit, scoping engage
 
 ## Professional Summary
 
-Full-stack engineer who takes projects from first conversation to production — web, mobile, and AI. Works directly with founders and stakeholders without middlemen. Comfortable as the sole engineer on a product or leading a small team (up to 8). Has shipped 35+ production projects across 10+ industry domains.
+Applied AI and full-stack engineer who works directly with founders and engineering teams. Builds web and mobile products, integrates language models with customer data, and reviews existing AI workflows against real tasks. Strive demonstrates model cost accounting. Kas Pirmas demonstrates solo mobile delivery and a Python content pipeline. Has led teams of up to eight and shipped 35+ production projects across 10+ industry domains.
 
 Current positions:
 - **Tech Lead & AI Engineer** at Radical Company (UK, remote, full-time) — 2026–present
@@ -214,7 +214,7 @@ When evaluating whether a pitch/opportunity is a good fit, check against these c
 
 ### Weak fit signals
 
-- Java, C#, Python-heavy backends — JavaScript/TypeScript ecosystem only
+- Backend roles requiring extensive Java, C# or Python service ownership. TypeScript and Node.js are the strongest production backend stack. The Python evidence is the Kas Pirmas content pipeline.
 - iOS/Android native (Swift/Kotlin) as primary stack — React Native, not native
 - Low-code / no-code platforms — not the working style
 - Hardware / embedded systems — no experience

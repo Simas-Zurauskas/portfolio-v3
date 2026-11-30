@@ -352,19 +352,13 @@ function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
           }}
         >
           <div style={{ flex: 1, maxHeight: h - 160, overflow: 'hidden' }}>
-            <AccentPill>
-              <Dot />
-              <span>What I build</span>
-            </AccentPill>
-
-            <div style={{ height: 32 }} />
             <H1 style={{ fontSize: 68 }}>
-              Web. Mobile. <span style={{ color: '#ff8a5c' }}>AI</span>.
+              <span style={{ color: '#ff8a5c' }}>AI products</span> &amp; internal tools
             </H1>
             <div style={{ height: 22 }} />
             <H2 style={{ maxWidth: 900 }}>
-              Full-stack applications, cross-platform mobile products, and AI-powered workflows — from concept to
-              production.
+              I take AI features from prototype to launch. I build the interface, connect the model to your data and test
+              how it handles real requests.
             </H2>
 
             <div style={{ height: 32 }} />
@@ -381,7 +375,7 @@ function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
             <MetricRow>
               <Metric>
                 <MetricNum>Simas Žurauskas</MetricNum>
-                <MetricLabel>· AI Engineer</MetricLabel>
+                <MetricLabel>· Applied AI &amp; Full-Stack Engineer</MetricLabel>
               </Metric>
             </MetricRow>
             <Url>simaszurauskas.com</Url>

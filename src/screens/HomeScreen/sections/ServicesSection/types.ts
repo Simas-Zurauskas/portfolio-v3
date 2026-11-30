@@ -9,6 +9,6 @@ export type Service = {
   title: string;
   description: string;
   tech: string[];
-  projectCount: number;
+  projectCount?: number;
   credential?: Credential;
 };

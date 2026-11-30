@@ -133,15 +133,6 @@ const CommitmentsIntro = styled.div`
   }
 `;
 
-const CommitmentsLabel = styled.h3`
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.muted};
-  margin-bottom: 16px;
-`;
-
 const CommitmentsTagline = styled.p`
   font-size: 1.5rem;
   font-weight: 700;
@@ -237,10 +228,10 @@ const stagger: Variants = {
 };
 
 type PhaseKey = 'DISCOVERY' | 'DESIGN' | 'BUILD' | 'LAUNCH';
-type ExpectKey = 'ITERATIONS' | 'TRANSPARENT' | 'DIRECT' | 'OWNERSHIP' | 'FLEXIBLE' | 'SUPPORT';
+type ExpectKey = 'DIRECT' | 'OWNERSHIP' | 'FLEXIBLE' | 'SUPPORT';
 
 const PHASE_KEYS: PhaseKey[] = ['DISCOVERY', 'DESIGN', 'BUILD', 'LAUNCH'];
-const EXPECT_KEYS: ExpectKey[] = ['ITERATIONS', 'TRANSPARENT', 'DIRECT', 'OWNERSHIP', 'FLEXIBLE', 'SUPPORT'];
+const EXPECT_KEYS: ExpectKey[] = ['FLEXIBLE', 'DIRECT', 'OWNERSHIP', 'SUPPORT'];
 
 export const ProcessSection: React.FC = () => {
   const t = useTranslations('Process');
@@ -249,11 +240,9 @@ export const ProcessSection: React.FC = () => {
   return (
     <SectionWrapper
       id="process"
-      index="02"
-      label={t('LABEL')}
+      index="03"
       title={title}
       sidebarText={t('SIDEBAR_LEFT')}
-      sidebarRightText={t('SIDEBAR_RIGHT')}
     >
       <Content>
         <ProcessFlow>
@@ -280,7 +269,6 @@ export const ProcessSection: React.FC = () => {
 
         <CommitmentsSection>
           <CommitmentsIntro>
-            <CommitmentsLabel>{t('EXPECTATIONS.LABEL')}</CommitmentsLabel>
             <CommitmentsTagline>
               {t('EXPECTATIONS.TAGLINE_LINE1')}
               <br />

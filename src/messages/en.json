@@ -1,15 +1,15 @@
 {
   "Meta": {
-    "TITLE": "Simas Žurauskas | AI Engineer & Full-Stack Developer",
-    "DESCRIPTION": "Production AI features — RAG pipelines, LLM agents, chatbots — plus web and mobile apps in TypeScript, Next.js, Node.js, and React Native. Available for contract and freelance work."
+    "TITLE": "Simas Žurauskas | Applied AI & Full-Stack Engineer",
+    "DESCRIPTION": "Simas Žurauskas builds AI features for web and mobile products, tests existing AI workflows and develops custom software for operations teams."
   },
   "Nav": {
     "SERVICES": "Services",
     "PROCESS": "Process",
     "WORK": "Work",
     "CONTACT": "Contact",
-    "AVAILABLE": "Available",
-    "EMAIL_ME": "Email me"
+    "EMAIL_ME": "Contact me",
+    "ROLE": "Applied AI engineer"
   },
   "Common": {
     "COPY_EMAIL": "Copy email",
@@ -23,13 +23,12 @@
     "SWITCH_TO_LT": "Switch to Lithuanian"
   },
   "Hero": {
-    "AVAILABLE_FOR_PROJECTS": "Available for Projects",
-    "TITLE_LINE1": "I build",
-    "TITLE_ACCENT": "AI Soft",
-    "TITLE_SKETCH": "ware",
-    "DESCRIPTION": "AI engineering, shipped to production — RAG pipelines, LLM agents, and chatbots with real cost control. Backed by full-stack breadth: web and mobile apps, from architecture to deployment.",
-    "CTA_PRIMARY": "Start a Project",
-    "CTA_SECONDARY": "Explore Services",
+    "TITLE_LINE1": "AI products",
+    "TITLE_ACCENT": "& internal ",
+    "TITLE_SKETCH": "tools",
+    "DESCRIPTION": "I take AI features from prototype to launch. I build the interface, connect the model to your data and test how it handles real requests.",
+    "CTA_PRIMARY": "Discuss your project",
+    "CTA_SECONDARY": "See my work",
     "MORE": "More →",
     "MARQUEE": {
       "ITEMS": [
@@ -40,11 +39,8 @@
         "Mobile Apps",
         "SaaS Products",
         "MVP Development",
-        "Enterprise Solutions",
         "Real-time Features",
-        "API Development",
-        "AI Strategy",
-        "Scalable Architecture"
+        "API Development"
       ],
       "PRODUCTS_DELIVERED": "{count}+ Products Delivered",
       "YEARS_EXPERIENCE": "{count}+ Years Experience",
@@ -53,128 +49,88 @@
     "METRICS": {
       "YEARS": "Years",
       "PROJECTS": "Products",
-      "DOMAINS": "Domains"
+      "DOMAINS": "Industries"
     }
   },
   "Services": {
-    "LABEL": "Capabilities",
     "SIDEBAR_LEFT": "Services",
-    "SIDEBAR_RIGHT": "What I Do",
-    "TITLE": [
-      [{ "text": "How I Can" }],
-      [
-        { "text": "Help", "type": "accent" },
-        { "text": " you ship", "type": "muted" }
-      ]
-    ],
+    "TITLE": [[{ "text": "What I" }, { "text": " build", "type": "accent" }]],
     "ITEMS": {
-      "WEB": {
-        "TITLE": "Web Applications",
-        "DESCRIPTION": "Full-stack web products from architecture to deployment. Dashboards, SaaS platforms, e-commerce — built to scale."
+      "INTERNAL": {
+        "TITLE": "Custom internal tools",
+        "DESCRIPTION": "I build software around the rules your team works with. On one construction system, site managers track jobs while office staff handle payments and calculate bonuses."
       },
       "MOBILE": {
-        "TITLE": "Mobile Development",
-        "DESCRIPTION": "Cross-platform iOS and Android apps. From concept to App Store — native performance with shared codebase."
+        "TITLE": "Web and mobile apps",
+        "DESCRIPTION": "I design the screens, build the backend and release the app. For work that happens away from a desk, I build React Native apps that can run offline."
       },
       "AI": {
-        "TITLE": "AI & LLM Integration",
-        "DESCRIPTION": "Production-grade AI — LLM agents, RAG-powered chatbots, document intelligence, and multi-agent workflow automation, with cost metering and evaluation built in. Built to solve real problems, not just demo well."
-      },
-      "BACKEND": {
-        "TITLE": "Backend & Infrastructure",
-        "DESCRIPTION": "APIs, databases, cloud infrastructure, and CI/CD pipelines. Set up properly, so deploys are a non-event and scaling isn't a rewrite."
-      },
-      "DESIGN": {
-        "TITLE": "UI/UX Design",
-        "DESCRIPTION": "Product strategy, user flows, wireframes, and prototypes. Clear UX direction before development starts."
-      },
-      "UIUX": {
-        "TITLE": "UI/UX Implementation",
-        "DESCRIPTION": "Turning designs into production-ready interfaces. Design systems, responsive UI, motion, and accessibility."
+        "TITLE": "AI features",
+        "DESCRIPTION": "I integrate language models into existing apps and build the backend for long-running jobs, retries and usage-based billing."
       },
       "CONSULTING": {
-        "TITLE": "AI Strategy & Consulting",
-        "DESCRIPTION": "Architecture reviews, performance optimization, and technology decisions — plus AI adoption for teams: development policies, agent workflows, and standards that keep quality up while AI writes more of the code."
+        "TITLE": "Testing an AI workflow",
+        "DESCRIPTION": "Bring a few cases where your AI gave the wrong answer. I trace the failures, try a fix and show you which cases still need a human review."
       },
       "EXISTING": {
-        "TITLE": "Existing Projects",
-        "DESCRIPTION": "Already have a codebase? Bug fixes, feature additions, refactoring, or taking over maintenance. Fresh eyes on your product."
+        "TITLE": "Existing software",
+        "DESCRIPTION": "I can join a team mid-project, take over maintenance or stay on after release to fix bugs and build the next feature."
       }
     },
     "PROJECTS_LABEL": "projects delivered"
   },
   "Process": {
-    "LABEL": "How I Work",
     "SIDEBAR_LEFT": "Process",
-    "SIDEBAR_RIGHT": "Approach",
-    "TITLE": [[{ "text": "From Idea" }], [{ "text": "to Launch", "type": "accent" }]],
+    "TITLE": [[{ "text": "How I" }, { "text": " work", "type": "accent" }]],
     "PHASES": {
       "DISCOVERY": {
         "TITLE": "Discovery",
-        "DESCRIPTION": "Understanding your goals, users, and constraints. We align on scope, priorities, and what success looks like.",
+        "DESCRIPTION": "You show me how the job works today. We choose one thing the first version needs to do well.",
         "DURATION": "1–2 days"
       },
       "DESIGN": {
         "TITLE": "Design",
-        "DESCRIPTION": "Architecture decisions, tech stack, and wireframes. Building the blueprint before writing code.",
+        "DESCRIPTION": "I sketch the screens and map out where the data comes from. For AI features, we pick examples to test together.",
         "DURATION": "2–5 days"
       },
       "BUILD": {
         "TITLE": "Build",
-        "DESCRIPTION": "Iterative development with regular demos. You see progress every week, not just at the end.",
+        "DESCRIPTION": "You try a working version every week or two. We use your feedback to decide what to change next.",
         "DURATION": "2–12 weeks"
       },
       "LAUNCH": {
         "TITLE": "Launch",
-        "DESCRIPTION": "Deployment, monitoring, and handoff. Production-ready with documentation and support.",
+        "DESCRIPTION": "I deploy the app, set up monitoring and give you the documentation you need to run it.",
         "DURATION": "1–3 days"
       }
     },
     "EXPECTATIONS": {
-      "LABEL": "What to expect",
-      "TAGLINE_LINE1": "Clear terms,",
-      "TAGLINE_LINE2": "no surprises.",
+      "TAGLINE_LINE1": "Project",
+      "TAGLINE_LINE2": "terms",
       "FLEXIBLE": {
-        "TITLE": "Flexible Engagement",
-        "DESCRIPTION": "Hourly, fixed price, or retainer"
-      },
-      "ITERATIONS": {
-        "TITLE": "Iterative Delivery",
-        "DESCRIPTION": "Working software every 1–2 weeks"
+        "TITLE": "Pricing",
+        "DESCRIPTION": "We agree on the scope and price before work starts. I offer hourly, fixed-price and retainer arrangements."
       },
       "DIRECT": {
-        "TITLE": "No Middlemen",
-        "DESCRIPTION": "Direct Slack or email, fast responses"
+        "TITLE": "Contact",
+        "DESCRIPTION": "You reach me directly on Slack or by email."
       },
       "OWNERSHIP": {
-        "TITLE": "Full Ownership",
-        "DESCRIPTION": "Your code, your repo, clean handoff"
-      },
-      "TRANSPARENT": {
-        "TITLE": "Transparent Scope",
-        "DESCRIPTION": "Scope and price agreed before work starts"
+        "TITLE": "Code ownership",
+        "DESCRIPTION": "You own the source code and its repository."
       },
       "SUPPORT": {
-        "TITLE": "Post-Launch Support",
-        "DESCRIPTION": "Optional bug fixes and iterations"
+        "TITLE": "After launch",
+        "DESCRIPTION": "I can stay on for fixes and further releases."
       }
     }
   },
   "Work": {
-    "LABEL": "Selected Projects",
     "SIDEBAR_LEFT": "Work",
-    "SIDEBAR_RIGHT": "Projects",
-    "TITLE": [
-      [{ "text": "Real" }],
-      [
-        { "text": "Problems", "type": "accent" },
-        { "text": " solved", "type": "muted" }
-      ]
-    ],
-    "DISCLAIMER": "Some of my strongest work sits behind NDAs with agencies and clients, so not everything can be shown publicly. What follows is the part I can show — ask me about the rest.",
+    "TITLE": [[{ "text": "Selected" }, { "text": " work", "type": "accent" }]],
+    "DISCLAIMER": "My client work also includes a working-capital tool for a UK bank and a claims portal for an insurer. Some contracts limit what I can show here.",
     "INDUSTRIES": {
-      "TITLE": "Industry experience",
-      "DESCRIPTION": "Across both public and private engagements, I’ve shipped products in these domains:",
+      "TITLE": "Other client work and industries",
       "ITEMS": [
         { "label": "Cyber Security", "featured": true },
         { "label": "Banking & Financial Services", "featured": true },
@@ -196,56 +152,45 @@
     "PROJECTS": {
       "kas-pirmas": {
         "INDUSTRY": "EdTech",
-        "DESCRIPTION": "A prep app for the Lithuanian driving theory exam, live on Google Play. Every answer shows why, with the traffic-code paragraph behind it, and where it can, a rules engine works out the answer key instead of a person typing it. Over 4,000 questions with 3D-rendered scenes, a daily plan built on spaced repetition, and the whole free tier works offline with no account. I built all of it, from the content pipeline to the app, backend, website and design system.",
-        "HIGHLIGHTS": [
-          "From idea to Google Play in ten weeks, solo",
-          "4,000+ questions from my own content pipeline",
-          "Rules engine behind the answer key"
-        ]
+        "DESCRIPTION": "I built this app for the Lithuanian driving theory exam. Learners can practise offline without an account. Each answer includes an explanation and the relevant traffic rule.",
+        "HIGHLIGHTS": ["Solo launch in ten weeks", "4,000+ questions", "Rules engine for supported questions"]
       },
       "strive": {
         "INDUSTRY": "EdTech",
-        "DESCRIPTION": "Tell it what you want to learn — or upload your own material — and a chain of LangGraph agents designs the course and writes every lesson. An AI mentor sits inside each one, and spaced review makes it stick. I built this one for myself.",
-        "HIGHLIGHTS": [
-          "Chain of LangGraph agents",
-          "Courses from your own documents",
-          "Credits at real AI cost"
-        ]
+        "DESCRIPTION": "I built and run Strive. Learners upload their notes or describe a goal and get a course with quizzes and a tutor. When a model upgrade raised token costs by about a third, I kept the price learners paid the same.",
+        "HIGHLIGHTS": ["LangGraph course generation", "Quizzes and a tutor for each lesson", "Cost tracked per generation"]
       },
       "withinly": {
         "INDUSTRY": "HealthTech",
-        "DESCRIPTION": "A relationship and self-insight companion. Chat with an AI that remembers your history, take psychometric assessments, and get AI-written reports — an Inner Portrait for you, and a Relational Portrait once you sync with your partner.",
-        "HIGHLIGHTS": [
-          "RAG-powered companion agent",
-          "4 psychometric assessments",
-          "Partner-sync Relational Portraits"
-        ]
+        "DESCRIPTION": "People can talk to an AI that remembers earlier conversations and take four psychometric assessments. The app writes a personal report and, when partners link accounts, a report for the couple.",
+        "HIGHLIGHTS": ["RAG-powered companion agent", "4 psychometric assessments", "Partner-sync Relational Portraits"]
       },
       "mcr": {
         "INDUSTRY": "Lifestyle",
-        "DESCRIPTION": "Manchester place-discovery app. Browse curated venues synced daily from a WordPress CMS, save favorites, and hit 'surprise me' — an AI pipeline embeds your query, vector-searches the directory, and picks your next spot. Perk redemption and booking are built in.",
+        "DESCRIPTION": "An app for finding places to visit in Manchester. The directory syncs with WordPress daily. Tap “surprise me” and the app uses your search to pick a venue. You can also save a favourite or make a booking.",
         "HIGHLIGHTS": ["AI vector-search randomiser", "Daily WordPress content sync", "RevenueCat subscriptions"]
       },
       "dara": {
         "INDUSTRY": "SaaS",
-        "DESCRIPTION": "Drop in a candidate's raw CV — and the job spec, if you have it — and an AI agent restructures it into a polished, agency-branded PDF. Output is schema-locked to each template, rendered from JSX, and printed by headless Chrome. Refine it over chat until it's client-ready.",
+        "DESCRIPTION": "Recruiters upload a CV, request edits in chat and export a PDF in their agency’s format. I built the agent and the PDF rendering so each document follows the agency’s template.",
         "HIGHLIGHTS": ["Schema-locked LLM output", "JSX to headless-Chrome PDF", "Chat-driven CV refinement"]
       },
       "uk-tax": {
         "INDUSTRY": "FinTech",
-        "DESCRIPTION": "AI tax adviser for UK businesses and sole traders. Upload your financial documents — the agent interprets them and gives step-by-step, jargon-free guidance on tax savings and pay strategy.",
+        "DESCRIPTION": "A UK business owner or sole trader can upload financial documents and ask questions about tax and pay. The agent uses figures from those documents in its answers.",
         "HIGHLIGHTS": ["AI tax advice agent", "Document file processing", "Multi-step onboarding flow"]
       },
       "circle-of-trust": {
         "INDUSTRY": "Social",
-        "DESCRIPTION": "Networking app where connections mean something. People vouch for each other, recommendations come from real relationships, and the network grows through trust — not cold requests. iOS and Android.",
+        "DESCRIPTION": "Members vouch for people they know and pass on recommendations. They can connect in person by QR code on iOS or Android.",
         "HIGHLIGHTS": ["Trust-based recommendation engine", "QR code connection system", "52 MJML email templates"]
-      },
-      "pp-platforma": {
-        "INDUSTRY": "Construction",
-        "DESCRIPTION": "Construction project management system that keeps teams aligned. Track projects from start to finish, manage payments and bonuses, and give every role—from engineers to accountants—exactly the access they need.",
-        "HIGHLIGHTS": ["4-tier role system", "Payment cycle & bonus tracking", "Real-time project updates"]
       }
+    },
+    "ROLES": {
+      "SOLO": "Sole engineer",
+      "TECH_LEAD": "Tech lead",
+      "AI_ENGINEER": "AI engineer",
+      "MOBILE_LEAD": "Mobile lead"
     },
     "TEAM_OF": "Team of {count}",
     "LINK": {
@@ -254,24 +199,15 @@
     }
   },
   "Contact": {
-    "LABEL": "Get in Touch",
     "SIDEBAR_LEFT": "Contact",
-    "SIDEBAR_RIGHT": "Reach Out",
-    "TITLE": [
-      [{ "text": "Let's" }],
-      [
-        { "text": "Work", "type": "accent" },
-        { "text": " together", "type": "muted" }
-      ]
-    ],
-    "DESCRIPTION": "Have a project in mind, or still figuring out what it needs? Either works. Drop me a message or reach out directly.",
+    "TITLE": [[{ "text": "Get in" }, { "text": " touch", "type": "accent" }]],
+    "DESCRIPTION": "Tell me what you want to build or fix and who will use it. A few lines are enough.",
     "FORM": {
       "NAME_LABEL": "Name",
       "NAME_PLACEHOLDER": "Your name",
       "EMAIL_LABEL": "Email",
       "EMAIL_PLACEHOLDER": "your@email.com",
       "MESSAGE_LABEL": "Message",
-      "MESSAGE_PLACEHOLDER": "Tell me about your project...",
       "SUBMIT": "Send Message",
       "SUBMIT_LOADING": "Sending...",
       "SUBMIT_SUCCESS": "Sent!",
@@ -288,7 +224,7 @@
     }
   },
   "Footer": {
-    "TAGLINE": "AI & Full-Stack Engineer",
+    "TAGLINE": "Applied AI & Full-Stack Engineer",
     "CREDENTIAL_TITLE": "AI Engineering",
     "CREDENTIAL_ISSUED": "Issued June 2025",
     "CREDENTIAL_ID_PREFIX": "ID:",

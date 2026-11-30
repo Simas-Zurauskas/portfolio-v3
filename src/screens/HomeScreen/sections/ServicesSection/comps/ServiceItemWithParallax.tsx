@@ -280,9 +280,11 @@ export const ServiceItemWithParallax: React.FC<{ service: Service }> = ({ servic
             </TechPill>
           ))}
         </TechStack>
-        <ProjectCount variants={contentVariants}>
-          <span>{service.projectCount}+</span> {t('PROJECTS_LABEL')}
-        </ProjectCount>
+        {service.projectCount !== undefined && (
+          <ProjectCount variants={contentVariants}>
+            <span>{service.projectCount}+</span> {t('PROJECTS_LABEL')}
+          </ProjectCount>
+        )}
       </ServiceMeta>
     </ServiceItem>
   );
