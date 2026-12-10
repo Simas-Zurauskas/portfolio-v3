@@ -1,7 +1,7 @@
 export type CardSize = 'regular' | 'wide' | 'tall' | 'large';
 
 export type ProjectRole = {
-  title: 'SOLO' | 'TECH_LEAD' | 'AI_ENGINEER' | 'MOBILE_LEAD';
+  title: 'SOLO' | 'CO_CREATOR' | 'TECH_LEAD' | 'AI_ENGINEER' | 'MOBILE_LEAD';
   scope: string[]; // e.g., ["Frontend", "Backend", "AI", "DevOps"]
   teamSize: number; // 1 = solo
 };

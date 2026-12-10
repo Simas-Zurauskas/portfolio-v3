@@ -150,6 +150,11 @@
       ]
     },
     "PROJECTS": {
+      "repperoni": {
+        "INDUSTRY": "Social",
+        "DESCRIPTION": "„Repperoni“ leidžia draugų grupei kartu skaičiuoti bet ką: atsispaudimus, perskaitytus puslapius, šaltus dušus. Kiekvienas įrašas iškart atsiranda rezultatų lentoje, kurią mato tik grupė, o draugai gali reaguoti ir komentuoti. Kodą, dizainą ir dokumentaciją rašė AI agentai; mes sprendėme, ką kurti, tikrinome rezultatą ir testavome savo telefonuose.",
+        "HIGHLIGHTS": ["Kodą, dizainą ir dokumentaciją rašė AI agentai", "Agentai užduotis ima iš „Notion“ lentos", "Kodą peržiūri atskiras agentas"]
+      },
       "kas-pirmas": {
         "INDUSTRY": "EdTech",
         "DESCRIPTION": "Šią programėlę sukūriau besiruošiantiems B kategorijos teorijos egzaminui. Mokytis galima be interneto ir be paskyros. Prie kiekvieno atsakymo pateikiamas paaiškinimas ir atitinkamas KET punktas.",
@@ -188,6 +193,7 @@
     },
     "ROLES": {
       "SOLO": "Kūriau savarankiškai",
+      "CO_CREATOR": "Bendraautorius",
       "TECH_LEAD": "Techninis vadovas",
       "AI_ENGINEER": "AI inžinierius",
       "MOBILE_LEAD": "Mobiliosios programėlės kūrimo vadovas"

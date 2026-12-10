@@ -96,12 +96,17 @@ const BentoGrid = styled(motion.div)`
   }
 `;
 
-type ProjectId = 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust';
+type ProjectId = 'repperoni' | 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust';
 
 type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights'> & { id: ProjectId };
 
 // Role definitions for each project
 const projectRoles: Record<ProjectId, ProjectRole> = {
+  repperoni: {
+    title: 'CO_CREATOR',
+    scope: ['Product', 'AI Agent Workflow', 'Mobile', 'Backend', 'Design', 'App Store'],
+    teamSize: 2,
+  },
   'kas-pirmas': {
     title: 'SOLO',
     scope: ['Product', 'Mobile', 'Backend', 'Content Pipeline', 'Design', 'App Store'],
@@ -140,6 +145,19 @@ const projectRoles: Record<ProjectId, ProjectRole> = {
 };
 
 const projectsBase: ProjectBase[] = [
+  {
+    id: 'repperoni',
+    title: 'Repperoni',
+    tech: ['React Native', 'Expo', 'Supabase', 'Cloudflare Workers', 'Astro', 'AI Agents'],
+    role: projectRoles.repperoni,
+    size: 'large',
+    link: 'https://repperoni.com',
+    images: [
+      '/images/proj/repperoni_screens_1.png',
+      '/images/proj/repperoni_hero.png',
+      '/images/proj/repperoni_screens_2.png',
+    ],
+  },
   {
     id: 'strive',
     title: 'Strive Learning',

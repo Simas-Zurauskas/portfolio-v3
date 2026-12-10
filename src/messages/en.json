@@ -150,6 +150,11 @@
       ]
     },
     "PROJECTS": {
+      "repperoni": {
+        "INDUSTRY": "Social",
+        "DESCRIPTION": "Repperoni lets a group of friends count anything together: push-ups, pages read, cold showers. Each log appears live on a scoreboard only the group can see, and friends react and comment. AI agents wrote the code, design and documentation; we decided what to build, reviewed the work and tested it on our phones.",
+        "HIGHLIGHTS": ["Code, design and docs by AI agents", "Agents take tasks from a Notion board", "Code review by a separate agent"]
+      },
       "kas-pirmas": {
         "INDUSTRY": "EdTech",
         "DESCRIPTION": "I built this app for the Lithuanian driving theory exam. Learners can practise offline without an account. Each answer includes an explanation and the relevant traffic rule.",
@@ -188,6 +193,7 @@
     },
     "ROLES": {
       "SOLO": "Sole engineer",
+      "CO_CREATOR": "Co-creator",
       "TECH_LEAD": "Tech lead",
       "AI_ENGINEER": "AI engineer",
       "MOBILE_LEAD": "Mobile lead"
