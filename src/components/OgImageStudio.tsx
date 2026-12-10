@@ -353,21 +353,21 @@ function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
         >
           <div style={{ flex: 1, maxHeight: h - 160, overflow: 'hidden' }}>
             <H1 style={{ fontSize: 68 }}>
-              <span style={{ color: '#ff8a5c' }}>AI products</span> &amp; internal tools
+              <span style={{ color: '#ff8a5c' }}>AI products</span> &amp; agent systems
             </H1>
             <div style={{ height: 22 }} />
             <H2 style={{ maxWidth: 900 }}>
-              I take AI features from prototype to launch. I build the interface, connect the model to your data and test
-              how it handles real requests.
+              I build products on language models, and set up the agents that write software and the reviews that
+              check them.
             </H2>
 
             <div style={{ height: 32 }} />
             <Chips>
-              <ChipAccent>Next.js</ChipAccent>
-              <Chip>React Native</Chip>
+              <ChipAccent>Applied AI</ChipAccent>
+              <Chip>Agent engineering</Chip>
               <ChipAccent>LangGraph</ChipAccent>
               <Chip>TypeScript</Chip>
-              <Chip>GraphQL</Chip>
+              <Chip>React Native</Chip>
             </Chips>
           </div>
 
@@ -375,7 +375,7 @@ function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
             <MetricRow>
               <Metric>
                 <MetricNum>Simas Žurauskas</MetricNum>
-                <MetricLabel>· Applied AI &amp; Full-Stack Engineer</MetricLabel>
+                <MetricLabel>· Tech Lead &amp; AI Engineer</MetricLabel>
               </Metric>
             </MetricRow>
             <Url>simaszurauskas.com</Url>

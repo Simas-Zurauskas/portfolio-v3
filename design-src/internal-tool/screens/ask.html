@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask the notes (design, demo)</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* A designed proposal, not a built function. No model produced this answer; all data invented (see ../data.md).
+     Violet marks the AI-written part only. The notes people wrote stay neutral. */
+  .app .col { width: 760px; margin: 0 auto; }
+  .app .top { margin-bottom: 12px; }
+  .app .sub { font-size: 13.5px; }
+  .app .btn { font-size: 13.5px; }
+
+  .app .q { padding: 11px 16px 13px; margin-bottom: 12px; }
+  .app .q small { display: block; font-size: 13.5px; color: var(--muted); }
+  .app .q p { margin-top: 2px; font-size: 17px; font-weight: 600; letter-spacing: -0.005em; }
+
+  .app .answer {
+    padding: 14px 16px 16px 18px;
+    background: var(--ai-tint);
+    border: 1px solid color-mix(in srgb, var(--ai) 24%, #fff);
+    border-left: 4px solid var(--ai);
+    border-radius: 5px;
+  }
+  .app .answer header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .app .answer h2 { font-size: 15.5px; font-weight: 600; }
+  .app .answer .ai-label, .app .answer .ai-label::before { font-size: 13.5px; }
+  .app .answer .from { margin-left: auto; font-size: 13.5px; color: var(--muted); }
+  .app .answer p { font-size: 14.5px; line-height: 1.5; }
+  .app .answer p b { font-weight: 600; }
+  .app .cite { margin-left: 2px; font-size: 13.5px; font-weight: 600; color: var(--ai); }
+  .app .answer p .cite { position: relative; top: -3px; }
+
+  .app .answer table { margin: 10px 0; border: 1px solid color-mix(in srgb, var(--ai) 16%, #fff); }
+  .app .answer th { padding: 8px 12px; font-size: 13.5px; background: var(--ai-tint); border-bottom: 1px solid color-mix(in srgb, var(--ai) 16%, #fff); }
+  .app .answer td { height: 36px; }
+  .app .answer tr:last-child td { border-bottom: none; }
+  .app .answer td small { margin-left: 6px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+
+  .app .check { display: flex; align-items: center; gap: 8px; margin: 12px 0 12px; font-size: 14px; font-weight: 500; color: var(--warn); }
+  .app .check svg { flex: none; }
+
+  .app .src-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 15.5px; font-weight: 600; }
+  .app .src-h small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
+  .app .srcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .app .src { padding: 11px 14px 13px; }
+  .app .src h3 { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; line-height: 22px; }
+  .app .src .n { display: grid; place-items: center; width: 22px; height: 22px; font-size: 13.5px; font-weight: 600; background: var(--tint); border-radius: 4px; }
+  .app .src .by { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+  .app .src blockquote { margin: 5px 0 0; font-size: 13.5px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<!-- "Ask the notes": a designed AI screen for the owner. Not built; all data invented (see ../data.md). -->
+<div class="app">
+  <div class="bar">
+    <div class="mark"><div><i></i><i></i><i></i></div></div>
+    <div class="nav"><span>Projects</span><span class="on">Week</span><span>Shared projects</span><span>People</span><span>Payouts</span><span>Billing</span></div>
+    <div class="who"><span>Jonas D.</span><span class="role">Owner</span></div>
+  </div>
+  <div class="page">
+    <div class="col">
+      <div class="top">
+        <h1>Ask the notes</h1>
+        <span class="sub">Answers come from the weekly project notes</span>
+        <span class="spacer"></span>
+        <span class="btn">+ New question</span>
+      </div>
+
+      <div class="card q">
+        <small>Your question · 13 Nov 2026, 09:12</small>
+        <p>Which projects have waited longest for an outside approval?</p>
+      </div>
+
+      <section class="answer">
+        <header>
+          <h2>Answer</h2>
+          <span class="ai-label">Written by AI</span>
+          <span class="from">From the notes on 48 live projects</span>
+        </header>
+        <p><b>Linden Ave 7</b> has waited longest, 46 days for a facade sign-off.<span class="cite">[1]</span> The three longest waits:</p>
+        <table>
+          <thead><tr><th>Project</th><th>Waiting for</th><th>Since</th><th class="num">Days</th><th>Source</th></tr></thead>
+          <tbody>
+          <tr><td class="strong">Linden Ave 7<small>Northfield</small></td><td>Planning office: facade sign-off</td><td>28 Sep</td><td class="num strong">46</td><td><span class="cite">[1]</span></td></tr>
+          <tr><td class="strong">Castle St 112<small>Eastmere</small></td><td>Water company: connection terms</td><td>9 Oct</td><td class="num strong">35</td><td><span class="cite">[2]</span></td></tr>
+          <tr><td class="strong">Park St 19<small>Milton</small></td><td>Fire service: escape plan review</td><td>16 Oct</td><td class="num strong">28</td><td><span class="cite">[3]</span></td></tr>
+          </tbody>
+        </table>
+        <p>The water company promises its terms by the end of November.<span class="cite">[2]</span></p>
+      </section>
+
+      <p class="check">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 14.3 13.5H1.7L8 2.2Z"/><path d="M8 6.6v3.2"/><path d="M8 11.6v.1"/></svg>
+        Check the sources before you decide.
+      </p>
+
+      <h2 class="src-h">Sources <small>3 notes</small></h2>
+      <div class="srcs">
+        <div class="card src">
+          <h3><span class="n">1</span>Linden Ave 7</h3>
+          <div class="by">Tomas B. · 13 Nov</div>
+          <blockquote>“Facade drawings at the planning office since 28 Sep. Called, still no date.”</blockquote>
+        </div>
+        <div class="card src">
+          <h3><span class="n">2</span>Castle St 112</h3>
+          <div class="by">Eglė S. · 12 Nov</div>
+          <blockquote>“Water company has our request from 9 Oct. Terms promised by end of November.”</blockquote>
+        </div>
+        <div class="card src">
+          <h3><span class="n">3</span>Park St 19</h3>
+          <div class="by">Greta M. · 6 Nov</div>
+          <blockquote>“Fire service got the escape plan on 16 Oct. No reply, reminder sent today.”</blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

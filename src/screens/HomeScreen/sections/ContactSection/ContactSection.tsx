@@ -30,15 +30,22 @@ const Description = styled.p`
   font-size: 1rem;
   line-height: 1.7;
   color: ${({ theme }) => theme.colors.muted};
-  margin-bottom: 48px;
+  margin-bottom: 40px;
   max-width: 600px;
+
+  @media (max-width: 1024px) {
+    margin-bottom: 24px;
+  }
 `;
 
 const EmailRow = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 48px;
+
+  @media (max-width: 1024px) {
+    margin-bottom: 40px;
+  }
 
   a {
     color: ${({ theme }) => theme.colors.foreground};
@@ -117,11 +124,9 @@ const FormGroup = styled.div`
 `;
 
 const Label = styled.label`
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.muted};
+  color: ${({ theme }) => theme.colors.foreground};
 `;
 
 const Input = styled.input`
@@ -246,9 +251,6 @@ const ReplyTime = styled.span`
     opacity: 0.7;
   }
 
-  @media (max-width: 480px) {
-    justify-content: center;
-  }
 `;
 
 const StatusMessage = styled.p<{ $type: 'success' | 'error' }>`
@@ -265,9 +267,8 @@ const StatusMessage = styled.p<{ $type: 'success' | 'error' }>`
 `;
 
 const RecaptchaNotice = styled.p`
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: ${({ theme }) => theme.colors.muted};
-  margin-top: 16px;
 
   a {
     color: ${({ theme }) => theme.colors.muted};
@@ -376,9 +377,9 @@ export const ContactSection: React.FC = () => {
   return (
     <SectionWrapper
       id="contact"
-      index="04"
       title={sectionTitle}
       sidebarText={t('SIDEBAR_LEFT')}
+      alternate
     >
       <Content>
         <IntroCol>

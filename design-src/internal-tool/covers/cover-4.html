@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover 4: where AI fits, and where it does not</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* The window shows a designed screen, not a built one: the note says so.
+     Violet appears once, on the AI-written answer inside the window. The verdict card stays neutral. */
+  .head { top: 172px; width: 510px; }
+  .head h1 { font-size: 62px; }
+  .head .lede { max-width: 450px; }
+  .win { left: 632px; top: 172px; }
+
+  .float { left: 88px; top: 500px; width: 620px; padding: 22px 28px 22px; color: var(--ink); }
+  .float h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 19px; font-weight: 600; }
+  .float h3 small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .float ul { margin-top: 12px; }
+  .float li { display: grid; grid-template-columns: 148px 1fr 40px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+  .float li b { font-size: 17px; font-weight: 600; }
+  .float li span { font-size: 15.5px; color: var(--muted); }
+  .float li i { font-size: 17px; font-style: normal; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .float .away { padding-top: 14px; border-top: 1px solid var(--line-strong); font-size: 16px; font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="cover paper">
+  <div class="kicker">Custom internal tool</div>
+  <div class="note">Designed, not built yet. Demo data.</div>
+
+  <div class="head">
+    <h1>Where AI fits, and where it doesn’t.</h1>
+    <p class="lede">An audit before any AI was built found most of the value in plain software.</p>
+  </div>
+
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><span>Ask the notes</span></div>
+    <iframe src="../screens/ask.html" title="Ask the notes"></iframe>
+  </div>
+
+  <div class="float">
+    <h3>The audit’s verdicts <small>ideas</small></h3>
+    <ul>
+      <li><b>Do</b><span>AI as a one-off job</span><i>2</i></li>
+      <li><b>Plain software</b><span>A screen or a field, no model</span><i>11</i></li>
+      <li><b>Buy</b><span>An assistant that already exists</span><i>4</i></li>
+      <li><b>Later</b><span>Only if the plain version falls short</span><i>2</i></li>
+      <li><b>No</b><span>Too risky, or too little to gain</span><i>9</i></li>
+    </ul>
+    <p class="away">AI stays away from pay, bonuses and who gets which work.</p>
+  </div>
+</main>
+</body>
+</html>

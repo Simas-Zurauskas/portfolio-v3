@@ -191,7 +191,8 @@ export const SectionTitle = styled.h3`
   font-weight: 600;
   color: ${cvColors.accent};
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  /* Wider tracking makes PDF text extraction split the heading into single letters. */
+  letter-spacing: 0.04em;
   margin: 0 0 10px 0;
   padding-bottom: 6px;
   border-bottom: 1px solid ${cvColors.border};
@@ -411,6 +412,12 @@ export const SectionNote = styled.p`
   font-style: italic;
   color: ${cvColors.light};
   margin: 0 0 10px 0;
+
+  a {
+    color: ${cvColors.accent};
+    text-decoration: none;
+    white-space: nowrap;
+  }
 `;
 export const ProjectsGrid = styled.div``;
 export const ProjectCard = styled.div<{ $featured?: boolean }>``;

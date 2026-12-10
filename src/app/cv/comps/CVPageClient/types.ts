@@ -43,6 +43,9 @@ export type CV = {
   projects: ProjectEntry[];
   /** Agent skills and workflows of my own, shown as their own section. */
   systemsNote?: string;
+  /** The public repository the note points to, clickable in the exported PDF. */
+  systemsLinkLabel?: string;
+  systemsLinkUrl?: string;
   systems: ProjectEntry[];
 };
 

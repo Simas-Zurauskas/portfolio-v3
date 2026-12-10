@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover 3: each role sees its own view</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .head { top: 126px; }
+  .head h1 { font-size: 62px; }
+  .head .lede { max-width: none; white-space: nowrap; }
+
+  /* Three windows stacked on one centre line, 92px apart, so each top bar shows in full.
+     The front one is at full scale; the two behind step back by 3% each. */
+  .win { transform-origin: 0 0; }
+  .win.owner { left: 426px; top: 318px; transform: scale(.94); z-index: 2; }
+  .win.lead { left: 409px; top: 410px; transform: scale(.97); z-index: 3; }
+  .win.eng { left: 392px; top: 502px; z-index: 4; }
+
+  /* A label per window, level with its top bar, joined to it by a leader line as on a drawing */
+  .tagline { position: absolute; left: 88px; z-index: 5; }
+  .tagline div { display: flex; align-items: center; gap: 14px; height: 24px; }
+  .tagline b { font-size: 18px; font-weight: 600; white-space: nowrap; }
+  .tagline i { flex: 1; height: 1px; background: #0d253852; }
+  .tagline p { margin-top: 5px; font-size: 15px; white-space: nowrap; line-height: 1.45; color: var(--muted); }
+  .tagline.owner { top: 359px; width: 338px; }
+  .tagline.lead { top: 452px; width: 321px; }
+  .tagline.eng { top: 546px; width: 304px; }
+</style>
+</head>
+<body>
+<main class="cover paper">
+  <div class="kicker">Custom internal tool</div>
+  <div class="note">Screens recreated with demo data</div>
+
+  <div class="head">
+    <h1>Each role sees its own view.</h1>
+    <p class="lede">The owner, project leads and outside engineers each get only what they need.</p>
+  </div>
+
+  <div class="tagline owner">
+    <div><b>Owner</b><i></i></div>
+    <p>Every project, the people,<br>payouts and billing.</p>
+  </div>
+  <div class="tagline lead">
+    <div><b>Project lead</b><i></i></div>
+    <p>Their own projects,<br>progress and pay.</p>
+  </div>
+  <div class="tagline eng">
+    <div><b>Outside engineer</b><i></i></div>
+    <p>Their part of a project.<br>No prices, nobody else's pay.</p>
+  </div>
+
+  <div class="win owner">
+    <div class="chrome"><i></i><i></i><i></i><span>Projects</span></div>
+    <iframe src="../screens/projects.html" title="Owner: projects"></iframe>
+  </div>
+  <div class="win lead">
+    <div class="chrome"><i></i><i></i><i></i><span>My projects</span></div>
+    <iframe src="../screens/lead.html" title="Project lead: my projects"></iframe>
+  </div>
+  <div class="win eng">
+    <div class="chrome"><i></i><i></i><i></i><span>My projects</span></div>
+    <iframe src="../screens/engineer.html" title="Outside engineer: my projects"></iframe>
+  </div>
+</main>
+</body>
+</html>

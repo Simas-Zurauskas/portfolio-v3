@@ -10,15 +10,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components';
 import { LanguageSwitch } from './comps';
 
-type NavLinkId = 'services' | 'process' | 'work' | 'contact';
+type NavLinkId = 'work' | 'agents' | 'experience' | 'hire';
 
-const NAV_LINK_IDS: NavLinkId[] = ['services', 'work', 'process', 'contact'];
+const NAV_LINK_IDS: NavLinkId[] = ['work', 'agents', 'experience', 'hire'];
 
 const NAV_LINK_KEYS: Record<NavLinkId, string> = {
-  services: 'SERVICES',
-  process: 'PROCESS',
   work: 'WORK',
-  contact: 'CONTACT',
+  agents: 'AGENTS',
+  experience: 'EXPERIENCE',
+  hire: 'HIRE',
 };
 
 const StyledNav = styled.nav`
@@ -56,8 +56,8 @@ const StyledNav = styled.nav`
       }
 
       @media (max-width: 768px) {
-        padding-left: calc(40px + 24px);
-        padding-right: calc(40px + 24px);
+        padding-left: 24px;
+        padding-right: 24px;
       }
 
       @media (max-width: 480px) {
@@ -83,10 +83,8 @@ const StyledNav = styled.nav`
     }
 
     &__role {
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: ${({ theme }) => theme.colors.muted};
 
       @media (max-width: 400px) {
@@ -109,10 +107,8 @@ const StyledNav = styled.nav`
     }
 
     &__link {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.875rem;
+      font-weight: 500;
       color: ${({ theme }) => theme.colors.muted};
       transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       background: none;
@@ -525,7 +521,7 @@ export const Nav: React.FC = () => {
             {mobileMenuOpen && (
               <MobileMenuOverlay initial="closed" animate="open" exit="closed" variants={menuVariants}>
                 <MobileMenuContent>
-                  {NAV_LINK_IDS.map((id, index) => (
+                  {NAV_LINK_IDS.map((id) => (
                     <MobileNavLink
                       key={id}
                       variants={linkVariants}
@@ -533,7 +529,6 @@ export const Nav: React.FC = () => {
                       onClick={() => scrollToSection(id)}
                     >
                       {t(NAV_LINK_KEYS[id])}
-                      <span>0{index + 1}</span>
                     </MobileNavLink>
                   ))}
                 </MobileMenuContent>

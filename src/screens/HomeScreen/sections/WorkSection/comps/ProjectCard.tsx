@@ -38,23 +38,78 @@ const getGridSpan = (size?: CardSize) => {
 
 const Card = styled(motion.article)<StyledCardProps>`
   position: relative;
-  display: ${({ $size }) => ($size === 'large' ? 'grid' : 'flex')};
-  ${({ $size }) =>
-    $size === 'large'
-      ? `
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  `
-      : 'flex-direction: column;'}
+  display: flex;
+  flex-direction: column;
   background: ${({ theme }) => theme.colors.surface};
   border: 1.5px solid ${({ theme }) => theme.hex.border};
   border-radius: 2px;
   overflow: hidden;
+  /* Clear the fixed nav when a link scrolls to this card. A card that has not been revealed yet
+     still sits 70px lower (its own and the section's entrance offsets), so the margin covers both. */
+  scroll-margin-top: 140px;
   transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
 
   ${({ $size }) => getGridSpan($size)}
+
+  /* Large card, desktop: the text sits under the image in two columns.
+     Left: what it is, the role and the links. Right: the account of the work. */
+  @media (min-width: 1025px) {
+    &[data-size='large'] .project-card__content {
+      display: grid;
+      grid-template-columns: minmax(240px, 4fr) 8fr;
+      grid-template-areas:
+        'header desc'
+        'role desc'
+        'footer high'
+        'footer tech';
+      align-items: start;
+      gap: 14px clamp(32px, 5vw, 64px);
+      padding: 36px 40px 40px;
+    }
+
+    &[data-size='large'] .project-card__header {
+      grid-area: header;
+    }
+
+    &[data-size='large'] .project-card__title {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+    }
+
+    &[data-size='large'] .project-card__role {
+      grid-area: role;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    &[data-size='large'] .project-card__footer {
+      grid-area: footer;
+      align-self: end;
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    &[data-size='large'] .project-card__description {
+      grid-area: desc;
+      max-width: 64ch;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    &[data-size='large'] .project-card__highlights {
+      grid-area: high;
+      margin-top: 4px;
+    }
+
+    &[data-size='large'] .project-card__tech {
+      grid-area: tech;
+      margin-top: 0;
+      padding-top: 4px;
+    }
+  }
 
   /* 4-column grid window: a span-5 card would create a phantom 0px implicit track */
   @media (max-width: 1200px) and (min-width: 1025px) {
@@ -100,18 +155,11 @@ const Card = styled(motion.article)<StyledCardProps>`
       overflow: hidden;
       border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
+      /* A large card opens with its intro image across the full width */
       ${({ $size }) =>
         $size === 'large' &&
         `
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-        aspect-ratio: 16/11;
-        
-        @media (max-width: 900px) {
-          border-right: none;
-          border-bottom: 1px solid var(--border);
-          aspect-ratio: 16/9;
-        }
+        aspect-ratio: 16/9;
       `}
 
       /* Grid pattern background */
@@ -146,20 +194,17 @@ const Card = styled(motion.article)<StyledCardProps>`
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    &__industry {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      padding: 6px 12px;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      background: ${({ theme }) => theme.colors.surface};
-      color: ${({ theme }) => theme.colors.foreground};
-      border: 1px solid ${({ theme }) => theme.colors.border};
-      backdrop-filter: blur(8px);
-      z-index: 15;
+    /* The claim this piece of work supports, first in the row of badges */
+    &__claim {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: ${({ theme }) => theme.colors.background};
+      background: ${({ theme }) => theme.colors.foreground};
+      border: 1px solid ${({ theme }) => theme.colors.foreground};
+      border-radius: 2px;
     }
 
     &__complexity {
@@ -226,10 +271,8 @@ const Card = styled(motion.article)<StyledCardProps>`
       align-items: center;
       gap: 6px;
       padding: 5px 10px;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 600;
       color: ${({ theme }) => theme.colors.accent};
       background: ${({ theme }) => theme.hex.accent}12;
       border: 1px solid ${({ theme }) => theme.hex.accent}30;
@@ -247,9 +290,8 @@ const Card = styled(motion.article)<StyledCardProps>`
       align-items: center;
       gap: 5px;
       padding: 5px 10px;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      font-weight: 500;
       color: ${({ theme }) => theme.colors.muted};
       background: ${({ theme }) => theme.colors.surfaceAlt};
       border: 1px solid ${({ theme }) => theme.colors.border};
@@ -313,14 +355,24 @@ const Card = styled(motion.article)<StyledCardProps>`
 
     &__tech-tag {
       padding: 4px 10px;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 500;
       color: ${({ theme }) => theme.colors.muted};
       background: ${({ theme }) => theme.colors.surface};
       border: 1px solid ${({ theme }) => theme.colors.border};
       transition: border-color 0.2s ease, color 0.2s ease;
+
+      /* Phones: one quiet line of text instead of a wall of chips */
+      @media (max-width: 600px) {
+        padding: 0;
+        font-size: 0.8125rem;
+        background: none;
+        border: none;
+
+        &:not(:last-child)::after {
+          content: ' ·';
+        }
+      }
 
       @media (hover: hover) {
         &:hover {
@@ -337,13 +389,18 @@ const Card = styled(motion.article)<StyledCardProps>`
       margin-top: 8px;
       padding-top: 12px;
       border-top: 1px solid ${({ theme }) => theme.colors.border};
+
+      /* Phones: the description already carries these points */
+      @media (max-width: 600px) {
+        display: none;
+      }
     }
 
     &__highlight {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       color: ${({ theme }) => theme.colors.muted};
 
       &::before {
@@ -356,10 +413,66 @@ const Card = styled(motion.article)<StyledCardProps>`
       }
     }
 
+    /* The unnamed client platform has no screens: three figures take the image's place */
+    &__image-container--figures {
+      aspect-ratio: auto;
+    }
+
+    &__figures {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 clamp(24px, 4vw, 56px);
+      padding: clamp(28px, 3.6vw, 44px) clamp(24px, 3.4vw, 40px) clamp(24px, 3vw, 36px);
+      color: ${({ theme }) => theme.colors.foreground};
+
+      @media (max-width: 760px) {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    &__figure {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 16px;
+      border-top: 1.5px solid ${({ theme }) => theme.colors.foreground};
+    }
+
+    &__figure-value {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__figure-label {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: ${({ theme }) => theme.colors.muted};
+    }
+
+    &__figures-note {
+      grid-column: 1 / -1;
+      margin-top: clamp(18px, 2.4vw, 28px);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: ${({ theme }) => theme.colors.muted};
+    }
+
     &__footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
+
+      @media (max-width: 600px) {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
       margin-top: auto;
       padding-top: 16px;
       border-top: 1px solid ${({ theme }) => theme.colors.border};
@@ -378,13 +491,21 @@ const Card = styled(motion.article)<StyledCardProps>`
       border: 1px solid ${({ theme }) => theme.colors.border};
       border-radius: 2px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      text-decoration: none;
+      transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
       min-height: 44px; /* Touch-friendly target */
 
+      /* Phones: the links share one row */
       @media (max-width: 600px) {
-        width: 100%;
+        flex: 1 1 0;
         justify-content: center;
-        padding: 14px 20px;
+        padding: 12px 14px;
+        font-size: 0.875rem;
       }
 
       @media (hover: hover) {
@@ -435,24 +556,33 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const t = useTranslations('Work');
-  const { title, description, industry, tech, highlights, images, size, link, linkLabel, role } = project;
+  const { id, title, description, industry, tech, highlights, images, ground, figures, figuresNote, size, links, role } =
+    project;
   const isLargeCard = size === 'large' || size === 'tall';
   const slideImages = images && images.length > 0 ? images : [];
-  const hasLink = Boolean(link);
   const isSolo = role.teamSize === 1;
-
-  const handleLinkClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (link) {
-      window.open(link, '_blank', 'noopener,noreferrer');
-    }
-  };
+  const hasTeam = typeof role.teamSize === 'number' && role.teamSize > 1;
 
   return (
-    <Card variants={cardVariants} $size={size}>
-      <div className="project-card__image-container">
-        <ImageSlider images={slideImages} alt={title} />
-        <span className="project-card__industry">{industry}</span>
+    <Card variants={cardVariants} $size={size} data-size={size} id={`work-${id}`}>
+      <div
+        className={`project-card__image-container ${
+          figures && figures.length > 0 ? 'project-card__image-container--figures' : ''
+        }`}
+      >
+        {figures && figures.length > 0 ? (
+          <div className="project-card__figures">
+            {figures.map((figure) => (
+              <div className="project-card__figure" key={figure.label}>
+                <span className="project-card__figure-value">{figure.value}</span>
+                <span className="project-card__figure-label">{figure.label}</span>
+              </div>
+            ))}
+            {figuresNote && <span className="project-card__figures-note">{figuresNote}</span>}
+          </div>
+        ) : (
+          <ImageSlider images={slideImages} alt={title} ground={ground} />
+        )}
       </div>
 
       <div className="project-card__content">
@@ -461,14 +591,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </div>
 
         <div className="project-card__role">
+          <span className="project-card__claim">{industry}</span>
           <span className="project-card__role-badge">
             {isSolo ? <User /> : <Users />}
             {t(`ROLES.${role.title}`)}
           </span>
-          {!isSolo && (
+          {hasTeam && (
             <span className="project-card__role-team">
               <Users />
-              {t('TEAM_OF', { count: role.teamSize })}
+              {t('TEAM_OF', { count: role.teamSize ?? 0 })}
             </span>
           )}
         </div>
@@ -493,12 +624,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           ))}
         </div>
 
-        {hasLink && (
+        {links && links.length > 0 && (
           <div className="project-card__footer">
-            <button className="project-card__link-btn" onClick={handleLinkClick}>
-              {linkLabel || t('LINK.VISIT_SITE')}
-              <ExternalLink />
-            </button>
+            {links.map((link) => (
+              <a
+                key={link.href}
+                className="project-card__link-btn"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t(`LINK.${link.labelKey}`)}
+                <ExternalLink aria-hidden="true" />
+              </a>
+            ))}
           </div>
         )}
       </div>

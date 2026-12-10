@@ -51,9 +51,7 @@ All duration values across the project sit between 0.3 s and 1.0 s, with 0.6 s b
 **Where it is used:**
 - Hero (`containerVariants` + `revealUpVariants`)
 - SectionWrapper (`containerVariants` + `contentVariants`)
-- ProcessSection (`stagger` + `fadeUp`)
 - WorkSection (`gridVariants` + `cardVariants` in ProjectCard)
-- ServiceItemWithParallax (`wrapperVariants` + `contentVariants`)
 
 **Code (Hero.tsx):**
 
@@ -87,9 +85,7 @@ const revealUpVariants: Variants = {
 |---|---|---|
 | Hero | 0.1 | 0.3 |
 | SectionWrapper | 0.15 | 0.2 |
-| ProcessSection (commitments) | 0.06 | -- |
 | WorkSection (bento grid) | 0.3 | 0.2 |
-| ServiceItemWithParallax | 0.1 | 0.1 |
 
 ---
 
@@ -562,7 +558,7 @@ Note that the Hero uses `once: false`, meaning its animations can replay if the 
 
 ### `whileInView` (declarative)
 
-Used in SectionWrapper, ProcessSection, WorkSection, and ServiceItemWithParallax where the animation is fire-and-forget.
+Used in SectionWrapper and WorkSection where the animation is fire-and-forget.
 
 ```tsx
 <motion.div
@@ -584,10 +580,7 @@ The project uses consistent `viewport` options across sections:
 | Component | `once` | `amount` / `margin` | Notes |
 |---|---|---|---|
 | SectionWrapper | `true` | `margin: '-100px'` | Triggers 100 px before element enters viewport |
-| ProcessSection (flow steps) | `true` | `margin: '-50px'` | Slightly earlier trigger for smaller elements |
-| ProcessSection (commitments) | `true` | `margin: '-50px'` | |
 | WorkSection (bento grid) | `true` | `margin: '-100px'` | |
-| ServiceItemWithParallax | `true` | `margin: '-50px'` | |
 | Hero | `false` | `margin: '-100px'` | Re-triggers on scroll back |
 
 The negative margin convention means "trigger before the element is fully in the viewport." A `-100px` margin triggers the animation when the element is 100 px away from the viewport edge, giving the impression that content appears just as the user reaches it rather than after a visible delay.
@@ -598,3 +591,13 @@ The negative margin convention means "trigger before the element is fully in the
 
 - [Design System](design-system.md) -- covers `GlobalStyles.tsx` including the `prefers-reduced-motion` rule, GPU acceleration hints, and CSS custom properties that theme the accent colors used in animation gradients.
 - [Sections & Components](sections-and-components.md) -- documents the component tree and explains where each animated section lives in the page hierarchy.
+
+---
+
+## Motion added with the 2026-12 home page
+
+These pieces do not use Framer Motion variants. Each one shows a still when the visitor asks for reduced motion.
+
+| Piece | File | How it runs |
+|---|---|---|
+| Hero entrance | `sections/Hero/variants/Hero1.tsx` | Once on load, CSS keyframes, about 1.6 s: headline lines rise through masks, text and buttons settle, the product rule draws from the centre, then the three products seat 90 ms apart. Off under reduced motion. It does not loop. |

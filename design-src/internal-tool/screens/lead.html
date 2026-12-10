@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My projects, project lead (demo)</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Page-specific: taller rows, the progress stepper, the weekly tick */
+  .app table { table-layout: fixed; }
+  .app td { height: 60px; }
+  .app tr.sel td.d2 { background: #f8e6cf; }
+  .app tbody tr:last-child td { border-bottom: none; }
+  .proj b { display: block; font-weight: 600; }
+  .proj span { color: var(--muted); }
+  .done { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+  .app .meter u { position: absolute; top: 0; bottom: 0; background: #8fa5b8; border-radius: 0 3px 3px 0; }
+
+  .step { vertical-align: middle; display: inline-flex; align-items: center; height: 32px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 4px; }
+  .step i { width: 30px; text-align: center; font-style: normal; font-size: 17px; line-height: 30px; color: var(--muted); }
+  .step b { min-width: 54px; text-align: center; font-weight: 500; line-height: 30px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .step.new { border-color: var(--navy); box-shadow: 0 0 0 3px #0d253814; }
+  .step.new b { font-weight: 600; }
+  .was { vertical-align: middle; margin-left: 10px; color: var(--muted); }
+
+  .appr { display: flex; align-items: center; gap: 10px; }
+  .tick { display: flex; align-items: center; gap: 9px; }
+  .box { position: relative; flex: none; width: 18px; height: 18px; background: var(--raised); border: 1.5px solid var(--line-strong); border-radius: 4px; }
+  .box.on { background: var(--navy); border-color: var(--navy); }
+  .box.on::after { content: ''; position: absolute; left: 5px; top: 1.5px; width: 4.5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .help { margin-top: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- A project lead's own projects: report progress, submit it for approval, tick the weekly check.
+     Existing function of the tool; all data invented (see ../data.md). No pay on this screen; that is "My pay". -->
+<div class="app">
+  <div class="bar">
+    <div class="mark"><div><i></i><i></i><i></i></div></div>
+    <div class="nav"><span class="on">My projects</span><span>Shared projects</span><span>My pay</span></div>
+    <div class="who"><span>Rasa V.</span><span class="role">Project lead</span></div>
+  </div>
+  <div class="page">
+    <div class="top">
+      <h1>My projects</h1>
+      <span class="sub">5 live</span>
+    </div>
+    <div class="chips">
+      <span class="chip on">Live <b>5</b></span>
+      <span class="chip">Finished</span>
+      <span class="chip">On hold</span>
+    </div>
+    <div class="card">
+      <table>
+        <colgroup><col style="width:78px"><col style="width:190px"><col style="width:122px"><col style="width:150px"><col style="width:212px"><col style="width:192px"><col style="width:126px"></colgroup>
+        <thead><tr><th>No.</th><th>Project</th><th>Deadline</th><th>Done</th><th>Report progress</th><th>Approval</th><th>Weekly check</th></tr></thead>
+        <tbody>
+        <tr class="sel"><td class="muted">P-2641</td><td class="proj"><b>Pine St 14</b><span>Harbourgate</span></td><td class="d2">2026-11-30</td><td><div class="done"><div class="meter"><i style="width:40%"></i><u style="left:40%;width:5%"></u></div><span class="muted">40%</span></div></td><td><span class="step new"><i>−</i><b>45%</b><i>+</i></span><span class="was">was 40%</span></td><td><span class="btn primary">Submit for approval</span></td><td><div class="tick"><span class="box on"></span>Checked</div></td></tr>
+        <tr><td class="muted">P-2617</td><td class="proj"><b>Peace St 58</b><span>Kingsport</span></td><td class="d1">2027-01-15</td><td><div class="done"><div class="meter"><i style="width:95%"></i></div><span class="muted">95%</span></div></td><td><span class="step"><i>−</i><b>95%</b><i>+</i></span></td><td><div class="appr"><span class="pill ok">Approved</span><span class="muted">10 Nov</span></div></td><td><div class="tick"><span class="box on"></span>Checked</div></td></tr>
+        <tr><td class="muted">P-2612</td><td class="proj"><b>Mill St 21</b><span>Marlow</span></td><td class="d1">2026-12-31</td><td><div class="done"><div class="meter"><i style="width:60%"></i></div><span class="muted">60%</span></div></td><td><span class="step"><i>−</i><b>60%</b><i>+</i></span></td><td><div class="appr"><span class="pill ok">Approved</span><span class="muted">10 Nov</span></div></td><td><div class="tick"><span class="box on"></span>Checked</div></td></tr>
+        <tr><td class="muted">P-2608</td><td class="proj"><b>Willow St 4</b><span>Ashford</span></td><td class="d0">2027-03-31</td><td><div class="done"><div class="meter"><i style="width:40%"></i></div><span class="muted">40%</span></div></td><td><span class="step"><i>−</i><b>40%</b><i>+</i></span></td><td><div class="appr"><span class="pill ok">Approved</span><span class="muted">6 Nov</span></div></td><td><div class="tick muted"><span class="box"></span>Not yet</div></td></tr>
+        <tr><td class="muted">P-2595</td><td class="proj"><b>Green St 33</b><span>Harbourgate</span></td><td class="d2">2026-12-10</td><td><div class="done"><div class="meter"><i style="width:70%"></i></div><span class="muted">70%</span></div></td><td><span class="step"><i>−</i><b>70%</b><i>+</i></span></td><td><div class="appr"><span class="pill ok">Approved</span><span class="muted">6 Nov</span></div></td><td><div class="tick muted"><span class="box"></span>Not yet</div></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">5 projects</td><td class="muted" style="font-weight:400">1 change to submit</td><td class="muted" style="font-weight:400">4 approved in November</td><td class="muted" style="font-weight:400">3 of 5 this week</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="help">Progress you submit goes to the owner for approval.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -19,10 +19,6 @@ const StyledFooter = styled.footer`
   }
 
   @media (max-width: 768px) {
-    --gutter: 40px;
-  }
-
-  @media (max-width: 480px) {
     grid-template-columns: 1fr;
   }
 
@@ -39,14 +35,14 @@ const StyledFooter = styled.footer`
 
   &::before {
     left: var(--gutter);
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
       display: none;
     }
   }
 
   &::after {
     right: var(--gutter);
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
       display: none;
     }
   }
@@ -55,7 +51,7 @@ const StyledFooter = styled.footer`
     &__sidebar {
       grid-column: 1;
 
-      @media (max-width: 480px) {
+      @media (max-width: 768px) {
         display: none;
       }
     }
@@ -64,8 +60,12 @@ const StyledFooter = styled.footer`
       grid-column: 2;
       padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 80px);
 
-      @media (max-width: 480px) {
+      @media (max-width: 768px) {
         grid-column: 1;
+        padding: 48px 24px;
+      }
+
+      @media (max-width: 480px) {
         padding: 40px 20px;
       }
     }
@@ -73,7 +73,7 @@ const StyledFooter = styled.footer`
     &__sidebar-right {
       grid-column: 3;
 
-      @media (max-width: 480px) {
+      @media (max-width: 768px) {
         display: none;
       }
     }
@@ -134,11 +134,9 @@ const StyledFooter = styled.footer`
     }
 
     &__link-title {
-      font-size: 0.6rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.muted};
+      color: ${({ theme }) => theme.colors.foreground};
       margin-bottom: 4px;
     }
 
@@ -147,8 +145,8 @@ const StyledFooter = styled.footer`
       font-weight: 500;
 
       @media (pointer: coarse) {
-        padding: 8px 0;
-        margin: -4px 0;
+        padding: 11px 0;
+        margin: -8px 0;
       }
       color: ${({ theme }) => theme.colors.foreground};
       text-decoration: none;
@@ -182,6 +180,11 @@ const StyledFooter = styled.footer`
       min-width: unset;
       flex-shrink: 0;
       padding: 0;
+
+      @media (pointer: coarse) {
+        width: 40px;
+        height: 40px;
+      }
 
       @media (pointer: coarse) {
         width: 40px;
@@ -237,9 +240,8 @@ const StyledFooter = styled.footer`
     }
 
     &__copyright {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: ${({ theme }) => theme.colors.muted};
-      letter-spacing: 0.02em;
     }
 
     &__social {
@@ -283,9 +285,8 @@ const StyledFooter = styled.footer`
       gap: 8px;
       margin-top: 12px;
       padding: 6px 10px;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       color: ${({ theme }) => theme.colors.muted};
-      letter-spacing: 0.02em;
       text-decoration: none;
       border: 1px solid ${({ theme }) => theme.colors.border};
       background: ${({ theme }) => theme.colors.surface};
@@ -371,7 +372,7 @@ const StyledFooter = styled.footer`
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       color: ${({ theme }) => theme.colors.muted};
 
       &:not(:last-child) {
@@ -385,7 +386,7 @@ const StyledFooter = styled.footer`
 
       code {
         font-family: 'SF Mono', 'Fira Code', monospace;
-        font-size: 0.6rem;
+        font-size: 0.75rem;
         padding: 2px 6px;
         background: ${({ theme }) => theme.hex.accent}10;
         color: ${({ theme }) => theme.colors.accent};
@@ -462,11 +463,17 @@ export const Footer: React.FC = () => {
                 <button className="footer__link" onClick={() => scrollToSection('top')}>
                   {t('HOME')}
                 </button>
-                <button className="footer__link" onClick={() => scrollToSection('services')}>
-                  {tNav('SERVICES')}
-                </button>
                 <button className="footer__link" onClick={() => scrollToSection('work')}>
                   {tNav('WORK')}
+                </button>
+                <button className="footer__link" onClick={() => scrollToSection('agents')}>
+                  {tNav('AGENTS')}
+                </button>
+                <button className="footer__link" onClick={() => scrollToSection('experience')}>
+                  {tNav('EXPERIENCE')}
+                </button>
+                <button className="footer__link" onClick={() => scrollToSection('hire')}>
+                  {tNav('HIRE')}
                 </button>
                 <button className="footer__link" onClick={() => scrollToSection('contact')}>
                   {tNav('CONTACT')}

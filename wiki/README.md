@@ -2,7 +2,7 @@
 
 ## What is Personal Workspace?
 
-Personal Workspace is the bilingual (English / Lithuanian) portfolio website for Simas Zurauskas, a senior full-stack developer. Built with Next.js 15 App Router and React 19, the site presents professional services, work history, and a contact form across five main sections — Hero, Services, Process, Work, and Contact. It also includes developer-only tooling such as a multi-variant CV page with PDF export and an OG Image Studio. The site is deployed on Vercel and uses Turbopack for both development and production builds.
+Personal Workspace is the bilingual (English / Lithuanian) portfolio website for Simas Zurauskas, a tech lead and AI engineer. Built with Next.js 15 App Router and React 19, the home page has a first screen and five sections: Selected work, Agent engineering, Experience, Work with me and Contact. It also includes developer-only tooling such as a multi-variant CV page with PDF export and an OG Image Studio. The site is deployed on Vercel and uses Turbopack for both development and production builds.
 
 ## Tech Stack
 
@@ -35,12 +35,13 @@ src/
 │   ├── og/         # OG Image Studio
 │   └── layout.tsx  # Root layout
 ├── screens/        # Page-level screen components
-│   └── HomeScreen/ # Main page with 5 sections
+│   └── HomeScreen/ # Main page: first screen and 5 sections
 │       └── sections/
 │           ├── Hero/
-│           ├── ServicesSection/
-│           ├── ProcessSection/
 │           ├── WorkSection/
+│           ├── AgentsSection/
+│           ├── ExperienceSection/
+│           ├── HireSection/
 │           └── ContactSection/
 ├── components/     # Shared UI components
 │   ├── Nav/        # Navigation bar

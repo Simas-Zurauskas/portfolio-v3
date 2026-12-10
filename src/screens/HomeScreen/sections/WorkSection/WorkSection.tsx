@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { motion, Variants } from 'framer-motion';
 import { SectionWrapper } from '@/components';
 import { useTranslations } from 'next-intl';
-import { Project, ProjectRole } from './types';
+import { Project, ProjectFigure, ProjectRole } from './types';
 import { ProjectCard } from './comps';
 
 const Content = styled.div`
@@ -13,61 +13,94 @@ const Content = styled.div`
   max-width: 1200px;
 `;
 
-const Disclaimer = styled.p`
-  font-size: 0.8rem;
-  line-height: 1.6;
+const Intro = styled.p`
+  max-width: 60ch;
+  margin: -16px 0 40px;
+  font-size: 1.125rem;
+  line-height: 1.7;
   color: ${({ theme }) => theme.colors.muted};
-  margin: 8px 0 16px;
-  max-width: 600px;
+
+  @media (max-width: 480px) {
+    margin: -8px 0 28px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 `;
 
-const Industries = styled.details`
-  margin-top: 32px;
-  max-width: 900px;
+/* Client AI work that cannot be shown: a plain list under the cards */
+const More = styled.div`
+  margin-top: 20px;
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1.5px solid ${({ theme }) => theme.hex.border};
+  border-radius: 2px;
 
-  summary {
-    width: fit-content;
-    padding: 10px 0;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .work-industries {
-    &__chips {
+  .more {
+    &__head {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 24px;
+      padding: 18px clamp(20px, 3vw, 32px);
+      border-bottom: 1px solid ${({ theme }) => theme.colors.border};
     }
 
-    &__chip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      font-size: 0.65rem;
-      font-weight: 650;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.muted};
-      background: ${({ theme }) => theme.colors.surface};
-      border: 1px solid ${({ theme }) => theme.colors.border};
-      border-radius: 2px;
-      white-space: nowrap;
-      transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease,
-        color 0.2s ease,
-        box-shadow 0.2s ease;
+    &__label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: ${({ theme }) => theme.colors.foreground};
+    }
 
-      @media (hover: hover) {
-        &:hover {
-          border-color: ${({ theme }) => theme.hex.foreground}22;
-          color: ${({ theme }) => theme.colors.foreground};
-          transform: translateY(-1px);
+    &__note {
+      font-size: 0.875rem;
+      color: ${({ theme }) => theme.colors.muted};
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: clamp(20px, 2.6vw, 28px) clamp(20px, 3vw, 32px);
+      border-right: 1px solid ${({ theme }) => theme.colors.border};
+
+      &:last-child {
+        border-right: none;
+      }
+
+      @media (max-width: 900px) {
+        border-right: none;
+        border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+
+        &:last-child {
+          border-bottom: none;
         }
       }
+    }
+
+    &__title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: ${({ theme }) => theme.colors.foreground};
+    }
+
+    &__text {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: ${({ theme }) => theme.colors.muted};
     }
   }
 `;
@@ -96,9 +129,11 @@ const BentoGrid = styled(motion.div)`
   }
 `;
 
-type ProjectId = 'repperoni' | 'kas-pirmas' | 'strive' | 'withinly' | 'mcr' | 'dara' | 'uk-tax' | 'circle-of-trust';
+type ProjectId = 'repperoni' | 'kas-pirmas' | 'strive' | 'internal-tool' | 'cyber-platform';
 
-type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights'> & { id: ProjectId };
+type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights' | 'figures' | 'figuresNote'> & {
+  id: ProjectId;
+};
 
 // Role definitions for each project
 const projectRoles: Record<ProjectId, ProjectRole> = {
@@ -117,32 +152,19 @@ const projectRoles: Record<ProjectId, ProjectRole> = {
     scope: ['Frontend', 'Backend', 'AI', 'DevOps'],
     teamSize: 1,
   },
-  withinly: {
-    title: 'TECH_LEAD',
-    scope: ['Frontend', 'Backend', 'AI', 'DevOps'],
-    teamSize: 2,
-  },
-  mcr: {
+  'internal-tool': {
     title: 'SOLO',
-    scope: ['Mobile', 'Backend', 'CMS', 'App Store'],
+    scope: ['Product', 'Frontend', 'Backend', 'Hosting', 'AI audit'],
     teamSize: 1,
   },
-  dara: {
-    title: 'SOLO',
-    scope: ['Frontend', 'AI Integration'],
-    teamSize: 1,
-  },
-  'uk-tax': {
-    title: 'AI_ENGINEER',
-    scope: ['Frontend AI', 'Backend AI'],
-    teamSize: 1,
-  },
-  'circle-of-trust': {
-    title: 'MOBILE_LEAD',
-    scope: ['Mobile Frontend'],
-    teamSize: 2,
+  'cyber-platform': {
+    title: 'MAIN_ENGINEER',
+    scope: ['Frontend', 'Backend', 'Reports'],
   },
 };
+
+// Each product opens with its own composed hero image; the store screens follow.
+// `ground` is the image set's own background colour, sampled from its edges.
 
 const projectsBase: ProjectBase[] = [
   {
@@ -151,27 +173,32 @@ const projectsBase: ProjectBase[] = [
     tech: ['React Native', 'Expo', 'Supabase', 'Cloudflare Workers', 'Astro', 'AI Agents'],
     role: projectRoles.repperoni,
     size: 'large',
-    link: 'https://repperoni.com',
+    ground: '#243fac',
+    links: [
+      { labelKey: 'VISIT_SITE', href: 'https://repperoni.com' },
+      { labelKey: 'GOOGLE_PLAY', href: 'https://play.google.com/store/apps/details?id=com.repperoni' },
+    ],
     images: [
-      '/images/proj/repperoni_screens_1.png',
       '/images/proj/repperoni_hero.png',
+      '/images/proj/repperoni_screens_1.png',
       '/images/proj/repperoni_screens_2.png',
     ],
   },
   {
     id: 'strive',
-    title: 'Strive Learning',
+    title: 'Strive',
     tech: ['Next.js', 'LangGraph', 'OpenAI', 'Stripe', 'MongoDB'],
     role: projectRoles.strive,
     size: 'large',
-    link: 'https://www.strive-learning.com',
+    ground: '#244a3b',
+    links: [{ labelKey: 'VISIT_SITE', href: 'https://www.strive-learning.com' }],
+    // Strive's own showcase covers (Strive/showcase-covers), re-laid out at 16:9 and rendered at 2x
     images: [
-      '/images/proj/strive_1.png',
-      '/images/proj/strive_2.png',
-      '/images/proj/strive_3.png',
-      '/images/proj/strive_4.png',
-      '/images/proj/strive_5.png',
-      '/images/proj/strive_6.png',
+      '/images/proj/strive-cover-1.webp',
+      '/images/proj/strive-cover-2.webp',
+      '/images/proj/strive-cover-3.webp',
+      '/images/proj/strive-cover-4.webp',
+      '/images/proj/strive-cover-5.webp',
     ],
   },
   {
@@ -180,48 +207,37 @@ const projectsBase: ProjectBase[] = [
     tech: ['React Native', 'Expo', 'Supabase', 'SQLite', 'Python', 'RevenueCat'],
     role: projectRoles['kas-pirmas'],
     size: 'large',
-    link: 'https://kaspirmas.lt',
-    images: ['/images/proj/kas_pirmas_1.png', '/images/proj/kas_pirmas_2.png', '/images/proj/kas_pirmas_3.png'],
+    ground: '#123d2d',
+    links: [
+      { labelKey: 'VISIT_SITE', href: 'https://kaspirmas.lt' },
+      { labelKey: 'GOOGLE_PLAY', href: 'https://play.google.com/store/apps/details?id=lt.kurybiniskodas.ket' },
+    ],
+    // The first image is a cover composed for this site in the app's store style (design-src/kas-pirmas).
+    images: ['/images/proj/kas-pirmas-cover.webp', '/images/proj/kas_pirmas_2.png', '/images/proj/kas_pirmas_3.png'],
   },
   {
-    id: 'withinly',
-    title: 'Withinly',
-    tech: ['Next.js', 'LangGraph', 'OpenAI', 'Pinecone', 'Stripe'],
-    role: projectRoles.withinly,
-    size: 'wide',
-    link: 'https://withinly.app',
-    images: ['/images/proj/withinly_1.png', '/images/proj/withinly_2.png', '/images/proj/withinly_3.png'],
-  },
-  {
-    id: 'mcr',
-    title: "Manchester's Finest",
-    tech: ['React Native', 'Expo', 'MongoDB', 'RevenueCat'],
-    role: projectRoles.mcr,
-    images: ['/images/proj/mcr_phone.png'],
-  },
-  {
-    id: 'dara',
-    title: 'Dara Intellitech',
-    tech: ['Next.js', 'Puppeteer', 'LangGraph', 'TypeScript'],
-    role: projectRoles.dara,
-    images: ['/images/proj/dara_1.png'],
-  },
-  {
-    id: 'uk-tax',
-    title: 'WiseMind AI',
-    tech: ['Next.js', 'LangGraph', 'OpenAI', 'MongoDB', 'Stripe'],
-    role: projectRoles['uk-tax'],
-    size: 'wide',
-    link: 'https://app.wisemindai.co.uk',
-    images: ['/images/proj/wise_mind_1.png'],
-  },
-  {
-    id: 'circle-of-trust',
-    title: 'Circle of Trust',
-    tech: ['React Native', 'GraphQL', 'Firebase', 'Branch.io'],
-    role: projectRoles['circle-of-trust'],
+    // A client's internal tool. The firm is not named and no real screen or figure is shown:
+    // the covers are rebuilt in English with invented data (design-src/internal-tool).
+    id: 'internal-tool',
+    title: 'Internal tool',
+    tech: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'AWS'],
+    role: projectRoles['internal-tool'],
     size: 'large',
-    images: ['/images/proj/cot_4.png', '/images/proj/cot_1.png', '/images/proj/cot_2.png', '/images/proj/cot_3.png'],
+    ground: '#0d2538',
+    images: [
+      '/images/proj/tool-cover-1.webp',
+      '/images/proj/tool-cover-2.webp',
+      '/images/proj/tool-cover-3.webp',
+      '/images/proj/tool-cover-4.webp',
+    ],
+  },
+  {
+    // Client under NDA: no name, no screens. The card shows figures in place of screens.
+    id: 'cyber-platform',
+    title: 'Cyber-risk platform',
+    tech: ['TypeScript', 'React', 'Apollo GraphQL', 'Node.js', 'AWS Fargate', 'Cypress'],
+    role: projectRoles['cyber-platform'],
+    size: 'large',
   },
 ];
 
@@ -241,21 +257,27 @@ export const WorkSection: React.FC = () => {
   const title = t.raw('TITLE') as Array<Array<{ text: string; type?: 'normal' | 'accent' | 'muted' }>>;
   const projects: Project[] = projectsBase.map((p) => ({
     ...p,
+    title: p.id === 'cyber-platform' || p.id === 'internal-tool' ? t(`PROJECTS.${p.id}.TITLE`) : p.title,
     description: t(`PROJECTS.${p.id}.DESCRIPTION`),
     industry: t(`PROJECTS.${p.id}.INDUSTRY`),
     highlights: (t.raw(`PROJECTS.${p.id}.HIGHLIGHTS`) as unknown as string[]) || [],
+    ...(p.id === 'cyber-platform'
+      ? {
+          figures: t.raw('PROJECTS.cyber-platform.FIGURES') as unknown as ProjectFigure[],
+          figuresNote: t('PROJECTS.cyber-platform.NDA'),
+        }
+      : {}),
   }));
-  const industries = (t.raw('INDUSTRIES.ITEMS') as unknown as Array<{ label: string; featured?: boolean }>) || [];
 
   return (
     <SectionWrapper
       id="work"
-      index="02"
       title={title}
       sidebarText={t('SIDEBAR_LEFT')}
       alternate
     >
       <Content>
+        <Intro>{t('INTRO')}</Intro>
         <BentoGrid
           initial="hidden"
           whileInView="visible"
@@ -267,17 +289,20 @@ export const WorkSection: React.FC = () => {
           ))}
         </BentoGrid>
 
-        <Industries>
-          <summary>{t('INDUSTRIES.TITLE')}</summary>
-          <Disclaimer>{t('DISCLAIMER')}</Disclaimer>
-          <div className="work-industries__chips">
-            {industries.map((item) => (
-              <span key={item.label} className="work-industries__chip">
-                {item.label}
-              </span>
-            ))}
+        <More>
+          <div className="more__head">
+            <span className="more__label">{t('MORE.LABEL')}</span>
+            <span className="more__note">{t('MORE.NOTE')}</span>
           </div>
-        </Industries>
+          <ul className="more__list">
+            {(t.raw('MORE.ITEMS') as unknown as Array<{ title: string; text: string }>).map((item) => (
+              <li className="more__item" key={item.title}>
+                <span className="more__title">{item.title}</span>
+                <span className="more__text">{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </More>
       </Content>
     </SectionWrapper>
   );

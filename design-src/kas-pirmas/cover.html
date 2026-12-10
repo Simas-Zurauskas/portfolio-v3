@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kas Pirmas cover (16:9)</title>
+<!-- A portfolio cover in the app's own store language (ket-ui-lab/src/store/compose): the forest ground,
+     the name, one phrase on the lime marker, real captures in a phone frame. Captures are the shipped app.
+     No junction screen on this cover. Render: node render.mjs -->
+<style>
+  @font-face { font-family: 'Crimson Pro'; font-weight: 600; src: url('fonts/CrimsonPro-SemiBold.ttf'); }
+  @font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url('fonts/BeVietnamPro-Regular.ttf'); }
+  @font-face { font-family: 'Be Vietnam Pro'; font-weight: 500; src: url('fonts/BeVietnamPro-Medium.ttf'); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    color: #f4f1e6;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(46% 70% at 70% 46%, rgba(52, 168, 116, 0.34), transparent 72%),
+      linear-gradient(160deg, #1b4a3b 0%, #173f33 45%, #0e2c23 100%);
+  }
+  body::before { content: ''; position: absolute; inset: 0; background: url('img/grain.svg') 0 0 / 320px 320px; opacity: 0.045; mix-blend-mode: overlay; }
+
+  .brand { position: absolute; left: 88px; top: 74px; width: 232px; }
+  .brand img { display: block; width: 100%; }
+
+  .copy { position: absolute; left: 88px; top: 338px; width: 600px; }
+  h1 { margin: 0; font: 600 68px/1.06 'Crimson Pro', serif; white-space: nowrap; letter-spacing: -0.012em; }
+  .mk { position: relative; z-index: 0; white-space: nowrap; color: #0f2e25; padding: 0 0.12em; margin: 0 -0.04em 0 0.06em; }
+  .mk::before { content: ''; position: absolute; z-index: -1; inset: 0.1em -0.02em 0.02em; background: url('img/band.svg') center / 100% 100% no-repeat; }
+  .lede { margin: 30px 0 0; max-width: 430px; font-size: 22px; line-height: 1.5; color: #c4d6cb; }
+
+  /* Phone: a dark rim, a black bezel, the capture, the camera island */
+  .dev {
+    --w: 270px;
+    position: absolute;
+    width: var(--w);
+    padding: calc(var(--w) * 0.012);
+    border-radius: calc(var(--w) * 0.168);
+    background: linear-gradient(145deg, #3a3d41 0%, #1c1d20 14%, #26282b 50%, #161719 86%, #34373b 100%);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 40px 70px -18px rgba(3, 18, 13, 0.75);
+  }
+  .dev .bezel { padding: calc(var(--w) * 0.028); border-radius: calc(var(--w) * 0.156); background: #030303; }
+  .dev .glass { position: relative; overflow: hidden; border-radius: calc(var(--w) * 0.128); background: #030303; }
+  .dev img { display: block; width: 100%; }
+  .dev .island { position: absolute; left: 50%; top: calc(var(--w) * 0.03); width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.088); border-radius: 999px; background: #000; transform: translateX(-50%); }
+
+  .dev.left { left: 706px; top: 178px; }
+  .dev.mid { --w: 312px; left: 958px; top: 104px; z-index: 2; }
+  .dev.right { left: 1252px; top: 178px; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="img/wordmark-dark.svg" alt="kas pirmas"></div>
+
+  <div class="copy">
+    <h1>Not just the answer,<br>but <span class="mk">why</span></h1>
+    <p class="lede">A driving-theory app for Lithuania’s category B exam. Works offline.</p>
+  </div>
+
+  <div class="dev left"><div class="bezel"><div class="glass"><img src="img/mokytis.webp" alt=""><span class="island"></span></div></div></div>
+  <div class="dev mid"><div class="bezel"><div class="glass"><img src="img/testas.webp" alt=""><span class="island"></span></div></div></div>
+  <div class="dev right"><div class="bezel"><div class="glass"><img src="img/zinynas.webp" alt=""><span class="island"></span></div></div></div>
+</body>
+</html>

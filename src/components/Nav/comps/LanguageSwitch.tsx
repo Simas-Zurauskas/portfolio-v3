@@ -21,18 +21,21 @@ const StyledLanguageSwitch = styled.div`
     border: none;
     background: transparent;
     color: ${({ theme }) => theme.colors.muted};
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     min-height: unset; /* Override global touch target */
     height: auto;
 
     /* Comfortable touch target on coarse pointers; desktop visuals unchanged */
     @media (pointer: coarse) {
-      padding: 10px 12px;
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 10px;
     }
 
     @media (hover: hover) {

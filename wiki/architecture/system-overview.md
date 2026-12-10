@@ -19,10 +19,11 @@ RootLayout (server)                    [src/app/layout.tsx]
                  │
                  └─ HomeScreen          [src/screens/HomeScreen/HomeScreen.tsx]
                       Nav
-                      Hero
-                      ServicesSection
-                      ProcessSection
+                      Hero1
                       WorkSection
+                      AgentsSection
+                      ExperienceSection
+                      HireSection
                       ContactSection
                       Footer
 ```

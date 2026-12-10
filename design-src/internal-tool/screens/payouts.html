@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payouts (demo)</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* This screen keeps its content in one 840 px column, top bar included, so the cover can show all of it. */
+  .app .bar { padding: 0 140px; }
+  .app .page { padding: 20px 140px 0; }
+
+  /* Nothing on this screen is set under 13.5 px. */
+  .app .who, .app .role, .app .sub, .app .btn, .app th { font-size: 13.5px; }
+  .app .role { padding: 1px 9px; }
+  .app th { font-weight: 500; }
+  .app .pill { height: 24px; font-size: 13.5px; }
+
+  .app td.act { width: 1%; padding-left: 0; text-align: right; }
+  .app .btn.small { height: 26px; padding: 0 10px; }
+  .app tfoot td { height: 40px; }
+  .app tfoot tr + tr td { border-top: 1px solid var(--line); }
+  .app tfoot small { margin-left: 8px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- Owner's payouts for the month. Existing function of the tool; all data invented (see ../data.md). -->
+<div class="app">
+  <div class="bar">
+    <div class="mark"><div><i></i><i></i><i></i></div></div>
+    <div class="nav"><span>Projects</span><span>Week</span><span>Shared projects</span><span>People</span><span class="on">Payouts</span><span>Billing</span></div>
+    <div class="who"><span>Jonas D.</span><span class="role">Owner</span></div>
+  </div>
+  <div class="page">
+    <div class="top">
+      <h1>Payouts</h1>
+      <span class="sub">November 2026 · last pay run 30 October</span>
+      <span class="spacer"></span>
+      <span class="btn primary">Close November</span>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead><tr><th>Person</th><th>Role</th><th class="num">Projects</th><th class="num">Piece-rate</th><th class="num">Bonus</th><th class="num">Total</th><th>State</th><th></th></tr></thead>
+        <tbody>
+        <tr class="sel"><td class="strong">Rasa V.</td><td class="muted">Project lead</td><td class="num">4</td><td class="num">€1,840</td><td class="num">€300</td><td class="num strong">€2,140</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        <tr><td class="strong">Tomas B.</td><td class="muted">Project lead</td><td class="num">3</td><td class="num">€1,410</td><td class="num muted">—</td><td class="num strong">€1,410</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        <tr><td class="strong">Greta M.</td><td class="muted">Project lead</td><td class="num">4</td><td class="num">€1,655</td><td class="num">€200</td><td class="num strong">€1,855</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        <tr><td class="strong">Lukas P.</td><td class="muted">Project lead</td><td class="num">2</td><td class="num">€1,120</td><td class="num muted">—</td><td class="num strong">€1,120</td><td><span class="pill warn">Submitted</span></td><td class="act"><span class="btn small">Approve</span></td></tr>
+        <tr><td class="strong">Eglė S.</td><td class="muted">Architect</td><td class="num">3</td><td class="num">€1,290</td><td class="num muted">—</td><td class="num strong">€1,290</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        <tr><td class="strong">Paulius R.</td><td class="muted">Architect</td><td class="num">3</td><td class="num">€980</td><td class="num muted">—</td><td class="num strong">€980</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        <tr><td class="strong">Daiva K.</td><td class="muted">Technician</td><td class="num">2</td><td class="num">€760</td><td class="num muted">—</td><td class="num strong">€760</td><td><span class="pill warn">Submitted</span></td><td class="act"><span class="btn small">Approve</span></td></tr>
+        <tr><td class="strong">Ona J.</td><td class="muted">Technician</td><td class="num">2</td><td class="num">€690</td><td class="num muted">—</td><td class="num strong">€690</td><td><span class="pill ok">Approved</span></td><td class="act"></td></tr>
+        </tbody>
+        <tfoot>
+        <tr><td colspan="3">Approved<small>6 people</small></td><td class="num">€7,865</td><td class="num">€500</td><td class="num">€8,365</td><td colspan="2"></td></tr>
+        <tr><td colspan="3">Waiting for approval<small>2 people</small></td><td class="num">€1,880</td><td class="num muted">—</td><td class="num">€1,880</td><td colspan="2"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

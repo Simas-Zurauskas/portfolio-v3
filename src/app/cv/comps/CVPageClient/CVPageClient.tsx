@@ -206,7 +206,17 @@ export const CVPageClient: React.FC = () => {
         {/* Agent systems */}
         <Section>
           <SectionTitle>Agent Systems</SectionTitle>
-          {cv.systemsNote && <SectionNote>{cv.systemsNote}</SectionNote>}
+          {cv.systemsNote && (
+            <SectionNote>
+              {cv.systemsNote}
+              {cv.systemsLinkUrl && cv.systemsLinkLabel && (
+                <>
+                  {' '}
+                  <a href={cv.systemsLinkUrl}>{cv.systemsLinkLabel}</a>
+                </>
+              )}
+            </SectionNote>
+          )}
           <ProjectsList>
             {cv.systems.map((p) => (
               <ProjectBlock key={p.name} project={p} />

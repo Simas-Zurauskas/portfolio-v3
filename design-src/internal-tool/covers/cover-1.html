@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover 1: projects, people and pay</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .head { top: 196px; width: 500px; }
+  .head h1 { font-size: 62px; }
+  .head .lede { max-width: 440px; }
+  .win { left: 640px; top: 172px; }
+  .float { left: 452px; top: 600px; width: 404px; padding: 24px 26px 26px; color: var(--ink); }
+  .float h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 19px; font-weight: 600; }
+  .float h3 small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .float dl { margin: 16px 0 18px; }
+  .float dl div { display: flex; align-items: baseline; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .float dt { color: var(--muted); }
+  .float dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .float dd small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .float .go { display: flex; align-items: center; justify-content: center; height: 46px; font-size: 16px; font-weight: 500; color: #fff; background: var(--navy); border-radius: 5px; }
+</style>
+</head>
+<body>
+<main class="cover navy">
+  <div class="kicker">Custom internal tool</div>
+  <div class="note">Screens recreated with demo data</div>
+
+  <div class="head">
+    <h1>Projects, people and pay in one tool.</h1>
+    <p class="lede">Built for one building-design firm, and run for them since 2023.</p>
+  </div>
+
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><span>Projects</span></div>
+    <iframe src="../screens/projects.html" title="Projects"></iframe>
+  </div>
+
+  <div class="float">
+    <h3>November pay <small>8 people</small></h3>
+    <dl>
+      <div><dt>Approved</dt><dd>€8,365<small>6 people</small></dd></div>
+      <div><dt>Waiting for approval</dt><dd>€1,880<small>2 people</small></dd></div>
+    </dl>
+    <div class="go">Close the month</div>
+  </div>
+</main>
+</body>
+</html>

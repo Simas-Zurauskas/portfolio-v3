@@ -3,7 +3,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Nav, Footer } from '@/components';
-import { ServicesSection, ProcessSection, WorkSection, ContactSection } from './sections';
+import { WorkSection, AgentsSection, ExperienceSection, HireSection, ContactSection } from './sections';
 import { Hero1 } from './sections/Hero/variants/Hero1';
 
 const Main = styled.main`
@@ -15,9 +15,10 @@ const HomeScreen: React.FC = () => {
     <Main>
       <Nav />
       <Hero1 />
-      <ServicesSection />
       <WorkSection />
-      <ProcessSection />
+      <AgentsSection />
+      <ExperienceSection />
+      <HireSection />
       <ContactSection />
       <Footer />
     </Main>

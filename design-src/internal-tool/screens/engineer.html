@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My projects, outside engineer (demo)</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Page-specific: two-line stage cells and the stage panel of the open project */
+  @font-face { font-family: Poppins; font-weight: 400; src: url('../fonts/poppins-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-024F; }
+  .app table { table-layout: fixed; }
+  .app td { height: 50px; line-height: 1.35; }
+  .app tbody tr:last-child td { border-bottom: none; }
+  .two b { display: block; font-weight: 600; }
+  .two span { color: var(--muted); }
+  .two em { font-style: normal; color: var(--muted); }
+  .stage b { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  .open { margin-top: 16px; }
+  .open > header { align-items: center; }
+  .open > header .spacer { margin-left: auto; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .col { display: flex; flex-direction: column; padding: 14px 16px 16px; border-left: 1px solid var(--line); }
+  .col:first-child { border-left: none; }
+  .col h3 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+  .lab { display: block; margin-bottom: 5px; color: var(--muted); }
+  .date { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; margin-bottom: 12px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 4px; font-variant-numeric: tabular-nums; }
+  .cal { position: relative; width: 14px; height: 13px; border: 1.5px solid var(--faint); border-radius: 2.5px; }
+  .cal::before { content: ''; position: absolute; left: -1.5px; right: -1.5px; top: 2px; border-top: 1.5px solid var(--faint); }
+  .files li { display: flex; align-items: center; gap: 9px; height: 26px; }
+  .files li span { margin-left: auto; color: var(--muted); }
+  .sheet { position: relative; flex: none; width: 11px; height: 14px; border: 1.5px solid var(--faint); border-radius: 2px; }
+  .sheet::after { content: ''; position: absolute; left: 1.5px; right: 1.5px; top: 6px; border-top: 1.5px solid var(--faint); }
+  .more { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: var(--muted); }
+  .drop { display: grid; place-items: center; height: 52px; color: var(--muted); border: 1.5px dashed var(--line-strong); border-radius: 5px; }
+</style>
+</head>
+<body>
+<!-- An outside engineer's projects: only those where he holds a discipline, with his own milestones and drawings.
+     Existing function of the tool; all data invented (see ../data.md). No prices and no pay on this screen. -->
+<div class="app">
+  <div class="bar">
+    <div class="mark"><div><i></i><i></i><i></i></div></div>
+    <div class="nav"><span class="on">My projects</span></div>
+    <div class="who"><span>Mindaugas L.</span><span class="role">Structural engineer</span></div>
+  </div>
+  <div class="page">
+    <div class="top">
+      <h1>My projects</h1>
+      <span class="sub">4 with a structural part</span>
+      <span class="spacer"></span>
+      <span class="field">Search by town</span>
+    </div>
+    <div class="card">
+      <table>
+        <colgroup><col style="width:78px"><col style="width:186px"><col style="width:104px"><col style="width:158px"><col style="width:182px"><col style="width:182px"><col style="width:180px"></colgroup>
+        <thead><tr><th>No.</th><th>Project</th><th>Lead</th><th>Structural part</th><th>Outline design</th><th>Technical design</th><th>Working drawings</th></tr></thead>
+        <tbody>
+        <tr><td class="muted">P-2638</td><td class="two"><b>Linden Ave 7</b><span>Northfield</span></td><td>Tomas B.</td><td><span class="pill info">Technical design</span></td><td class="two stage"><b><em>Done</em> 2026-04-10</b><span>5 drawings</span></td><td class="two stage"><b><em>Due</em> 2026-11-20</b><span>3 drawings</span></td><td class="two stage"><b><em>No date set</em></b><span>No drawings yet</span></td></tr>
+        <tr><td class="muted">P-2617</td><td class="two"><b>Peace St 58</b><span>Kingsport</span></td><td>Rasa V.</td><td><span class="pill info">Working drawings</span></td><td class="two stage"><b><em>Done</em> 2026-01-30</b><span>4 drawings</span></td><td class="two stage"><b><em>Done</em> 2026-05-15</b><span>9 drawings</span></td><td class="two stage"><b><em>Due</em> 2026-11-27</b><span>11 drawings</span></td></tr>
+        <tr class="sel"><td class="muted">P-2612</td><td class="two"><b>Mill St 21</b><span>Marlow</span></td><td>Rasa V.</td><td><span class="pill info">Technical design</span></td><td class="two stage"><b><em>Done</em> 2026-02-13</b><span>6 drawings</span></td><td class="two stage"><b><em>Due</em> 2026-11-20</b><span>4 drawings</span></td><td class="two stage"><b><em>Due</em> 2026-12-18</b><span>No drawings yet</span></td></tr>
+        <tr><td class="muted">P-2598</td><td class="two"><b>Baltic Ave 40</b><span>Harbourgate</span></td><td>Eglė S.</td><td><span class="pill ok">Finished</span></td><td class="two stage"><b><em>Done</em> 2025-08-22</b><span>5 drawings</span></td><td class="two stage"><b><em>Done</em> 2025-12-12</b><span>8 drawings</span></td><td class="two stage"><b><em>Done</em> 2026-09-18</b><span>12 drawings</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card open">
+      <header>Mill St 21 <small>Marlow · your part: structural</small><span class="spacer"></span><small>Lead: Rasa V.</small></header>
+      <div class="cols">
+        <div class="col">
+          <h3>Outline design <span class="pill ok">Done</span></h3>
+          <span class="lab">Milestone</span>
+          <div class="date">2026-02-13<i class="cal"></i></div>
+          <span class="lab">Drawings</span>
+          <ul class="files">
+            <li><i class="sheet"></i>S-01 Existing structure<span>12 Feb</span></li>
+            <li><i class="sheet"></i>S-02 Load-bearing walls<span>12 Feb</span></li>
+          </ul>
+          <div class="more">4 more<span class="btn">Upload drawings</span></div>
+        </div>
+        <div class="col">
+          <h3>Technical design <span class="pill info">In progress</span></h3>
+          <span class="lab">Milestone</span>
+          <div class="date">2026-11-20<i class="cal"></i></div>
+          <span class="lab">Drawings</span>
+          <ul class="files">
+            <li><i class="sheet"></i>S-11 Foundation strengthening<span>9 Nov</span></li>
+            <li><i class="sheet"></i>S-12 Balcony slab details<span>11 Nov</span></li>
+          </ul>
+          <div class="more">2 more<span class="btn primary">Upload drawings</span></div>
+        </div>
+        <div class="col">
+          <h3>Working drawings <span class="pill plain">Not started</span></h3>
+          <span class="lab">Milestone</span>
+          <div class="date">2026-12-18<i class="cal"></i></div>
+          <span class="lab">Drawings</span>
+          <div class="drop">Drop PDF or DWG files here</div>
+          <div class="more">No drawings yet<span class="btn">Upload drawings</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

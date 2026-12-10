@@ -17,8 +17,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const sizeStyles = {
   sm: css`
-    padding: 10px 20px;
-    font-size: 0.65rem;
+    padding: 10px 18px;
+    font-size: 0.875rem;
     min-height: 40px;
 
     @media (max-width: 480px) {
@@ -27,8 +27,8 @@ const sizeStyles = {
     }
   `,
   md: css`
-    padding: 14px 28px;
-    font-size: 0.7rem;
+    padding: 14px 26px;
+    font-size: 0.9375rem;
     min-height: 48px;
 
     @media (max-width: 480px) {
@@ -37,13 +37,13 @@ const sizeStyles = {
     }
   `,
   lg: css`
-    padding: 18px 36px;
-    font-size: 0.75rem;
+    padding: 17px 32px;
+    font-size: 1rem;
     min-height: 56px;
 
     @media (max-width: 480px) {
       padding: 16px 28px;
-      font-size: 0.7rem;
+      font-size: 1rem;
       min-height: 52px;
     }
   `,
@@ -89,12 +89,16 @@ const StyledButton = styled.button<StyledButtonProps>`
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 
   ${({ $size }) => sizeStyles[$size]}

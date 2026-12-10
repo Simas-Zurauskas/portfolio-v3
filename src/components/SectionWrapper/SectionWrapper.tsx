@@ -10,7 +10,6 @@ interface StyledSectionProps {
 
 const Section = styled.section<StyledSectionProps>`
   position: relative;
-  min-height: 100dvh;
   /* Frame cap: the gutter grows past 80px on wide viewports so the whole frame
      (rails, watermark, corners, content) stays centered around a ~1300px column. */
   --gutter: max(80px, calc((100% - 1300px) / 2));
@@ -24,14 +23,9 @@ const Section = styled.section<StyledSectionProps>`
     --corner-inset: 16px;
   }
 
+  /* Phones and small windows: no rails or side labels, the content gets the width */
   @media (max-width: 768px) {
-    --gutter: 40px;
-    min-height: 100svh;
-  }
-
-  @media (max-width: 480px) {
     --gutter: 0px;
-    min-height: auto;
   }
 
   /* Vertical grid lines */
@@ -47,55 +41,25 @@ const Section = styled.section<StyledSectionProps>`
 
   &::before {
     left: var(--gutter);
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
       display: none;
     }
   }
 
   &::after {
     right: var(--gutter);
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
       display: none;
     }
   }
 
   .section {
-    &__index {
-      position: absolute;
-      top: 100px;
-      left: var(--gutter);
-      transform: translateX(-50%);
-      font-size: clamp(6rem, 15vw, 12rem);
-      font-weight: 900;
-      line-height: 1;
-      color: ${({ theme, $alternate }) => ($alternate ? theme.colors.accent : theme.colors.border)};
-      opacity: ${({ $alternate }) => ($alternate ? 0.15 : 0.5)};
-      z-index: 0;
-      user-select: none;
-      pointer-events: none;
-
-      /* Light borders are much fainter than dark ones — boost so the numeral rhythm survives */
-      [data-theme='light'] & {
-        opacity: ${({ $alternate }) => ($alternate ? 0.22 : 0.85)};
-      }
-
-      @media (max-width: 1024px) {
-        font-size: clamp(5rem, 12vw, 10rem);
-      }
-
-      @media (max-width: 768px) {
-        top: 80px;
-        font-size: clamp(4rem, 12vw, 8rem);
-      }
-
-      @media (max-width: 480px) {
-        position: absolute;
-        top: 70px;
-        left: 20px;
-        transform: none;
-        font-size: 4rem;
-        opacity: 0.1;
-      }
+    /* The side rails take the height of the content and add none of their own, so a short section is
+       not stretched to a full screen. Their label sits mid-screen while the section scrolls past, or mid-section
+       when the section is shorter than the screen. */
+    &__sidebar,
+    &__sidebar-right {
+      container-type: size;
     }
 
     &__sidebar {
@@ -103,7 +67,7 @@ const Section = styled.section<StyledSectionProps>`
       grid-row: 1 / -1; /* Stretch full height */
       border-right: 1px solid ${({ theme }) => theme.colors.border};
 
-      @media (max-width: 480px) {
+      @media (max-width: 768px) {
         display: none;
       }
     }
@@ -113,23 +77,20 @@ const Section = styled.section<StyledSectionProps>`
       position: sticky;
       top: 50vh;
       transform: translateY(-50%);
-      margin-top: 50vh;
-      margin-bottom: 50vh;
+      margin-top: min(50vh, 50cqh);
+      margin-bottom: 0;
       writing-mode: vertical-rl;
       text-orientation: mixed;
-      font-size: 0.6rem;
+      /* The rail label is the one place the site keeps tracked capitals */
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
       color: ${({ theme }) => theme.colors.muted};
       width: fit-content;
       margin-left: auto;
       margin-right: auto;
-
-      @media (max-width: 768px) {
-        font-size: 0.5rem;
-      }
     }
 
     /* Wide gutters: keep the labels near the inner rails, not floating mid-gutter */
@@ -148,7 +109,7 @@ const Section = styled.section<StyledSectionProps>`
       grid-row: 1 / -1; /* Stretch full height */
       border-left: 1px solid ${({ theme }) => theme.colors.border};
 
-      @media (max-width: 480px) {
+      @media (max-width: 768px) {
         display: none;
       }
     }
@@ -161,43 +122,12 @@ const Section = styled.section<StyledSectionProps>`
       padding: clamp(60px, 10vw, 120px) clamp(24px, 5vw, 80px);
       z-index: 1;
 
-      @media (max-width: 480px) {
-        padding: 80px 20px 60px;
-      }
-    }
-
-    &__corner {
-      position: absolute;
-      width: 48px;
-      height: 48px;
-      border: 1px solid ${({ theme, $alternate }) => ($alternate ? `${theme.hex.accent}40` : theme.colors.border)};
-
-      &--tl {
-        top: 24px;
-        left: calc(var(--gutter) + var(--corner-inset));
-        border-right: none;
-        border-bottom: none;
-      }
-
-      &--br {
-        bottom: 24px;
-        right: calc(var(--gutter) + var(--corner-inset));
-        border-left: none;
-        border-top: none;
-      }
-
-      @media (max-width: 1024px) {
-        width: 40px;
-        height: 40px;
-      }
-
       @media (max-width: 768px) {
-        width: 32px;
-        height: 32px;
+        padding: 80px 24px 64px;
       }
 
       @media (max-width: 480px) {
-        display: none;
+        padding: 72px 20px 60px;
       }
     }
 
@@ -206,15 +136,8 @@ const Section = styled.section<StyledSectionProps>`
       bottom: 0;
       left: var(--gutter);
       right: var(--gutter);
-      height: 3px;
-      background: ${({ theme, $alternate }) =>
-        $alternate
-          ? `linear-gradient(90deg, transparent 0%, ${theme.colors.border} 50%, ${theme.colors.accent} 100%)`
-          : `linear-gradient(90deg, ${theme.colors.accent} 0%, ${theme.colors.border} 50%, transparent 100%)`};
-
-      @media (max-width: 480px) {
-        height: 2px;
-      }
+      height: 1px;
+      background: ${({ theme }) => theme.colors.border};
     }
   }
 `;
@@ -250,16 +173,15 @@ const LabelText = styled(motion.span)`
 `;
 
 const Title = styled.h2`
-  font-size: clamp(2rem, 6vw, 5rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 5.2vw, 4.25rem);
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: ${({ theme }) => theme.colors.foreground};
-  margin-bottom: 48px;
+  margin-bottom: clamp(28px, 4vw, 48px);
 
   @media (max-width: 480px) {
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
-    margin-bottom: 32px;
+    font-size: clamp(1.875rem, 8.4vw, 2.5rem);
   }
 `;
 
@@ -288,19 +210,6 @@ const TitleAccent = styled.span`
 const TitleMuted = styled.span`
   color: ${({ theme }) => theme.colors.muted};
   font-weight: 400;
-`;
-
-const Divider = styled(motion.div)`
-  max-width: 600px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    ${({ theme }) => theme.colors.accent} 0%,
-    ${({ theme }) => theme.colors.border} 50%,
-    transparent 100%
-  );
-  margin-bottom: 48px;
-  transform-origin: left;
 `;
 
 // Animation easing
@@ -376,17 +285,6 @@ const slideInVariants = {
   },
 };
 
-const expandVariants = {
-  hidden: { scaleX: 0 },
-  visible: {
-    scaleX: 1,
-    transition: {
-      duration: 0.8,
-      ease: smoothEase,
-    },
-  },
-};
-
 const contentVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
@@ -411,14 +309,11 @@ type TitleLine = TitleSegment[];
 
 interface SectionWrapperProps {
   children: React.ReactNode;
-  index?: string;
   label?: string;
   title?: TitleLine[];
-  showDivider?: boolean;
   sidebarText?: string;
   sidebarRightText?: string;
   alternate?: boolean;
-  showCorners?: boolean;
   showAccentBar?: boolean;
   id?: string;
 }
@@ -439,21 +334,16 @@ const MotionTitle = motion(Title);
 
 export const SectionWrapper: React.FC<SectionWrapperProps> = ({
   children,
-  index,
   label,
   title,
-  showDivider = true,
   sidebarText,
   sidebarRightText,
   alternate = false,
-  showCorners = true,
   showAccentBar = true,
   id,
 }) => {
   return (
     <Section $alternate={alternate} id={id}>
-      {index && <span className="section__index">{index}</span>}
-
       <div className="section__sidebar">
         {sidebarText && <span className="section__sidebar-text">{sidebarText}</span>}
       </div>
@@ -484,21 +374,12 @@ export const SectionWrapper: React.FC<SectionWrapperProps> = ({
           </MotionTitle>
         )}
 
-        {title && showDivider && <Divider variants={expandVariants} />}
-
         <motion.div variants={contentVariants}>{children}</motion.div>
       </motion.div>
 
       <div className="section__sidebar-right">
         {sidebarRightText && <span className="section__sidebar-text">{sidebarRightText}</span>}
       </div>
-
-      {showCorners && (
-        <>
-          <div className="section__corner section__corner--tl" />
-          <div className="section__corner section__corner--br" />
-        </>
-      )}
 
       {showAccentBar && <div className="section__accent-bar" />}
     </Section>

@@ -107,13 +107,26 @@ const ExpandButton = styled.button`
 
 const Dots = styled.div`
   position: absolute;
-  bottom: 4px;
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 0; /* the 24px hit areas provide the visual spacing */
   z-index: 10;
+  /* A quiet plate, so the dots read over a device screen as well as over the ground */
+  padding: 0 4px;
+  background: ${({ theme }) => theme.hex.surface}e6;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 999px;
+
+  /* Phones: slim bars on the image's bottom edge, out of the way of the art */
+  @media (max-width: 768px) {
+    bottom: 2px;
+    padding: 0;
+    background: none;
+    border: none;
+  }
 `;
 
 const Dot = styled.button<{ $active: boolean }>`
@@ -148,6 +161,19 @@ const Dot = styled.button<{ $active: boolean }>`
       background: ${({ theme }) => theme.hex.foreground}40;
     }
   }
+
+  @media (max-width: 768px) {
+    width: 26px;
+
+    &::before {
+      width: 18px;
+      height: 3px;
+      border: none;
+      border-radius: 2px;
+      background: ${({ $active }) => ($active ? '#ffffff' : 'rgba(255, 255, 255, 0.5)')};
+      box-shadow: 0 0 0 0.5px rgba(3, 7, 18, 0.35);
+    }
+  }
 `;
 
 const Arrow = styled.button<{ $direction: 'left' | 'right' }>`
@@ -155,14 +181,14 @@ const Arrow = styled.button<{ $direction: 'left' | 'right' }>`
   top: 50%;
   ${({ $direction }) => ($direction === 'left' ? 'left: 8px;' : 'right: 8px;')}
   transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   min-height: unset;
   min-width: unset;
 
   @media (pointer: coarse) {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   display: flex;
   align-items: center;
@@ -173,8 +199,18 @@ const Arrow = styled.button<{ $direction: 'left' | 'right' }>`
   cursor: pointer;
   z-index: 10;
   opacity: 0.85;
-  transition: all 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
   backdrop-filter: blur(8px);
+
+  /* Phones and tablets swipe; arrows would sit on top of the cover art */
+  @media (max-width: 768px) {
+    display: none;
+  }
 
   @media (hover: hover) {
     ${SliderContainer}:hover & {
@@ -215,7 +251,9 @@ const LightboxOverlay = styled.div<{ $isOpen: boolean }>`
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
   pointer-events: ${({ $isOpen }) => ($isOpen ? 'all' : 'none')};
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 `;
 
 const LightboxContent = styled.div`
@@ -417,9 +455,11 @@ const LightboxDot = styled.button<{ $active: boolean }>`
 interface ImageSliderProps {
   images: string[];
   alt: string;
+  /** The product's ground colour, shown around images that are not cropped. */
+  ground?: string;
 }
 
-export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
+export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt, ground }) => {
   const t = useTranslations('ImageSlider');
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -428,7 +468,8 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
   const [lightboxSlide, setLightboxSlide] = useState(0);
   const [mounted, setMounted] = useState(false);
 
-  const hasImages = images.length > 0;
+  const slideCount = images.length;
+  const hasImages = slideCount > 0;
 
   const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
     initial: 0,
@@ -449,8 +490,9 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
   const openLightbox = (e: React.MouseEvent) => {
     e.stopPropagation();
     // Set the initial slide BEFORE opening
-    setInitialLightboxSlide(currentSlide);
-    setLightboxSlide(currentSlide);
+    const imageIndex = currentSlide;
+    setInitialLightboxSlide(imageIndex);
+    setLightboxSlide(imageIndex);
     setIsLightboxOpen(true);
     document.body.style.overflow = 'hidden';
   };
@@ -485,35 +527,42 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
 
   return (
     <>
-      <SliderContainer>
+      <SliderContainer style={ground ? { background: ground } : undefined}>
         <div ref={sliderRef} className="keen-slider">
           {images.map((src, idx) => (
             <div key={idx} className="keen-slider__slide">
+              {/* The first image is the intro and fills the frame. The others are store screens
+                    with captions at their edges, so they are shown whole on the product's ground. */}
               <SlideImage
                 src={src}
                 alt={`${alt} - slide ${idx + 1}`}
                 fill
-                sizes="(max-width: 1024px) 100vw, (max-width: 1200px) 75vw, 712px"
+                style={{ objectFit: idx === 0 ? 'cover' : 'contain' }}
+                sizes="(max-width: 1320px) 100vw, 1140px"
+                quality={90}
               />
             </div>
           ))}
         </div>
 
-        <ExpandButton
-          onClick={(e) => {
-            e.stopPropagation();
-            openLightbox(e);
-          }}
-          title={t('EXPAND_IMAGE')}
-          aria-label={t('EXPAND_IMAGE')}
-        >
-          <Maximize2 />
-        </ExpandButton>
+        {images.length > 0 && (
+          <ExpandButton
+            onClick={(e) => {
+              e.stopPropagation();
+              openLightbox(e);
+            }}
+            title={t('EXPAND_IMAGE')}
+            aria-label={t('EXPAND_IMAGE')}
+          >
+            <Maximize2 />
+          </ExpandButton>
+        )}
 
-        {loaded && instanceRef.current && images.length > 1 && (
+        {loaded && instanceRef.current && slideCount > 1 && (
           <>
             <Arrow
               $direction="left"
+              aria-label={t('PREVIOUS')}
               onClick={(e) => {
                 e.stopPropagation();
                 instanceRef.current?.prev();
@@ -523,6 +572,7 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
             </Arrow>
             <Arrow
               $direction="right"
+              aria-label={t('NEXT')}
               onClick={(e) => {
                 e.stopPropagation();
                 instanceRef.current?.next();
@@ -532,7 +582,7 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
             </Arrow>
 
             <Dots>
-              {images.map((_, idx) => (
+              {Array.from({ length: slideCount }).map((_, idx) => (
                 <Dot
                   key={idx}
                   $active={currentSlide === idx}
@@ -556,7 +606,7 @@ export const ImageSlider: React.FC<ImageSliderProps> = ({ images, alt }) => {
             <LightboxContent onClick={(e) => e.stopPropagation()}>
               <LightboxHeader>
                 <LightboxTitle>{alt}</LightboxTitle>
-                <LightboxClose onClick={closeLightbox} title={t('CLOSE_ESC')}>
+                <LightboxClose onClick={closeLightbox} title={t('CLOSE_ESC')} aria-label={t('CLOSE_ESC')}>
                   <X />
                 </LightboxClose>
               </LightboxHeader>
@@ -627,6 +677,7 @@ const LightboxSliderContent: React.FC<LightboxSliderContentProps> = ({
           <>
             <LightboxArrow
               $direction="left"
+              aria-label={t('PREVIOUS')}
               onClick={(e) => {
                 e.stopPropagation();
                 instanceRef.current?.prev();
@@ -636,6 +687,7 @@ const LightboxSliderContent: React.FC<LightboxSliderContentProps> = ({
             </LightboxArrow>
             <LightboxArrow
               $direction="right"
+              aria-label={t('NEXT')}
               onClick={(e) => {
                 e.stopPropagation();
                 instanceRef.current?.next();

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover 2: approved progress becomes monthly pay</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  .head { top: 128px; width: 960px; }
+  .head h1 { font-size: 62px; }
+  .head .lede { max-width: 380px; }
+
+  /* The screen's content column runs from 672 to 1512; the window's own right margin bleeds off. */
+  .win { left: 532px; top: 290px; }
+
+  /* One person's line, opened: the arithmetic behind Rasa V.'s row in the window. */
+  /* Top and bottom edges match the table in the window (438 and 860). */
+  .float { left: 88px; top: 438px; width: 544px; height: 422px; padding: 22px 28px 0; font-size: 16px; line-height: 1.4; }
+  .float h3 { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  .float h3 small { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .float .pill { margin-left: auto; padding: 3px 11px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ok); background: var(--ok-tint); border-radius: 4px; }
+
+  .float .row { display: grid; grid-template-columns: 1fr 138px 132px 76px; align-items: center; height: 37px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .float .row > :nth-child(n+2) { text-align: right; }
+  .float .row b { font-weight: 600; }
+  .float .row .muted { color: var(--muted); }
+  .float .labels { height: 32px; margin-top: 12px; border-top: none; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+
+  .float .sum { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; height: 40px; padding-top: 9px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .float .sum.first { border-top-color: var(--line-strong); }
+  .float .sum small { margin-right: auto; font-size: 14px; color: var(--muted); }
+  .float .sum b { font-weight: 600; }
+  .float .total { height: 52px; padding-top: 12px; border-top-color: var(--line-strong); font-size: 18px; font-weight: 600; }
+  .float .total b { font-size: 25px; letter-spacing: -0.01em; }
+  .float .foot { margin-top: 2px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="cover paper">
+  <div class="kicker">Custom internal tool</div>
+  <div class="note">Screens recreated with demo data</div>
+
+  <div class="head">
+    <h1>Approved progress becomes<br>monthly pay.</h1>
+    <p class="lede">Each person is paid their rate on a project times the progress made since the last pay run.</p>
+  </div>
+
+  <div class="win">
+    <div class="chrome"><i></i><i></i><i></i><span>Payouts</span></div>
+    <iframe src="../screens/payouts.html" title="Payouts"></iframe>
+  </div>
+
+  <div class="float">
+    <h3>Rasa V. <small>November 2026</small><span class="pill">Approved</span></h3>
+
+    <div class="row labels"><span>Project</span><span>Since last pay run</span><span>Rate × progress</span><span>Amount</span></div>
+    <div class="row"><b>Pine St 14</b><span class="muted">25% → 40%</span><span>€5,200 × 15%</span><b>€780</b></div>
+    <div class="row"><b>Peace St 58</b><span class="muted">90% → 95%</span><span>€4,800 × 5%</span><b>€240</b></div>
+    <div class="row"><b>Mill St 21</b><span class="muted">50% → 60%</span><span>€4,400 × 10%</span><b>€440</b></div>
+    <div class="row"><b>Willow St 4</b><span class="muted">30% → 40%</span><span>€3,800 × 10%</span><b>€380</b></div>
+
+    <div class="sum first"><span>Piece-rate</span><b>€1,840</b></div>
+    <div class="sum"><span>Bonus</span><small>Goal met: Peace St 58 at 95% by 30 November</small><b>€300</b></div>
+    <div class="sum total"><span>November pay</span><b>€2,140</b></div>
+    <p class="foot">Approved on 12 November. Locked until the approval is withdrawn.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* Showcase kit for the internal-tool case study.
+   Two layers: the tool's own UI (.app …) and the cover compositions (.cover …).
+   Everything shown is demo data. No real name, number or wording of the client's tool appears here. */
+
+@font-face { font-family: Poppins; font-weight: 400; src: url('fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 500; src: url('fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; src: url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 700; src: url('fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --navy: #0d2538;
+  --navy-deep: #081a29;
+  --ink: #0d2538;
+  --muted: #5b6472;
+  --faint: #8a92a0;
+  --page: #f4f5f8;
+  --raised: #ffffff;
+  --line: #e3e7ef;
+  --line-strong: #c9cfdb;
+  --tint: #e6eef5;
+  --ok: #2e7d32;      --ok-tint: #e8f4e9;
+  --warn: #b45309;    --warn-tint: #fcefe2;
+  --late: #c0392b;    --late-tint: #fbe6e3;
+  --info: #1a5fb4;    --info-tint: #e7f0fb;
+  --ai: #6b46c1;      --ai-tint: #f2eefc;
+  --paper: #e9eef4;   /* the covers' drafting-paper ground */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Poppins, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+p, h1, h2, h3, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* ───────────── The tool ───────────── */
+
+.app {
+  width: 1120px;
+  height: 700px;
+  overflow: hidden;
+  background: var(--page);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.app .bar {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: 48px;
+  padding: 0 22px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.app .mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/* A neutral mark: three stacked bars, not a logo */
+.app .mark i { display: block; width: 12px; height: 2.5px; margin: 1.25px 0; background: var(--navy); border-radius: 2px; }
+.app .mark i:nth-child(2) { width: 8px; margin-right: 4px; }
+
+.app .nav { display: flex; gap: 24px; font-size: 13.5px; font-weight: 500; }
+.app .nav span { position: relative; padding: 14px 0; color: #b9c6d2; }
+.app .nav .on { color: #fff; font-weight: 600; }
+.app .nav .on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; }
+
+.app .who { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; }
+.app .role { padding: 2px 9px; font-size: 11.5px; font-weight: 500; color: #d4dde6; border: 1px solid #47617a; border-radius: 4px; }
+
+.app .page { padding: 20px 24px 0; }
+
+.app .top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.app h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+.app .sub { color: var(--muted); font-size: 13px; }
+.app .spacer { margin-left: auto; }
+
+.app .btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 14px;
+  font: 500 13px Poppins, sans-serif; color: var(--ink);
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: 4px;
+  white-space: nowrap;
+}
+.app .btn.primary { color: #fff; background: var(--navy); border-color: var(--navy); }
+.app .btn.ok { color: #fff; background: var(--ok); border-color: var(--ok); }
+
+.app .field {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 12px; min-width: 150px;
+  color: var(--faint); background: var(--raised); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+
+.app .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.app .chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 28px; padding: 0 12px;
+  font-size: 12.5px; font-weight: 500;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: 999px;
+}
+.app .chip.on { color: #fff; background: var(--navy); border-color: var(--navy); }
+.app .chip b { font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.app .chip.on b { color: #c9d6e1; }
+
+.app .card { background: var(--raised); border: 1px solid var(--line-strong); border-radius: 5px; }
+.app .card > header { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.app .card > header small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+
+.app table { width: 100%; border-collapse: collapse; background: var(--raised); }
+.app th {
+  padding: 9px 12px; text-align: left; white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+}
+.app td { height: 38px; padding: 0 12px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.app td.num, .app th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.app td.strong { font-weight: 600; }
+.app td.muted, .app .muted { color: var(--muted); }
+.app tr.sel td { background: #f3f7fb; }
+.app tfoot td { height: 42px; font-weight: 600; border-top: 1px solid var(--line-strong); border-bottom: none; }
+
+/* Deadline cells: the further past the date, the warmer */
+.app .d0 { background: #dcebdc; }
+.app .d1 { background: #eef0da; }
+.app .d2 { background: #f8e6cf; }
+.app .d3 { background: #f6d2c4; }
+.app .d4 { background: #efb5a8; color: #7a1d12; font-weight: 600; }
+
+.app .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 9px;
+  font-size: 12px; font-weight: 500; border-radius: 4px;
+}
+.app .pill.ok { color: var(--ok); background: var(--ok-tint); }
+.app .pill.warn { color: var(--warn); background: var(--warn-tint); }
+.app .pill.late { color: var(--late); background: var(--late-tint); }
+.app .pill.info { color: var(--info); background: var(--info-tint); }
+.app .pill.plain { color: var(--muted); background: #eef0f4; }
+.app .pill.ai { color: var(--ai); background: var(--ai-tint); }
+
+.app .tag { display: inline-block; padding: 1px 7px; font-size: 11.5px; font-weight: 500; color: var(--muted); background: #eef0f4; border-radius: 3px; }
+
+.app .meter { position: relative; width: 84px; height: 6px; background: #e4e8ef; border-radius: 3px; }
+.app .meter i { position: absolute; inset: 0 auto 0 0; background: var(--navy); border-radius: 3px; }
+
+.app .ai-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ai); }
+.app .ai-label::before { content: '✦'; font-size: 12px; }
+
+/* ───────────── The covers ───────────── */
+
+.cover {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.cover.navy { background: var(--navy); color: #fff; }
+
+/* Drafting paper: a fine grid, heavier every fifth line */
+.cover.paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(#0d253814 1px, transparent 1px),
+    linear-gradient(90deg, #0d253814 1px, transparent 1px),
+    linear-gradient(#0d25380a 1px, transparent 1px),
+    linear-gradient(90deg, #0d25380a 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+
+.cover.navy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px),
+    linear-gradient(#ffffff07 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+
+.cover .kicker { position: absolute; left: 88px; top: 70px; font-size: 17px; font-weight: 600; z-index: 5; }
+.cover .note { position: absolute; right: 88px; top: 72px; font-size: 15px; font-weight: 400; color: var(--muted); z-index: 5; }
+.cover.navy .note { color: #a9bac9; }
+
+.cover .head { position: absolute; left: 88px; z-index: 5; }
+.cover h1 { font-size: 66px; font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; }
+.cover .lede { margin-top: 22px; max-width: 520px; font-size: 21px; line-height: 1.5; color: var(--muted); }
+.cover.navy .lede { color: #b9c8d6; }
+
+/* A browser window holding one screen of the tool */
+.win {
+  position: absolute;
+  overflow: hidden;
+  background: var(--raised);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #0d253826, 0 40px 80px -24px #0d253866;
+  z-index: 2;
+}
+.cover.navy .win { box-shadow: 0 2px 4px #00000040, 0 50px 90px -20px #000000a6; }
+
+.win .chrome { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; background: #e9ecf1; border-bottom: 1px solid #d7dce5; }
+.win .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #c3c9d4; }
+.win .chrome span { margin-left: 14px; font-size: 11.5px; color: #7c8594; }
+.win iframe { display: block; width: 1120px; height: 700px; border: 0; }
+
+/* A card lifted out of the tool and shown larger, in front of a window */
+.float {
+  position: absolute;
+  background: var(--raised);
+  border: 1px solid #d5dbe6;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px #0d253826, 0 30px 60px -18px #0d253873;
+  z-index: 6;
+}
+.cover.navy .float { border-color: transparent; box-shadow: 0 2px 4px #00000040, 0 36px 70px -16px #000000b3; }

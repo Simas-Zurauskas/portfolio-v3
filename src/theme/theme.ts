@@ -23,6 +23,9 @@ export const colorsLib = {
 
   // Accent - vibrant orange
   orange: '#ff6b35',
+  // Light theme accent: the same orange, deep enough for 3:1 against white as large text
+  orangeDeep: '#f4551a',
+  orangeDeepHover: '#dc4a14',
   orangeHover: '#ff5722',
   orangeLight: '#ff8a5c',
   orangeMuted: '#fff0eb',
@@ -78,8 +81,8 @@ export const themeColors: Record<'light' | 'dark', ColorsSet> = {
     border: colorsLib.lightBorder,
     surface: colorsLib.lightSurface,
     surfaceAlt: colorsLib.lightSurfaceAlt,
-    accent: colorsLib.orange,
-    accentHover: colorsLib.orangeHover,
+    accent: colorsLib.orangeDeep,
+    accentHover: colorsLib.orangeDeepHover,
     accentMuted: colorsLib.orangeMuted,
     secondary: colorsLib.blue,
     secondaryHover: colorsLib.blueLight,

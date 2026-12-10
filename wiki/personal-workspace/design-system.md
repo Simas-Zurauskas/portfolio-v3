@@ -220,9 +220,9 @@ The project uses seven breakpoints, applied directly as `@media (max-width: Xpx)
 |---|---|---|
 | `1200px` | Large desktop | Grid column count reductions (e.g. project cards 5 -> 4 columns) |
 | `1024px` | Tablet landscape | Sidebar gutters shrink 80px -> 60px; Hero internal layout collapses to single column |
-| `768px` | Tablet portrait | Sidebar gutters shrink 60px -> 40px; section `min-height` switches to `100svh`; sidebar text font shrinks |
+| `768px` | Tablet portrait | Sidebar gutters, rails and side labels hidden, content padding 24px at the sides; section `min-height` switches to `100svh`; sidebar text font shrinks |
 | `600px` | Large phone | Service items, process steps, project cards, and footer reflow to stacked layouts |
-| `480px` | Phone | Sidebar gutters hidden (0px); grid lines removed; section corners hidden; main content padding becomes `80px 20px 60px`; Button `sm` increases to 44px min-height for touch targets |
+| `480px` | Phone | Main content padding becomes `72px 20px 60px`; Button `sm` increases to 44px min-height for touch targets |
 | `400px` | Small phone | Nav subtitle hidden |
 | `360px` | Extra-small phone | Hero mobile metrics grid collapses from 4 to 2 columns |
 
@@ -270,8 +270,7 @@ grid-template-columns: 80px 1fr 80px;
 |---|---|---|
 | Desktop (> 1024px) | `80px 1fr 80px` | Full sidebar gutters with vertical grid lines |
 | Tablet (1024px) | `60px 1fr 60px` | Narrower gutters |
-| Tablet portrait (768px) | `40px 1fr 40px` | Narrower gutters; `min-height: 100svh` |
-| Phone (480px) | `0 1fr 0` | Sidebars hidden; grid lines and corner decorations removed |
+| Phone and small window (768px and below) | `0 1fr 0` | Rails, side labels and grid lines hidden; content padding 24px at the sides, 20px at 480px and below. The nav, hero and footer use the same edge |
 
 Sidebar gutters contain a sticky, vertically-rotated label (`writing-mode: vertical-rl`) centered at `top: 50vh`. Pseudo-elements (`::before` / `::after`) draw 1px vertical grid lines at the inner edge of each sidebar.
 
