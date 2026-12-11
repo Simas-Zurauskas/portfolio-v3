@@ -8,9 +8,10 @@ import { SectionWrapper } from '@/components';
 
 const REPO_URL = 'https://github.com/Simas-Zurauskas/agent-skills';
 
-/* The section is text set with care: a real process as numbered steps, the standards behind each
-   stage, and two more places the method was used. A pipeline diagram and a panel of large numbers
-   with dot charts were tried here first and removed as decoration. */
+/* The section is text set with care, kept short: how the work runs as four stages, then two more places the
+   method was used. Removed in earlier rounds, each at the owner's request: a pipeline diagram and a panel of
+   large numbers, a second list that walked the same stages again as "standards", and step numbers with the
+   skill names under each stage. */
 
 const Content = styled.div`
   display: flex;
@@ -63,12 +64,12 @@ const BlockHead = styled.div`
   }
 `;
 
-/* A real sequence, so it is numbered */
+/* The stages in order. They carry no numbers and no tool names: the titles already give the order, and the
+   names of the standards mean nothing to a reader who has not used them. */
 const Steps = styled.ol`
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
   border-top: 1.5px solid ${({ theme }) => theme.colors.foreground};
 
   .step {
@@ -78,32 +79,17 @@ const Steps = styled.ol`
     gap: 6px 40px;
     padding: clamp(18px, 2.2vw, 24px) 0;
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-    counter-increment: step;
 
     @media (max-width: 760px) {
       grid-template-columns: 1fr;
     }
 
     &__title {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
       font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
       font-weight: 700;
       line-height: 1.3;
       letter-spacing: -0.015em;
       color: ${({ theme }) => theme.colors.foreground};
-
-      &::before {
-        content: counter(step);
-        flex-shrink: 0;
-        width: 1.4em;
-        font-family: var(--font-geist-mono), ui-monospace, monospace;
-        font-size: 0.875rem;
-        font-weight: 500;
-        letter-spacing: 0;
-        color: ${({ theme }) => theme.colors.accent};
-      }
     }
 
     &__text {
@@ -122,49 +108,20 @@ const Outcome = styled.div`
   gap: 0 40px;
   padding-top: clamp(18px, 2.4vw, 26px);
 
-  p {
-    grid-column: 2;
-    max-width: 62ch;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.6;
-    color: ${({ theme }) => theme.colors.foreground};
-  }
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-
-    p {
-      grid-column: 1;
-    }
-  }
-`;
-
-const Panel = styled.div`
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1.5px solid ${({ theme }) => theme.hex.border};
-  border-radius: 2px;
-
-  .panel {
-    &__head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px 24px;
-      padding: 20px clamp(20px, 3vw, 32px);
-      border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  .outcome {
+    &__body {
+      grid-column: 2;
+      max-width: 62ch;
     }
 
-    &__label {
+    &__fact {
       font-size: 1.0625rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-weight: 600;
+      line-height: 1.6;
       color: ${({ theme }) => theme.colors.foreground};
     }
 
     &__note {
-      max-width: 62ch;
       margin-top: 6px;
       font-size: 0.9375rem;
       line-height: 1.6;
@@ -203,47 +160,12 @@ const Panel = styled.div`
       }
     }
   }
-`;
 
-const Standards = styled.ul`
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
 
-  .standard {
-    display: grid;
-    grid-template-columns: minmax(170px, 240px) 1fr;
-    gap: 6px 32px;
-    padding: 20px clamp(20px, 3vw, 32px);
-    border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    @media (max-width: 640px) {
-      grid-template-columns: 1fr;
-    }
-
-    &__stage {
-      font-size: 1rem;
-      font-weight: 700;
-      color: ${({ theme }) => theme.colors.foreground};
-    }
-
-    &__name {
-      display: block;
-      margin-top: 4px;
-      font-family: var(--font-geist-mono), ui-monospace, monospace;
-      font-size: 0.8125rem;
-      color: ${({ theme }) => theme.colors.muted};
-    }
-
-    &__text {
-      max-width: 62ch;
-      font-size: 0.9375rem;
-      line-height: 1.6;
-      color: ${({ theme }) => theme.colors.muted};
+    .outcome__body {
+      grid-column: 1;
     }
   }
 `;
@@ -284,14 +206,12 @@ const Also = styled.ul`
 `;
 
 type Row = { title: string; text: string };
-type Standard = { stage: string; name: string; text: string };
 type TitleLines = Array<Array<{ text: string; type?: 'normal' | 'accent' | 'muted' }>>;
 
 export const AgentsSection: React.FC = () => {
   const t = useTranslations('Agents');
   const title = t.raw('TITLE') as TitleLines;
   const steps = t.raw('PROCESS.STEPS') as Row[];
-  const standards = t.raw('STANDARDS.ITEMS') as Standard[];
   const also = t.raw('ALSO.ITEMS') as Row[];
 
   return (
@@ -313,33 +233,16 @@ export const AgentsSection: React.FC = () => {
             ))}
           </Steps>
           <Outcome>
-            <p>{t('PROCESS.OUTCOME')}</p>
+            <div className="outcome__body">
+              <p className="outcome__fact">{t('PROCESS.OUTCOME')}</p>
+              <p className="outcome__note">{t('PROCESS.PUBLIC')}</p>
+              <a className="outcome__link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                {t('PROCESS.LINK')}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
           </Outcome>
         </div>
-
-        <Panel>
-          <div className="panel__head">
-            <div>
-              <h3 className="panel__label">{t('STANDARDS.LABEL')}</h3>
-              <p className="panel__note">{t('STANDARDS.NOTE')}</p>
-            </div>
-            <a className="panel__link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-              {t('STANDARDS.LINK')}
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-          <Standards>
-            {standards.map((standard) => (
-              <li className="standard" key={standard.stage}>
-                <div>
-                  <span className="standard__stage">{standard.stage}</span>
-                  <span className="standard__name">{standard.name}</span>
-                </div>
-                <p className="standard__text">{standard.text}</p>
-              </li>
-            ))}
-          </Standards>
-        </Panel>
 
         <div>
           <BlockHead>

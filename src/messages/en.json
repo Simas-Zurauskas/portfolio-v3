@@ -1,12 +1,12 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Tech Lead & AI Engineer",
-    "DESCRIPTION": "Simas Žurauskas builds AI products and sets up orchestrated teams of AI agents that build software to written standards. Tech lead and AI engineer at Radical Company, available for consulting and contract work."
+    "DESCRIPTION": "Simas Žurauskas builds AI products and sets up orchestrated teams of AI agents that build software to written standards. Tech lead and AI engineer, available for consulting and contract work."
   },
   "Nav": {
     "WORK": "Work",
     "AGENTS": "Agents",
-    "EXPERIENCE": "Experience",
+    "EXPERIENCE": "Background",
     "HIRE": "Work with me",
     "CONTACT": "Contact",
     "EMAIL_ME": "Contact me",
@@ -27,7 +27,7 @@
     "TITLE_LINE1": "AI products",
     "TITLE_ACCENT": "& agent ",
     "TITLE_SKETCH": "systems",
-    "DESCRIPTION": "Applied AI for product teams and founders. I build products on language models, and set up orchestrated teams of AI agents, with the reviews that check their work. Tech lead and AI engineer at Radical Company (UK), where I am the main engineer on a cyber-risk platform and have also built for a bank and several insurance companies.",
+    "DESCRIPTION": "Applied AI for product teams and founders. I build products on language models, and set up orchestrated teams of AI agents, with the reviews that check their work. I am the main engineer on a cyber-risk platform and have also built for a bank and several insurance companies.",
     "AVAILABILITY": "Based in Klaipėda, Lithuania. Available to UK, EU and US teams for consulting and contract work.",
     "CTA_PRIMARY": "Discuss your project",
     "CTA_SECONDARY": "See my work",
@@ -80,7 +80,7 @@
         ]
       },
       "internal-tool": {
-        "TITLE": "Internal tool for a design firm",
+        "TITLE": "Internal tool for a building-design firm",
         "INDUSTRY": "Custom business tool",
         "DESCRIPTION": "A building-design firm runs its projects and monthly pay on this tool. I have built and run it alone since 2023. Project leads report progress, outside engineers get their own view and the owner approves; the system then turns approved progress into piece-rate pay and bonuses. In 2026 I audited where AI fits in it, and most of the value turned out to be plain software.",
         "HIGHLIGHTS": [
@@ -92,25 +92,11 @@
       "cyber-platform": {
         "TITLE": "Cyber-risk platform",
         "INDUSTRY": "Client platform",
-        "DESCRIPTION": "A cyber-risk SaaS built at Radical Company for a client I cannot name. I have worked on it since 2021 and have been its main engineer since late 2023, merging most of what ships. I also built its report service, which turns one page schema into PDF, PowerPoint and Word board reports.",
+        "DESCRIPTION": "A cyber-risk SaaS for a client I cannot name, built in my full-time role at a UK software agency. I have worked on it since 2021 and have been its main engineer since late 2023, merging most of what ships. I also built its report service, which turns one page schema into PDF, PowerPoint and Word board reports.",
         "HIGHLIGHTS": [
           "React and Apollo GraphQL frontend",
           "Cypress end-to-end tests",
           "Reports rendered by a one-shot AWS Fargate task"
-        ],
-        "FIGURES": [
-          {
-            "value": "2021",
-            "label": "the year I started on the platform"
-          },
-          {
-            "value": "2023",
-            "label": "main engineer since late that year"
-          },
-          {
-            "value": "3",
-            "label": "report formats from one page schema"
-          }
         ],
         "NDA": "Client under NDA. No screens shown."
       }
@@ -157,136 +143,58 @@
         }
       ]
     ],
-    "LEAD": "I build software with an orchestrated team of AI agents, working to written standards. Every stage, from requirements and design to code, testing, documentation and release, has a standard the agents work to, so each project takes the same proven path. I keep the standards up to date and evaluate them.",
+    "LEAD": "I build software with an orchestrated team of AI agents. Agents write the requirements, design, code and documentation; people decide what to build and approve each stage.",
     "PROCESS": {
-      "LABEL": "How Repperoni was built",
-      "INTRO": "Agents wrote the code, documentation and design. The two of us decided what to build, approved or corrected the result and tested it on our phones.",
+      "LABEL": "How the work runs",
+      "INTRO": "Each stage follows a written standard that the agents load in Claude Code or Codex. I keep the standards up to date and evaluate them.",
       "STEPS": [
         {
           "title": "Requirements",
-          "text": "We described the idea, and an agent wrote the product requirements document (PRD) to our method."
-        },
-        {
-          "title": "Gap review",
-          "text": "Other agents looked for gaps and contradictions in it. We answered their questions until none were open."
-        },
-        {
-          "title": "Wireframes",
-          "text": "From the PRD, agents drew wireframes, which we approved or corrected."
+          "text": "An agent turns the idea into a requirements document. Other agents look for gaps in it, and we answer their questions until none are open."
         },
         {
           "title": "Design",
-          "text": "Agents proposed several design directions. We chose one and refined it in a design lab: a library of every component and screen in the app."
+          "text": "Agents draw wireframes, then build several design directions as real screens. We choose one and refine it into a library of every component and screen."
         },
         {
           "title": "Build and review",
-          "text": "Building ran in cycles. Some agents wrote the code; another, which had not seen their work, reviewed it. Then everything was checked by automated tests, in a simulator and on a real phone. Agents also played different users and looked for where they stumble."
+          "text": "Agents write the code in cycles. An agent that has not seen their work reviews each change, and then it is tested automatically and on a real phone."
         },
         {
-          "title": "The Notion board",
-          "text": "Everything is connected to Notion as a live kanban board. A task is a card: when we move it to an agent, the agent starts work, comments on its progress and returns the card for review. We write the task, answer questions and approve. Documentation and task states update with the code."
+          "title": "Board and documentation",
+          "text": "Each task is a card on a Notion board. Moving the card to an agent starts the work; the agent comments on its progress and returns the card for approval. Documentation updates with the code."
         }
       ],
-      "OUTCOME": "The work took about one intensive month, with more than a dozen iterations between the first running version and the production release."
-    },
-    "STANDARDS": {
-      "LABEL": "The standards, stage by stage",
-      "NOTE": "Each standard is a skill the agents load in Claude Code or Codex. All but ameriks are public.",
-      "LINK": "agent-skills on GitHub",
-      "ITEMS": [
-        {
-          "stage": "Requirements",
-          "name": "blueprint",
-          "text": "Turns notes into requirements. Each one cites a source or becomes a question for the client."
-        },
-        {
-          "stage": "Design",
-          "name": "mood-board-creator, ui-craft",
-          "text": "Several directions are built as real screens. Every screen is rendered and looked at before it is reported as done."
-        },
-        {
-          "stage": "Code",
-          "name": "eng-rulebook",
-          "text": "Engineering guidance and codebase audits. A second reviewer must confirm each serious finding before the agent reports it."
-        },
-        {
-          "stage": "Delivery and testing",
-          "name": "ameriks",
-          "text": "Splits work between agents and checks the evidence before accepting a change. Used on my own products."
-        },
-        {
-          "stage": "Documentation",
-          "name": "wiki-system",
-          "text": "Maps code entry points and dependencies for coding agents. Now at version 50 with a public changelog, installed across Radical Company project workspaces, and tested unattended in 18 scenarios. One of them plants a prompt injection in source code, which the tool ignored."
-        }
-      ]
+      "OUTCOME": "Repperoni was built this way: two people, about one intensive month.",
+      "PUBLIC": "Most of the standards are public.",
+      "LINK": "agent-skills on GitHub"
     },
     "ALSO": {
       "LABEL": "The same method elsewhere",
       "ITEMS": [
         {
-          "title": "An internal application at Radical Company",
-          "text": "A card on a Notion board starts agents that design, build and document the change. Reviewers that did not build it, mostly review agents, check it before it merges. I start and stop the runs and audit them afterwards. In one nine-day stretch the reviewers sent 48 of 133 submissions back for fixes."
+          "title": "An internal application at my employer",
+          "text": "Cards on a board start the agents, and reviewers that did not build the change check it before it merges. In one nine-day stretch they sent about a third of the submissions back for fixes."
         },
         {
           "title": "A client security audit",
-          "text": "Several agents audited a client codebase against OWASP ASVS and NIST guidance. Four findings were first rated critical; an independent review kept that rating for one."
-        },
-        {
-          "title": "An AI audit of a client’s internal tool",
-          "text": "I asked where AI could help a tool one firm runs on. I listed the ideas, tested the strongest by hand against real notes, and put all of them through two separate AI-assisted reviews. Most of the value was plain software, and AI was kept away from pay and staffing. The proposals are designed, not built yet."
+          "text": "Agents audited a client codebase against OWASP ASVS and NIST guidance. Of four findings first rated critical, an independent review kept one."
         }
       ]
     }
   },
   "Experience": {
-    "SIDEBAR_LEFT": "Experience",
+    "SIDEBAR_LEFT": "Background",
     "TITLE": [
       [
         {
-          "text": "Experience"
+          "text": "Background"
         }
       ]
     ],
-    "ROLES": [
-      {
-        "role": "Tech Lead & AI Engineer",
-        "company": "Radical Company",
-        "meta": "UK · Remote · Full-time",
-        "date": "2026 – present",
-        "points": [
-          "Wrote the AI development policy Radical adopted in August 2026. It sets data permissions and requires an approved plan before coding.",
-          "Set up the agent pipeline for an internal application: task cards start agents, independent reviewers check each change, and I audit the runs."
-        ]
-      },
-      {
-        "role": "Full-Stack Developer",
-        "company": "Radical Company",
-        "meta": "UK · Remote · Full-time",
-        "date": "Mar 2021 – 2026",
-        "points": [
-          "On a cyber-risk SaaS since 2021 and its main engineer since late 2023.",
-          "Lead or sole engineer on other client builds since 2022, including a working-capital tool for a UK bank and builds for several insurance companies, among them a claims portal."
-        ]
-      },
-      {
-        "role": "Freelance Engineer",
-        "company": "Independent",
-        "meta": "Remote",
-        "date": "2023 – present",
-        "points": [
-          "Sole engineer since 2023 on an internal system for a building-design firm. Project leads report progress, outside engineers get their own view, and the system turns approved progress into monthly piece-rate pay and bonuses."
-        ]
-      },
-      {
-        "role": "Mobile Engineer",
-        "company": "FrontIT",
-        "meta": "Lithuania · Remote · Part-time",
-        "date": "Apr 2025 – Jul 2026",
-        "points": [
-          "Worked on a React Native app for Android in TypeScript, and built its Kotlin modules for HERE Maps navigation and background GPS."
-        ]
-      }
+    "LEAD": [
+      "Since 2021 I have worked full-time at a UK software agency, where I am now a tech lead and AI engineer. I am the main engineer on a cyber-risk platform, and I have built for other clients too, including a working-capital tool for a UK bank and a claims portal for an insurance company. I also wrote the AI development policy the agency adopted in August 2026.",
+      "Outside that role I build my own products and take freelance work. Since 2023 I have been the sole engineer on the internal system a building-design firm runs its projects and monthly pay on. From 2025 to 2026 I also worked part-time on a React Native app for Android and built its Kotlin modules for navigation and background GPS."
     ],
     "RANGE": {
       "LABEL": "Programming languages",
@@ -300,6 +208,11 @@
       "LABEL": "Education",
       "TEXT": "Turing College, AI Engineering, 2025. 200+ hours on LLMs, RAG and agents.",
       "LINK": "View certificate"
+    },
+    "CV": {
+      "LABEL": "Work history",
+      "TEXT": "Employers and dates are in my CV, which I send on request.",
+      "LINK": "Ask for my CV"
     }
   },
   "Hire": {

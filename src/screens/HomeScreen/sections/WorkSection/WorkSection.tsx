@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { motion, Variants } from 'framer-motion';
 import { SectionWrapper } from '@/components';
 import { useTranslations } from 'next-intl';
-import { Project, ProjectFigure, ProjectRole } from './types';
+import { Project, ProjectRole } from './types';
 import { ProjectCard } from './comps';
 
 const Content = styled.div`
@@ -131,7 +131,7 @@ const BentoGrid = styled(motion.div)`
 
 type ProjectId = 'repperoni' | 'kas-pirmas' | 'strive' | 'internal-tool' | 'cyber-platform';
 
-type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights' | 'figures' | 'figuresNote'> & {
+type ProjectBase = Omit<Project, 'description' | 'industry' | 'highlights' | 'note'> & {
   id: ProjectId;
 };
 
@@ -232,7 +232,7 @@ const projectsBase: ProjectBase[] = [
     ],
   },
   {
-    // Client under NDA: no name, no screens. The card shows figures in place of screens.
+    // Client under NDA: no name, no screens. The card is text only, with a one-line note saying so.
     id: 'cyber-platform',
     title: 'Cyber-risk platform',
     tech: ['TypeScript', 'React', 'Apollo GraphQL', 'Node.js', 'AWS Fargate', 'Cypress'],
@@ -261,12 +261,7 @@ export const WorkSection: React.FC = () => {
     description: t(`PROJECTS.${p.id}.DESCRIPTION`),
     industry: t(`PROJECTS.${p.id}.INDUSTRY`),
     highlights: (t.raw(`PROJECTS.${p.id}.HIGHLIGHTS`) as unknown as string[]) || [],
-    ...(p.id === 'cyber-platform'
-      ? {
-          figures: t.raw('PROJECTS.cyber-platform.FIGURES') as unknown as ProjectFigure[],
-          figuresNote: t('PROJECTS.cyber-platform.NDA'),
-        }
-      : {}),
+    ...(p.id === 'cyber-platform' ? { note: t('PROJECTS.cyber-platform.NDA') } : {}),
   }));
 
   return (

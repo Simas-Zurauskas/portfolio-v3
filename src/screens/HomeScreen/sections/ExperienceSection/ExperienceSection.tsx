@@ -2,114 +2,66 @@
 
 import React from 'react';
 import styled from 'styled-components';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SectionWrapper } from '@/components';
 
+/*
+ * Background. A short account of where the experience comes from, without employer names or a job-by-job
+ * timeline: those are in the CV, which is sent on request. Beside it, the facts a reader looks up: languages,
+ * stack, education and how to get the CV.
+ */
+
 const Content = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
   width: 100%;
   max-width: 1200px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 `;
 
-const Roles = styled.ol`
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1.5px solid ${({ theme }) => theme.colors.foreground};
+const Lead = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 
-  .role {
-    display: grid;
-    grid-template-columns: minmax(180px, 260px) 1fr;
-    gap: 12px 40px;
-    padding: clamp(24px, 3vw, 36px) 0;
-    border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  p {
+    max-width: 62ch;
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+    line-height: 1.65;
+    color: ${({ theme }) => theme.colors.muted};
+    text-wrap: pretty;
+  }
 
-    @media (max-width: 760px) {
-      grid-template-columns: 1fr;
-    }
-
-    &__date {
-      padding-top: 5px;
-      font-family: var(--font-geist-mono), ui-monospace, monospace;
-      font-size: 0.875rem;
-      color: ${({ theme }) => theme.colors.muted};
-      font-variant-numeric: tabular-nums;
-
-      @media (max-width: 760px) {
-        padding-top: 0;
-      }
-    }
-
-    &__title {
-      font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: ${({ theme }) => theme.colors.foreground};
-    }
-
-    &__company {
-      margin-top: 6px;
-      font-size: 0.9375rem;
-      color: ${({ theme }) => theme.colors.muted};
-
-      strong {
-        font-weight: 600;
-        color: ${({ theme }) => theme.colors.foreground};
-      }
-    }
-
-    &__points {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    &__point {
-      position: relative;
-      max-width: 68ch;
-      padding-left: 18px;
-      font-size: 0.9375rem;
-      line-height: 1.65;
-      color: ${({ theme }) => theme.colors.muted};
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0.7em;
-        left: 0;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: ${({ theme }) => theme.colors.accent};
-      }
-    }
+  p:first-child {
+    color: ${({ theme }) => theme.colors.foreground};
   }
 `;
 
 const Facts = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px 40px;
-  margin: clamp(28px, 4vw, 44px) 0 0;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
+  margin: 0;
+  border-top: 1.5px solid ${({ theme }) => theme.colors.foreground};
 
   .fact {
+    padding: 20px 0;
+    border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+
     &__label {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 0.875rem;
       font-weight: 700;
       color: ${({ theme }) => theme.colors.foreground};
     }
 
     &__text {
-      max-width: 44ch;
+      max-width: 48ch;
       margin: 0;
       font-size: 0.9375rem;
       line-height: 1.65;
@@ -121,6 +73,7 @@ const Facts = styled.dl`
       align-items: center;
       gap: 6px;
       min-height: 44px;
+      margin-bottom: -12px;
       font-size: 0.875rem;
       font-weight: 600;
       color: ${({ theme }) => theme.colors.foreground};
@@ -145,48 +98,40 @@ const Facts = styled.dl`
   }
 `;
 
-type Role = { role: string; company: string; meta: string; date: string; points: string[] };
 type TitleLines = Array<Array<{ text: string; type?: 'normal' | 'accent' | 'muted' }>>;
 
 export const ExperienceSection: React.FC = () => {
   const t = useTranslations('Experience');
   const title = t.raw('TITLE') as TitleLines;
-  const roles = t.raw('ROLES') as Role[];
+  const lead = t.raw('LEAD') as string[];
+
+  const toContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('contact');
+    if (!target) return;
+    e.preventDefault();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
 
   return (
     <SectionWrapper id="experience" title={title} sidebarText={t('SIDEBAR_LEFT')} alternate>
       <Content>
-        <Roles>
-          {roles.map((role) => (
-            <li className="role" key={`${role.role}-${role.date}`}>
-              <span className="role__date">{role.date}</span>
-              <div>
-                <h3 className="role__title">{role.role}</h3>
-                <p className="role__company">
-                  <strong>{role.company}</strong> · {role.meta}
-                </p>
-                <ul className="role__points">
-                  {role.points.map((point) => (
-                    <li className="role__point" key={point}>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
+        <Lead>
+          {lead.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </Roles>
+        </Lead>
 
         <Facts>
-          <div>
+          <div className="fact">
             <dt className="fact__label">{t('RANGE.LABEL')}</dt>
             <dd className="fact__text">{t('RANGE.TEXT')}</dd>
           </div>
-          <div>
+          <div className="fact">
             <dt className="fact__label">{t('STACK.LABEL')}</dt>
             <dd className="fact__text">{t('STACK.TEXT')}</dd>
           </div>
-          <div>
+          <div className="fact">
             <dt className="fact__label">{t('EDUCATION.LABEL')}</dt>
             <dd className="fact__text">
               {t('EDUCATION.TEXT')}
@@ -194,6 +139,17 @@ export const ExperienceSection: React.FC = () => {
               <a className="fact__link" href="/certificate.pdf" target="_blank" rel="noopener noreferrer">
                 {t('EDUCATION.LINK')}
                 <ArrowUpRight aria-hidden="true" />
+              </a>
+            </dd>
+          </div>
+          <div className="fact">
+            <dt className="fact__label">{t('CV.LABEL')}</dt>
+            <dd className="fact__text">
+              {t('CV.TEXT')}
+              <br />
+              <a className="fact__link" href="#contact" onClick={toContact}>
+                {t('CV.LINK')}
+                <ArrowRight aria-hidden="true" />
               </a>
             </dd>
           </div>

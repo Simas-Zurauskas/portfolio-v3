@@ -1,7 +1,7 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Techninis vadovas ir AI inžinierius",
-    "DESCRIPTION": "Simas Žurauskas kuria AI produktus ir parengia sustyguotas AI agentų komandas, kurios programinę įrangą kuria pagal aprašytus standartus. „Radical Company“ techninis vadovas ir AI inžinierius. Konsultuoja ir dirba pagal sutartis."
+    "DESCRIPTION": "Simas Žurauskas kuria AI produktus ir parengia sustyguotas AI agentų komandas, kurios programinę įrangą kuria pagal aprašytus standartus. Techninis vadovas ir AI inžinierius. Konsultuoja ir dirba pagal sutartis."
   },
   "Nav": {
     "WORK": "Darbai",
@@ -27,7 +27,7 @@
     "TITLE_LINE1": "AI produktai",
     "TITLE_ACCENT": "ir agentų ",
     "TITLE_SKETCH": "sistemos",
-    "DESCRIPTION": "Taikomasis AI produktų komandoms ir verslo steigėjams. Kuriu produktus su kalbos modeliais ir parengiu sustyguotas AI agentų komandas su peržiūromis, kurios tikrina jų darbą. Esu „Radical Company“ (JK) techninis vadovas ir AI inžinierius: pagrindinis kibernetinės rizikos vertinimo sistemos programuotojas, kūręs sistemas ir bankui bei kelioms draudimo bendrovėms.",
+    "DESCRIPTION": "Taikomasis AI produktų komandoms ir verslo steigėjams. Kuriu produktus su kalbos modeliais ir parengiu sustyguotas AI agentų komandas su peržiūromis, kurios tikrina jų darbą. Esu pagrindinis kibernetinės rizikos vertinimo sistemos programuotojas, kūręs sistemas ir bankui bei kelioms draudimo bendrovėms.",
     "AVAILABILITY": "Dirbu iš Klaipėdos. Imuosi konsultacijų ir sutartinių darbų JK, ES ir JAV komandoms.",
     "CTA_PRIMARY": "Aptarkime projektą",
     "CTA_SECONDARY": "Mano darbai",
@@ -80,7 +80,7 @@
         ]
       },
       "internal-tool": {
-        "TITLE": "Vidaus sistema projektavimo įmonei",
+        "TITLE": "Vidaus sistema pastatų projektavimo įmonei",
         "INDUSTRY": "Vienai įmonei sukurta sistema",
         "DESCRIPTION": "Pastatų projektavimo įmonė šioje sistemoje tvarko savo projektus ir mėnesio atlyginimus. Vienas ją kuriu ir prižiūriu nuo 2023 m. Projektų vadovai pažymi atliktą darbą, išorės inžinieriai mato atskirą vaizdą, o vadovas tvirtina; tada sistema iš patvirtinto darbo apskaičiuoja vienetinį atlygį ir premijas. 2026 m. įvertinau, kur šioje sistemoje praverstų dirbtinis intelektas, ir paaiškėjo, kad daugiausia naudos duotų įprastos funkcijos.",
         "HIGHLIGHTS": [
@@ -92,25 +92,11 @@
       "cyber-platform": {
         "TITLE": "Kibernetinės rizikos sistema",
         "INDUSTRY": "Kliento sistema",
-        "DESCRIPTION": "Kibernetinės rizikos vertinimo sistema, kurią „Radical Company“ kuria klientui. Jo įvardyti negaliu. Su šia sistema dirbu nuo 2021 m., o nuo 2023 m. pabaigos esu pagrindinis jos programuotojas: didžiąją dalį išleidžiamų pakeitimų sujungiu aš. Sukūriau ir ataskaitų servisą, kuris iš vieno puslapio aprašo parengia PDF, „PowerPoint“ ir „Word“ ataskaitas valdybai.",
+        "DESCRIPTION": "Kibernetinės rizikos vertinimo sistema klientui, kurio įvardyti negaliu. Ją kuriu dirbdamas visu etatu JK programinės įrangos agentūroje. Su šia sistema dirbu nuo 2021 m., o nuo 2023 m. pabaigos esu pagrindinis jos programuotojas: didžiąją dalį išleidžiamų pakeitimų sujungiu aš. Sukūriau ir ataskaitų servisą, kuris iš vieno puslapio aprašo parengia PDF, „PowerPoint“ ir „Word“ ataskaitas valdybai.",
         "HIGHLIGHTS": [
           "„React“ ir „Apollo GraphQL“ naudotojo sąsaja",
           "Visą eigą tikrinantys „Cypress“ testai",
           "Ataskaitas rengia vienkartinė „AWS Fargate“ užduotis"
-        ],
-        "FIGURES": [
-          {
-            "value": "2021",
-            "label": "metai, kai pradėjau dirbti su sistema"
-          },
-          {
-            "value": "2023",
-            "label": "metų pabaigoje tapau pagrindiniu programuotoju"
-          },
-          {
-            "value": "3",
-            "label": "ataskaitų formatai iš vieno puslapio aprašo"
-          }
         ],
         "NDA": "Klientą saugo konfidencialumo sutartis. Ekranų nerodau."
       }
@@ -157,84 +143,42 @@
         }
       ]
     ],
-    "LEAD": "Programinę įrangą kuriu su sustyguota AI agentų komanda, dirbančia pagal aprašytus standartus. Kiekvienas etapas – reikalavimai, dizainas, kodas, testavimas, dokumentacija ir išleidimas – turi standartą, pagal kurį dirba agentai, todėl kiekvienas projektas eina tuo pačiu patikrintu keliu. Standartus nuolat atnaujinu ir vertinu.",
+    "LEAD": "Programinę įrangą kuriu su sustyguota AI agentų komanda. Agentai rašo reikalavimus, dizainą, kodą ir dokumentaciją, o žmonės sprendžia, ką kurti, ir tvirtina kiekvieną etapą.",
     "PROCESS": {
-      "LABEL": "Kaip sukūrėme „Repperoni“",
-      "INTRO": "Kodą, dokumentaciją ir dizainą rašė AI agentai. Mes dviese sprendėme, ką kurti, tvirtinome arba taisėme rezultatą ir testavome savo telefonuose.",
+      "LABEL": "Kaip vyksta darbas",
+      "INTRO": "Kiekvienas etapas turi aprašytą standartą, kurį agentai įkelia „Claude Code“ arba „Codex“. Standartus nuolat atnaujinu ir vertinu.",
       "STEPS": [
         {
           "title": "Reikalavimai",
-          "text": "Aprašėme idėją, ir agentas pagal mūsų metodologiją parašė produkto reikalavimų dokumentą (PRD)."
-        },
-        {
-          "title": "Spragų paieška",
-          "text": "Kiti agentai ieškojo jame spragų ir prieštaravimų. Atsakėme į jų klausimus, kol neliko nė vieno atviro."
-        },
-        {
-          "title": "Wireframe’ai",
-          "text": "Pagal PRD agentai nubraižė wireframe’us, kuriuos patvirtinome arba pataisėme."
+          "text": "Agentas iš idėjos parašo reikalavimų dokumentą. Kiti agentai ieško jame spragų, o mes atsakome į jų klausimus, kol nelieka nė vieno atviro."
         },
         {
           "title": "Dizainas",
-          "text": "Agentai pasiūlė kelias dizaino kryptis. Išsirinkome vieną ir ją išgryninome dizaino laboratorijoje – bibliotekoje su visais programėlės komponentais ir ekranais."
+          "text": "Agentai nubraižo wireframe’us, tada kelias dizaino kryptis sukuria kaip tikrus ekranus. Išsirenkame vieną ir išgryniname ją iki visų komponentų ir ekranų bibliotekos."
         },
         {
           "title": "Kūrimas ir peržiūra",
-          "text": "Kūrimas vyko ciklais. Vieni agentai rašė kodą, kitas, nematęs jų darbo, darė code review, tada viskas buvo tikrinama automatiniais testais, simuliatoriuje ir tikrame telefone. Agentai taip pat vaidino skirtingus naudotojus ir ieškojo, kur šie suklumpa."
+          "text": "Agentai rašo kodą ciklais. Kiekvieną pakeitimą peržiūri agentas, nematęs jų darbo, tada pakeitimas tikrinamas automatiniais testais ir tikrame telefone."
         },
         {
-          "title": "„Notion“ lenta",
-          "text": "Viskas sujungta su „Notion“ – tai gyvas kanban’as. Užduotis yra kortelė: kai perkeliame ją agentui, jis pats pradeda darbą, komentuoja eigą ir grąžina kortelę peržiūrėti. Mums lieka parašyti užduotį, atsakyti į klausimus ir patvirtinti. Dokumentacija ir užduočių būsenos atsinaujina kartu su kodu."
+          "title": "Lenta ir dokumentacija",
+          "text": "Kiekviena užduotis yra kortelė „Notion“ lentoje. Perkėlus kortelę agentui, šis pradeda darbą, komentuoja eigą ir grąžina kortelę tvirtinti. Dokumentacija atsinaujina kartu su kodu."
         }
       ],
-      "OUTCOME": "Darbas truko apie vieną intensyvų mėnesį, o nuo pirmos paleistos versijos iki leidimo produkcijoje buvo keliolika iteracijų."
-    },
-    "STANDARDS": {
-      "LABEL": "Standartai pagal etapus",
-      "NOTE": "Kiekvienas standartas yra įgūdis, kurį agentai įkelia „Claude Code“ arba „Codex“. Visi, išskyrus „ameriks“, yra vieši.",
-      "LINK": "agent-skills – „GitHub“",
-      "ITEMS": [
-        {
-          "stage": "Reikalavimai",
-          "name": "blueprint",
-          "text": "Užrašus paverčia reikalavimais. Kiekvienas reikalavimas nurodo šaltinį arba tampa klausimu klientui."
-        },
-        {
-          "stage": "Dizainas",
-          "name": "mood-board-creator, ui-craft",
-          "text": "Kelios kryptys sukuriamos kaip tikri ekranai. Kiekvienas ekranas atvaizduojamas ir peržiūrimas prieš pranešant, kad darbas baigtas."
-        },
-        {
-          "stage": "Kodas",
-          "name": "eng-rulebook",
-          "text": "Programavimo gairės ir kodo auditai. Kiekvieną rimtą išvadą prieš pateikiant turi patvirtinti antras peržiūrėtojas."
-        },
-        {
-          "stage": "Darbų eiga ir testavimas",
-          "name": "ameriks",
-          "text": "Padalija darbą agentams ir prieš priimdamas pakeitimą patikrina įrodymus. Naudoju savo produktuose."
-        },
-        {
-          "stage": "Dokumentacija",
-          "name": "wiki-system",
-          "text": "Agentams aprašo, nuo kurių vietų kode pradėti ir kas nuo ko priklauso. Dabar 50-oji versija su viešu pakeitimų žurnalu. Įdiegtas „Radical Company“ projektų darbo aplinkose ir be priežiūros išbandytas 18 scenarijų. Viename jų programos kode paslėpta instrukcija agentui; įrankis jos nevykdė."
-        }
-      ]
+      "OUTCOME": "Taip sukūrėme „Repperoni“: dviese, maždaug per vieną intensyvų mėnesį.",
+      "PUBLIC": "Dauguma standartų yra vieši.",
+      "LINK": "agent-skills – „GitHub“"
     },
     "ALSO": {
       "LABEL": "Tas pats metodas kitur",
       "ITEMS": [
         {
-          "title": "„Radical Company“ vidaus sistema",
-          "text": "Kortelė „Notion“ lentoje paleidžia agentus, kurie suprojektuoja, sukuria ir dokumentuoja pakeitimą. Prieš sujungiant jį patikrina pakeitimo nekūrę peržiūrėtojai, dažniausiai peržiūros agentai. Aš paleidžiu ir sustabdau darbus, o vėliau juos audituoju. Per vieną devynių dienų laikotarpį peržiūrėtojai taisyti grąžino 48 iš 133 pateiktų darbų."
+          "title": "Mano darbdavio vidaus sistema",
+          "text": "Kortelės lentoje paleidžia agentus, o pakeitimą prieš sujungiant patikrina jo nekūrę peržiūrėtojai. Per vieną devynių dienų laikotarpį jie taisyti grąžino apie trečdalį pateiktų darbų."
         },
         {
           "title": "Kliento kodo saugumo auditas",
-          "text": "Keli agentai auditavo kliento kodą pagal OWASP ASVS ir NIST gaires. Iš pradžių kritinėmis įvertintos keturios išvados; po nepriklausomos peržiūros kritinė liko viena."
-        },
-        {
-          "title": "Kliento vidaus sistemos AI auditas",
-          "text": "Vertinau, kur dirbtinis intelektas praverstų sistemoje, kurioje dirba visa įmonė. Surašiau idėjas, stipriausias ranka patikrinau pagal tikras pastabas, o visas įvertino dvi atskiros AI atliktos peržiūros. Daugiausia naudos žadėjo įprastos funkcijos, o nuo atlyginimų ir darbų skirstymo AI liko atskirtas. Pasiūlymai suprojektuoti, bet dar nesukurti."
+          "text": "Agentai auditavo kliento kodą pagal OWASP ASVS ir NIST gaires. Iš keturių išvadų, iš pradžių įvertintų kaip kritinės, po nepriklausomos peržiūros kritinė liko viena."
         }
       ]
     }
@@ -248,45 +192,9 @@
         }
       ]
     ],
-    "ROLES": [
-      {
-        "role": "Techninis vadovas ir AI inžinierius",
-        "company": "Radical Company",
-        "meta": "JK · nuotoliu · visu etatu",
-        "date": "2026 – dabar",
-        "points": [
-          "Parašiau AI naudojimo programuojant tvarką, kurią „Radical“ patvirtino 2026 m. rugpjūtį. Joje nustatyta, kokius duomenis galima naudoti ir kad prieš programuojant reikia patvirtinto plano.",
-          "Vidaus sistemai parengiau agentų darbo eigą: užduočių kortelės paleidžia agentus, kiekvieną pakeitimą tikrina nepriklausomi peržiūrėtojai, o aš audituoju jų darbą."
-        ]
-      },
-      {
-        "role": "Programuotojas (full-stack)",
-        "company": "Radical Company",
-        "meta": "JK · nuotoliu · visu etatu",
-        "date": "2021 m. kovas – 2026",
-        "points": [
-          "Su kibernetinės rizikos vertinimo sistema dirbu nuo 2021 m., o nuo 2023 m. pabaigos esu pagrindinis jos programuotojas.",
-          "Nuo 2022 m. kitas klientų sistemas kūriau kaip pagrindinis arba vienintelis programuotojas, tarp jų apyvartinių lėšų valdymo įrankį JK bankui ir sistemas kelioms draudimo bendrovėms, įskaitant žalų administravimo portalą."
-        ]
-      },
-      {
-        "role": "Laisvai samdomas programuotojas",
-        "company": "Savarankiška veikla",
-        "meta": "Nuotoliu",
-        "date": "2023 – dabar",
-        "points": [
-          "Nuo 2023 m. vienas kuriu ir prižiūriu pastatų projektavimo įmonės vidaus sistemą. Projektų vadovai joje pažymi atliktą darbą, išorės inžinieriai mato atskirą vaizdą, o sistema iš patvirtinto darbo apskaičiuoja mėnesio vienetinį atlygį ir premijas."
-        ]
-      },
-      {
-        "role": "Mobiliųjų programėlių programuotojas",
-        "company": "FrontIT",
-        "meta": "Lietuva · nuotoliu · ne visu etatu",
-        "date": "2025 m. balandis – 2026 m. liepa",
-        "points": [
-          "Kūriau „React Native“ programėlę „Android“ įrenginiams su „TypeScript“ ir parašiau jos „Kotlin“ modulius „HERE Maps“ navigacijai ir vietos sekimui fone."
-        ]
-      }
+    "LEAD": [
+      "Nuo 2021 m. visu etatu dirbu JK programinės įrangos agentūroje, dabar – techniniu vadovu ir AI inžinieriumi. Esu pagrindinis kibernetinės rizikos vertinimo sistemos programuotojas, kūriau sistemas ir kitiems klientams: apyvartinių lėšų valdymo įrankį JK bankui ir žalų administravimo portalą draudimo bendrovei. Parašiau ir AI naudojimo programuojant tvarką, kurią agentūra patvirtino 2026 m. rugpjūtį.",
+      "Greta šio darbo kuriu savo produktus ir dirbu kaip laisvai samdomas programuotojas. Nuo 2023 m. vienas kuriu ir prižiūriu vidaus sistemą, kurioje pastatų projektavimo įmonė tvarko projektus ir mėnesio atlygį. 2025–2026 m. ne visu etatu kūriau „React Native“ programėlę „Android“ įrenginiams ir parašiau jos „Kotlin“ modulius navigacijai ir vietos sekimui fone."
     ],
     "RANGE": {
       "LABEL": "Programavimo kalbos",
@@ -300,6 +208,11 @@
       "LABEL": "Išsilavinimas",
       "TEXT": "„Turing College“, AI inžinerija, 2025 m. Daugiau nei 200 valandų apie kalbos modelius, RAG ir agentus.",
       "LINK": "Peržiūrėti sertifikatą"
+    },
+    "CV": {
+      "LABEL": "Darbo istorija",
+      "TEXT": "Darbovietės ir datos nurodytos mano CV. Paprašytas jį atsiųsiu.",
+      "LINK": "Paprašyti CV"
     }
   },
   "Hire": {

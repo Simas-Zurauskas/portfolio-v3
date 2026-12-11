@@ -11,12 +11,6 @@ export type ProjectLink = {
   href: string;
 };
 
-// Shown in place of screens when the client cannot be named.
-export type ProjectFigure = {
-  value: string;
-  label: string;
-};
-
 export type Project = {
   id: string;
   title: string;
@@ -28,8 +22,8 @@ export type Project = {
   images?: string[]; // array of image URLs for slider
   /** The product's own ground colour: it fills the media area around an image that is not cropped. */
   ground?: string;
-  figures?: ProjectFigure[];
-  figuresNote?: string;
+  /** One quiet line under the text, for a project that cannot show screens. */
+  note?: string;
   size?: CardSize; // bento grid size
   links?: ProjectLink[];
 };

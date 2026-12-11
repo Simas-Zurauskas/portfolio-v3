@@ -413,51 +413,8 @@ const Card = styled(motion.article)<StyledCardProps>`
       }
     }
 
-    /* The unnamed client platform has no screens: three figures take the image's place */
-    &__image-container--figures {
-      aspect-ratio: auto;
-    }
-
-    &__figures {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0 clamp(24px, 4vw, 56px);
-      padding: clamp(28px, 3.6vw, 44px) clamp(24px, 3.4vw, 40px) clamp(24px, 3vw, 36px);
-      color: ${({ theme }) => theme.colors.foreground};
-
-      @media (max-width: 760px) {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-    }
-
-    &__figure {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 16px;
-      border-top: 1.5px solid ${({ theme }) => theme.colors.foreground};
-    }
-
-    &__figure-value {
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    &__figure-label {
-      font-size: 0.875rem;
-      line-height: 1.4;
-      color: ${({ theme }) => theme.colors.muted};
-    }
-
-    &__figures-note {
-      grid-column: 1 / -1;
-      margin-top: clamp(18px, 2.4vw, 28px);
+    /* A project that cannot show screens says so in one quiet line under its text */
+    &__note {
       font-size: 0.8125rem;
       line-height: 1.5;
       color: ${({ theme }) => theme.colors.muted};
@@ -556,7 +513,7 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const t = useTranslations('Work');
-  const { id, title, description, industry, tech, highlights, images, ground, figures, figuresNote, size, links, role } =
+  const { id, title, description, industry, tech, highlights, images, ground, note, size, links, role } =
     project;
   const isLargeCard = size === 'large' || size === 'tall';
   const slideImages = images && images.length > 0 ? images : [];
@@ -565,25 +522,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
   return (
     <Card variants={cardVariants} $size={size} data-size={size} id={`work-${id}`}>
-      <div
-        className={`project-card__image-container ${
-          figures && figures.length > 0 ? 'project-card__image-container--figures' : ''
-        }`}
-      >
-        {figures && figures.length > 0 ? (
-          <div className="project-card__figures">
-            {figures.map((figure) => (
-              <div className="project-card__figure" key={figure.label}>
-                <span className="project-card__figure-value">{figure.value}</span>
-                <span className="project-card__figure-label">{figure.label}</span>
-              </div>
-            ))}
-            {figuresNote && <span className="project-card__figures-note">{figuresNote}</span>}
-          </div>
-        ) : (
+      {slideImages.length > 0 && (
+        <div className="project-card__image-container">
           <ImageSlider images={slideImages} alt={title} ground={ground} />
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="project-card__content">
         <div className="project-card__header">
@@ -640,6 +583,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             ))}
           </div>
         )}
+
+        {note && <p className="project-card__note">{note}</p>}
       </div>
     </Card>
   );

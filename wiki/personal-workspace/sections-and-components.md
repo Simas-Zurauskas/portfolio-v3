@@ -127,7 +127,7 @@ Rejected by the owner and removed: a looping full-size apps reel, a selection fi
 - Has the id `work-<project id>` so the hero's product row can link to it.
 - A large card opens with its intro image across the full width (16:9). Under it, on desktop, the text sits in two columns: title, badges and links on the left; the description, three highlights and tech tags on the right. On phones it is one column.
 - The first badge is the claim the work supports ("Built by AI agents", "AI product"); it sits in the badge row, not on the image.
-- A project with no screens to show (the NDA platform) shows three `figures` in a row in the image's place.
+- A project with no screens to show (the NDA platform) is a text-only card with a one-line `note` saying so. An earlier panel of three large figures in the image's place (two years and a count of report formats) was removed: the owner read it as filler, and the card's text already said the same.
 - `links`: one or more external links (site, Google Play), rendered as anchors.
 
 **ImageSlider** (`comps/ImageSlider.tsx`):
@@ -147,10 +147,10 @@ Strive's images are its five showcase covers (`Strive/showcase-covers`, built fr
 
 **File:** `src/screens/HomeScreen/sections/AgentsSection/AgentsSection.tsx`
 
-- **Lead**: the method in three sentences: an orchestrated team of agents, a written standard for every stage, standards kept up to date and evaluated.
-- **Process** (`Agents.PROCESS`): how Repperoni was built, as six numbered steps with a closing line. The text is the owner's own account; the steps are a real sequence, which is why they are numbered.
-- **Standards** (`Agents.STANDARDS`): one row per stage (requirements, design, code, delivery and testing, documentation), naming the skill that holds the standard and what it requires, with a link to the public repository.
-- **Also** (`Agents.ALSO`): two more places the method was used, each as a title and the facts.
+- Kept to about 250 words (owner, December 2026: the longer version was too long to follow). Add nothing here without taking something out.
+- **Lead**: two sentences: agents write, people decide and approve.
+- **Process** (`Agents.PROCESS`): how the work runs, as four stages (requirements, design, build and review, board and documentation), each a title and two sentences. The stages carry no numbers and no skill names: the owner removed both as adding nothing for a reader. Below the list: one line that Repperoni was built this way, and the link to the public repository. An earlier version listed the stages twice, once as "How Repperoni was built" in six steps and again as "The standards, stage by stage"; they were merged.
+- **Also** (`Agents.ALSO`): two more places the method was used, each as a title and two sentences. The AI audit of the client's internal tool is told on that project's card and in Work with me, not here.
 - The section is text only. Its first version had a five-step pipeline diagram and a panel of large numbers with dot charts; the owner called it AI slop and it was removed. Do not bring either back: a number belongs in the sentence that explains it.
 - SectionWrapper: `id="agents"`
 
@@ -158,8 +158,9 @@ Strive's images are its five showcase covers (`Strive/showcase-covers`, built fr
 
 **File:** `src/screens/HomeScreen/sections/ExperienceSection/ExperienceSection.tsx`
 
-- Roles, dates and bullets from `Experience.ROLES`, worded as on the CV (`src/app/cv`). Keep the two in step. The policy bullet leaves out the human-reviewer clause here, because the pipeline in the Agents section is reviewed by agents and the two read as a contradiction on one page.
-- Below the roles: the language-range sentence, the stack used most, and education with the certificate link.
+- Shown as "Background" (EN) and "Patirtis" (LT). Two paragraphs from `Experience.LEAD` say where the experience comes from: a full-time role at a UK software agency, then own products and freelance work.
+- No employer is named anywhere on the site and there is no job-by-job timeline (owner's decision, December 2026). The site sells direct work, so names and dates stay in the CV (`src/app/cv`), which is sent on request. Work done in the full-time role must still say so, and must not read as the owner's own client.
+- Beside the paragraphs: languages, the stack used most, education with the certificate link, and a "Work history" row whose link scrolls to Contact. There is no public CV file.
 - SectionWrapper: `id="experience"`, `alternate`
 
 ### HireSection

@@ -156,8 +156,8 @@ The Lithuanian file (`lt.json`) must maintain the same structure -- any missing 
 | `Nav` | Navigation labels |
 | `Common` | Shared UI strings (copy, theme labels) |
 | `Hero` | Headline, description, availability line, buttons, the product row's status lines |
-| `Work` | Intro, project tags, descriptions and highlights, the figures of the unnamed client platform, the list of other client AI builds |
-| `Agents` | Lead, the Repperoni process in six steps, the standards by stage, two other uses of the method |
+| `Work` | Intro, project tags, descriptions and highlights, the NDA note of the unnamed client platform, the list of other client AI builds |
+| `Agents` | Lead, the four stages, two other uses of the method |
 | `Experience` | Roles with dates and bullets, language range, stack, education |
 | `Hire` | Three ways to work together, offers, terms |
 | `Contact` | Form labels/placeholders, reCAPTCHA notice |
