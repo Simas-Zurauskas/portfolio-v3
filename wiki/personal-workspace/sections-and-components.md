@@ -11,17 +11,25 @@
 | Work with me | Projects, consulting, contracts and roles, plus four offers and their terms |
 | Contact and footer | [Contact form](contact-form.md), email, local time, social links and a return to the top |
 
-The site describes agency work as part of the full-time role. Keep employers and confidential clients anonymous. The only [CV download](cv-system.md#pdf-export) sits under Senior and lead roles. Both languages link to the public English PDF.
+The site describes agency work as part of the full-time role. Keep employers and confidential clients anonymous. Find the [CV download](cv-system.md#pdf-export) under Senior and lead roles on desktop or Joining your team on mobile. Both languages link to the public English PDF.
+
+## Mobile layout
+
+At widths up to 900px, visitors see project tracking and payroll, Strive, the cyber risk platform and then the mobile apps. The payroll preview uses fictional figures and formats euros by language. The first three entries in `Work.ITEMS` appear below the apps. Visitors can expand the other six, project details, credentials and contract options in place.
+
+At widths up to 680px, `AppShowcase.tsx` lets visitors tap a name or swipe between Repperoni and Kas pirmas. On wider screens visitors see both apps on the page.
 
 ## Project galleries
 
 The five featured projects retain their `work-<id>` anchors. Four have galleries. The cyber-risk client has no public screens. `Gallery.tsx` uses a native dialog with arrow buttons, keyboard controls, horizontal swipe and an expanded view in the same tab. Select the image to zoom in or out. Close and Escape return to the project from either view. The [films](animations.md) run independently.
 
+When a gallery opens at up to 900px wide, it uses individual screens from `public/images/proj/mobile`. The 17 WebP files come from `design-lab/src/explorations/img/hi`. The `screens` arrays in `WorkSection.tsx` set their order. Wider screens use the covers described below.
+
 On phones, tap a detail to centre it and drag to explore the enlarged image. Tap again to fit the image before swiping to the next screen. Check both orientations in Safari. The preview should stay the same height as you swipe, and Close should remain visible even when you zoom in.
 
 The internal tool uses four example screens from `design-src/internal-tool/`. The compositions use invented data. Keep client names, figures and wording private. The fourth cover identifies the AI proposals as designs. Run `node render.mjs` there and convert the output to `public/images/proj/tool-cover-1..4.webp`.
 
-Kas pirmas opens its gallery with the green cover from `design-src/kas-pirmas/`. Keep the junction example on a later slide. Strive uses five 16∶9 covers rendered at double resolution from `Strive/showcase-covers/source/render-16x9.mjs`. Repperoni uses the product artwork and two sets of store images.
+On desktop, Kas pirmas opens its gallery with the green cover from `design-src/kas-pirmas/`. Keep the junction example on a later slide. Strive uses five 16∶9 covers rendered at double resolution from `Strive/showcase-covers/source/render-16x9.mjs`. Repperoni uses the product artwork and two sets of store images.
 
 ## Shared SectionWrapper
 

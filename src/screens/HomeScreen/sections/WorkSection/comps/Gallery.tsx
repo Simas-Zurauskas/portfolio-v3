@@ -1,14 +1,25 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { ArrowRight, ArrowLeft, Images, X, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Images, X, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 
-export function Gallery({ title, images, label }: { title: string; images: readonly string[]; label?: string }) {
+type GalleryProps = {
+  title: string;
+  images: readonly string[];
+  screens: readonly string[];
+  label?: string;
+  children?: ReactNode;
+};
+
+export function Gallery({ title, images: covers, screens, label, children }: GalleryProps) {
+  const [individual, setIndividual] = useState(false);
+  const images = individual ? screens : covers;
   const t = useTranslations('Work');
   const nav = useTranslations('Nav');
   const linkLabel = label ?? t('GALLERY');
   const dialog = useRef<HTMLDialogElement>(null);
+  const preview = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -24,20 +35,24 @@ export function Gallery({ title, images, label }: { title: string; images: reado
     <>
       <button
         ref={trigger}
-        className="gallery-link"
+        className={children ? 'gallery-link preview' : 'gallery-link'}
         type="button"
         aria-haspopup="dialog"
         aria-label={title + ' · ' + linkLabel}
         onClick={() => {
+          setIndividual(window.matchMedia('(max-width: 900px)').matches);
           setIndex(0);
           dialog.current?.showModal();
         }}
       >
-        {linkLabel}
-        <Images />
+        {children}
+        <span>
+          {linkLabel} <Images />
+        </span>
       </button>
       <dialog
         ref={dialog}
+        data-screens={individual ? (children ? 'wide' : 'portrait') : undefined}
         className={expanded ? 'expanded' : undefined}
         aria-label={title}
         onClose={() => {
@@ -103,6 +118,7 @@ export function Gallery({ title, images, label }: { title: string; images: reado
           {index !== null && (
             <button
               type="button"
+              ref={preview}
               className="gallery-image"
               aria-label={zoomed ? t('FIT') : t('ZOOM')}
               aria-pressed={zoomed}
@@ -130,12 +146,22 @@ export function Gallery({ title, images, label }: { title: string; images: reado
                 width={2560}
                 height={1440}
                 loading="eager"
-                src={'/images/proj/' + images[index]}
+                src={'/images/proj/' + (individual ? 'mobile/' + images[index] + '.webp' : images[index])}
                 alt={title + ' · ' + t('IMAGE', { number: index + 1, total: images.length })}
               />
             </button>
           )}
         </div>
+        {individual && (
+          <button
+            type="button"
+            className="gallery-zoom"
+            aria-label={zoomed ? t('FIT') : t('ZOOM')}
+            onClick={() => preview.current?.click()}
+          >
+            {zoomed ? <ZoomOut /> : <ZoomIn />}
+          </button>
+        )}
         <div className="gallery-nav">
           <button aria-label={t('PREVIOUS')} onClick={() => move(-1)}>
             <ArrowLeft />

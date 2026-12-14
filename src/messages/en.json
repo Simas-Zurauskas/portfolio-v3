@@ -19,7 +19,8 @@
     "CLOSE": "Close",
     "MAIN": "Main navigation",
     "TOP": "Back to top",
-    "SKIP": "Skip to content"
+    "SKIP": "Skip to content",
+    "LANGUAGE": "Language"
   },
   "Hero": {
     "TITLE": [
@@ -32,7 +33,9 @@
     "JUMP": "See what I’ve built",
     "SKILLS": "Agent skills on GitHub",
     "LINKS": "Public work and profile",
-    "ROTATE": "3D sculpture. Drag or use arrow keys to rotate. Home resets the view."
+    "ROTATE": "3D sculpture. Drag or use arrow keys to rotate. Home resets the view.",
+    "EXAMPLE": "An agent can check an order against a quote and draft a reply. Your team decides what to send.",
+    "WORK": "View work"
   },
   "Work": {
     "TITLE": "Selected work",
@@ -41,31 +44,46 @@
         "title": "Strive",
         "category": "AI course builder",
         "text": "Learners upload their notes or describe a goal. AI agents turn that material into lessons and quizzes, and a tutor answers questions along the way.",
-        "detail": "I built and run Strive, tracking the cost of each course. When I switched to a model that cost about a third more per token, I absorbed the difference and kept prices steady for learners."
+        "detail": "I built and run Strive, tracking the cost of each course. When I switched to a model that cost about a third more per token, I absorbed the difference and kept prices steady for learners.",
+        "summary": "Learners upload notes. AI agents turn them into lessons and quizzes, and a tutor answers questions along the way.",
+        "note": "Keeping courses affordable",
+        "more": "I built and run Strive, so I track what each course costs to generate. When I switched AI models, I paid about a third more for the same amount of text. I kept course prices the same for learners."
       },
       "rep": {
         "title": "Repperoni",
         "category": "Private challenges for friends",
         "text": "Friends compete to see who can do the most push-ups or read the most pages. Every entry updates the group’s scoreboard in real time.",
-        "detail": "Two of us built Repperoni in about a month. We chose the features and tested them on our phones. AI agents designed the screens and wrote the code. A separate agent reviewed it."
+        "detail": "Two of us built Repperoni in about a month. We chose the features and tested them on our phones. AI agents designed the screens and wrote the code. A separate agent reviewed it.",
+        "summary": "Two of us built Repperoni in about a month. Friends compete in private challenges and see the scores change with every entry.",
+        "note": "How we built the app",
+        "more": "We chose the features and tested them on our phones. AI agents designed the screens and wrote the code. A separate agent reviewed it."
       },
       "kas": {
         "title": "Kas pirmas",
         "category": "Driving theory practice",
         "text": "Learners preparing for the Lithuanian driving test can see the rule behind each answer. If they make a mistake, the app gives them a different question about the same rule.",
-        "detail": "I built the app on my own and shipped it to Google Play in ten weeks. I put the rules engine on the phone so learners can practise offline without an account."
+        "detail": "I built the app on my own and shipped it to Google Play in ten weeks. I put the rules engine on the phone so learners can practise offline without an account.",
+        "summary": "A driving theory app I built and released in ten weeks. After a mistake, learners see the rule and try it again in a different situation, even offline.",
+        "note": "How offline practice works",
+        "more": "The app checks answers on the phone. Learners can practise without an account or a connection."
       },
       "tool": {
         "title": "Custom internal tools",
         "text": "I built a project tracking system for a building design firm and have been its sole developer since 2023. Once the owner approves the work reported by project leads, the system calculates monthly pay and bonuses using the firm’s own rules.",
         "detail": "You can walk me through your process on a call or send me an example by email or Slack. Once your team tries an early version on a real task, we decide together what to change.",
-        "gallery": "View screens with sample data"
+        "gallery": "View sample screens",
+        "summary": "I built a system for a building design firm. Once the owner approves the work that project leads report, it calculates pay and bonuses using the firm’s own rules.",
+        "heading": "Project tracking and payroll",
+        "context": "Sole developer since 2023"
       },
       "risk": {
         "title": "Cyber risk platform",
         "role": "I joined the project through a UK agency in 2021. I’ve been the platform’s main engineer since late 2023.",
         "text": "Security teams use the platform to identify which cyber incidents could cost their organisation the most. The board can weigh the cost of new safeguards against the losses they could prevent each year.",
-        "detail": "I built a tool that generates the board’s slides and written report from the same risk assessment. If an estimate changes, the team updates it in one place."
+        "detail": "I built a tool that generates the board’s slides and written report from the same risk assessment. If an estimate changes, the team updates it in one place.",
+        "summary": "I built a reporting service that turns one risk assessment into board slides and a written report. When an estimate changes, the team updates it once.",
+        "context": "On the project since 2021 · Main engineer since late 2023",
+        "topic": "What the board sees"
       }
     },
     "MORE": "More projects",
@@ -115,7 +133,15 @@
     "FULL": "Expand image",
     "EXIT_FULL": "Exit full screen",
     "ZOOM": "Zoom in",
-    "FIT": "Fit image"
+    "FIT": "Fit image",
+    "EXPAND": "Show 6 more projects",
+    "COLLAPSE": "Show fewer projects",
+    "APPS": "Mobile apps",
+    "SAMPLE": "Sample data",
+    "APPROVED": "Approved",
+    "PAY": "Pay",
+    "BONUS": "Bonus",
+    "TOTAL": "Total"
   },
   "Security": {
     "TITLE": "Cybersecurity",
@@ -133,6 +159,11 @@
         "title": "Checking audit findings",
         "text": "I used AI agents to audit a client’s code against the OWASP Application Security Verification Standard and NIST guidance. The agents flagged four issues as critical. An independent reviewer confirmed that rating for one."
       }
+    ],
+    "SHORT": [
+      "Contractors at the design firm can only see their own projects. The server checks every request.",
+      "My employer adopted the AI policy I wrote. It limits data sharing and requires a person to review every code change an agent writes.",
+      "In one audit, AI flagged four issues as critical. An independent reviewer confirmed that rating for just one."
     ]
   },
   "Experience": {
@@ -148,7 +179,10 @@
       "text": "I completed over 200 hours of training in language models, retrieval-augmented generation and agents at Turing College in June 2025."
     },
     "CERTIFICATE": "View certificate",
-    "LANGUAGES": "Lithuanian (native) and English (fluent)"
+    "LANGUAGES": "Lithuanian (native) and English (fluent)",
+    "PROFILE": "I’m based in Klaipėda, Lithuania. I’ve worked at a UK software agency since 2021, where I lead development on a cyber risk platform and help engineers use AI.",
+    "OWNER": "I also build and run my own products, including Strive and Repperoni. That experience helps me decide with clients what to build first.",
+    "DETAILS": "Tools, training and certificate"
   },
   "Hire": {
     "TITLE": "Work with me",
@@ -189,7 +223,7 @@
     "TERMS": [
       {
         "title": "Pricing",
-        "text": "We agree on the scope and price before work starts. I offer hourly, fixed-price and retainer arrangements. I invoice businesses from Lithuania."
+        "text": "We agree on the scope and price before work starts. I offer hourly, fixed-price and retainer arrangements. I’m based in Lithuania and invoice business clients."
       },
       {
         "title": "Contact",
@@ -205,7 +239,11 @@
       }
     ],
     "CTA": "Tell me about your project",
-    "CV": "Download my CV (PDF)"
+    "CV": "Download my CV (PDF)",
+    "OTHER": "Joining your team",
+    "SHORT": "Show me a task on a call or send an example by email or Slack. We’ll decide which steps an AI agent can handle and test it on past cases.",
+    "REMOTE": "Remote consulting and contracts across the UK, EU and US.",
+    "TEAM": "I’m open to longer contracts and senior engineering or team lead roles. Tell me what you’re building and when you’d like me to start."
   },
   "Contact": {
     "TITLE": "Contact",

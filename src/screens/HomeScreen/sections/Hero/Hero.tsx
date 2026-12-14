@@ -15,9 +15,13 @@ export function Hero({ hero, nav }: { hero: Messages['Hero']; nav: Messages['Nav
         <p className="proof">{hero.PROOF}</p>
         <Sculpture label={hero.ROTATE} />
         <p className="intro">{hero.INTRO}</p>
+        <p className="compact example">{hero.EXAMPLE}</p>
         <a className="primary email-action" href={'mailto:' + EMAIL}>
           {nav.EMAIL_ME}
           <ArrowUpRight />
+        </a>
+        <a className="compact jump" href="#work">
+          {hero.WORK} <ArrowDown />
         </a>
         <p className="reach">{hero.REACH}</p>
       </section>

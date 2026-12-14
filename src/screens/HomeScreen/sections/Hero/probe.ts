@@ -46,7 +46,7 @@ function lightStudio(scene: T.Scene, compact: boolean) {
   key.shadow.normalBias = 0.0028;
   key.shadow.bias = -0.00014;
   key.shadow.radius = 2;
-  const rim = new T.DirectionalLight('#b4cfff', 1.72);
+  const rim = new T.DirectionalLight('#b4cfff', compact ? 1.95 : 1.72);
   rim.position.set(4, 1, -4);
   scene.add(key, rim, new T.HemisphereLight('#fffdf7', '#bcc7fb', 0.32));
   scene.environmentIntensity = 0.94;
@@ -205,13 +205,13 @@ function bindControls(canvas: HTMLCanvasElement, swivel: T.Group, signal: AbortS
       const dy = e.clientY - drag.y;
       if (!drag.active) {
         // Leave vertical swipes to the page and ignore the small movements of a tap.
-        if (e.pointerType === 'touch' ? Math.abs(dx) < Math.max(6, Math.abs(dy)) : Math.hypot(dx, dy) < 2) return;
+        if (e.pointerType === 'touch' ? Math.abs(dx) < Math.max(8, Math.abs(dy) * 1.3) : Math.hypot(dx, dy) < 2) return;
         // A new drag takes over at the displayed angle, even during a reset.
         pitch = swivel.rotation.x;
         yaw = swivel.rotation.y;
         drag.active = true;
       }
-      turn((dx * 1.05) / drag.size, (dy * 0.72) / drag.size);
+      turn((dx * 1.05) / drag.size, (dy * (e.pointerType === 'touch' ? 0.42 : 0.72)) / drag.size);
       drag.x = e.clientX;
       drag.y = e.clientY;
     },

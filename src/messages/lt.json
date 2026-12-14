@@ -19,7 +19,8 @@
     "CLOSE": "Uždaryti",
     "MAIN": "Pagrindinis meniu",
     "TOP": "Į viršų",
-    "SKIP": "Pereiti prie turinio"
+    "SKIP": "Pereiti prie turinio",
+    "LANGUAGE": "Kalba"
   },
   "Hero": {
     "TITLE": [
@@ -32,7 +33,9 @@
     "JUMP": "Mano projektai",
     "SKILLS": "Agentų įrankiai „GitHub“",
     "LINKS": "Projektai ir profilis",
-    "ROTATE": "Erdvinė skulptūra. Sukite tempdami arba rodyklių klavišais. Pradinę padėtį atkursite klavišu „Home“."
+    "ROTATE": "Erdvinė skulptūra. Sukite tempdami arba rodyklių klavišais. Pradinę padėtį atkursite klavišu „Home“.",
+    "EXAMPLE": "Agentas gali palyginti užsakymą su pasiūlymu ir parengti atsakymą. Ką išsiųsti, sprendžiate jūs.",
+    "WORK": "Projektai"
   },
   "Work": {
     "TITLE": "Mano projektai",
@@ -41,31 +44,46 @@
         "title": "Strive",
         "category": "Individualūs mokymosi kursai",
         "text": "Įkeliate užrašus arba nurodote, ko norite išmokti. AI agentai parengia jums kursą su pamokomis ir testais. Į klausimus atsako AI mokytojas.",
-        "detail": "„Strive“ sukūriau ir prižiūriu pats. Stebiu kiekvieno kurso savikainą. Naujasis AI modelis kainavo maždaug trečdaliu daugiau, tačiau besimokantiems kainos nekeičiau."
+        "detail": "„Strive“ sukūriau ir prižiūriu pats. Stebiu kiekvieno kurso savikainą. Naujasis AI modelis kainavo maždaug trečdaliu daugiau, tačiau besimokantiems kainos nekeičiau.",
+        "summary": "Iš jūsų užrašų AI agentai parengia pamokas ir testus. Į klausimus atsako AI mokytojas.",
+        "note": "Kaip išlaikiau tą pačią kainą",
+        "more": "„Strive“ sukūriau ir prižiūriu pats. Stebiu kiekvieno kurso savikainą. Pakeitęs AI modelį už tą patį teksto kiekį mokėjau maždaug trečdaliu daugiau, tačiau besimokantiems kainos nekeičiau."
       },
       "rep": {
         "title": "Repperoni",
         "category": "Draugų varžybos",
         "text": "Draugai privačioje grupėje varžosi, kas padarys daugiau atsispaudimų ar perskaitys daugiau puslapių. Įvedus rezultatą iškart matyti, kas pirmauja.",
-        "detail": "Programėlę dviese sukūrėme maždaug per mėnesį. Mes sprendėme, ką kurti, ir bandėme programėlę telefonuose. AI agentai kūrė dizainą ir rašė kodą, o atskiras agentas jį tikrino."
+        "detail": "Programėlę dviese sukūrėme maždaug per mėnesį. Mes sprendėme, ką kurti, ir bandėme programėlę telefonuose. AI agentai kūrė dizainą ir rašė kodą, o atskiras agentas jį tikrino.",
+        "summary": "Programėlę dviese sukūrėme per mėnesį. Draugai varžosi tarpusavyje ir iškart mato, kaip keičiasi rezultatai.",
+        "note": "Kaip kūrėme programėlę",
+        "more": "Patys rinkomės funkcijas ir bandėme jas telefonuose. AI agentai kūrė ekranus ir rašė kodą, o kitas agentas jį peržiūrėjo."
       },
       "kas": {
         "title": "Kas pirmas",
         "category": "Vairavimo teorijos egzaminas",
         "text": "Suklydus programėlė parodo, kuris Kelių eismo taisyklių punktas paaiškina teisingą atsakymą. Vėliau tą pačią taisyklę tenka pritaikyti sprendžiant kitą užduotį.",
-        "detail": "Per dešimt savaičių vienas sukūriau programėlę ir išleidau ją „Google Play“. Ji tikrina atsakymus pačiame telefone, tad mokytis galima be interneto ir registracijos."
+        "detail": "Per dešimt savaičių vienas sukūriau programėlę ir išleidau ją „Google Play“. Ji tikrina atsakymus pačiame telefone, tad mokytis galima be interneto ir registracijos.",
+        "summary": "Vairavimo teorijos programėlę sukūriau ir išleidau per dešimt savaičių. Suklydę sužinote, kokia taisyklė galioja, ir pritaikote ją kitoje situacijoje. Interneto nereikia.",
+        "note": "Kaip mokytis be interneto",
+        "more": "Atsakymus programėlė tikrina pačiame telefone. Mokytis galima ir be paskyros."
       },
       "tool": {
         "title": "Įmonėms pritaikyti vidaus įrankiai",
         "text": "Nuo 2023 m. vienas kuriu ir prižiūriu pastatų projektavimo įmonės vidaus sistemą. Projektų vadovai nurodo, kokius darbus atliko jų komandos. Savininkui juos patvirtinus, sistema pagal įmonės taisykles apskaičiuoja mėnesio atlygį ir priedus.",
         "detail": "Galime susiskambinti ir aptarti, kaip dirba jūsų komanda. Jei patogiau, atsiųskite pavyzdį el. paštu ar per „Slack“. Kai išbandysite pirmąją įrankio versiją kasdieniame darbe, kartu nuspręsime, ką patobulinti.",
-        "gallery": "Ekranai su pavyzdiniais duomenimis"
+        "gallery": "Peržiūrėti pavyzdžius",
+        "summary": "Projektų vadovai nurodo atliktus darbus. Projektavimo įmonės savininkui juos patvirtinus, sistema pagal įmonės taisykles apskaičiuoja atlygį ir priedus.",
+        "heading": "Projektai ir darbo užmokestis",
+        "context": "Nuo 2023 m. sistemą kuriu vienas"
       },
       "risk": {
         "title": "Kibernetinės rizikos vertinimas",
         "role": "Prie projekto prisijungiau 2021 m., dirbdamas JK programinės įrangos įmonėje. Nuo 2023 m. pabaigos esu pagrindinis sistemos programuotojas.",
         "text": "Saugumo komandos šioje sistemoje vertina, kurie kibernetiniai incidentai įmonei galėtų kainuoti daugiausia. Valdyba gali palyginti, kiek kainuotų siūlomos apsaugos priemonės ir kiek jos galėtų sumažinti metinius nuostolius.",
-        "detail": "Mano sukurtas įrankis iš tų pačių rizikos vertinimo duomenų parengia skaidres valdybos posėdžiui ir rašytinę ataskaitą. Pasikeitus skaičiams, juos pakanka patikslinti vienoje vietoje."
+        "detail": "Mano sukurtas įrankis iš tų pačių rizikos vertinimo duomenų parengia skaidres valdybos posėdžiui ir rašytinę ataskaitą. Pasikeitus skaičiams, juos pakanka patikslinti vienoje vietoje.",
+        "summary": "Mano sukurtas įrankis iš vieno rizikos vertinimo parengia skaidres valdybai ir rašytinę ataskaitą. Pasikeitus skaičiams, juos pakanka patikslinti vienoje vietoje.",
+        "context": "Dirbu prie projekto nuo 2021 m. Pagrindinis programuotojas nuo 2023 m. pabaigos.",
+        "topic": "Ką mato valdyba"
       }
     },
     "MORE": "Kiti projektai",
@@ -115,7 +133,15 @@
     "FULL": "Išskleisti vaizdą",
     "EXIT_FULL": "Išeiti iš viso ekrano režimo",
     "ZOOM": "Priartinti",
-    "FIT": "Rodyti visą vaizdą"
+    "FIT": "Rodyti visą vaizdą",
+    "EXPAND": "Rodyti dar 6 projektus",
+    "COLLAPSE": "Rodyti mažiau projektų",
+    "APPS": "Programėlės",
+    "SAMPLE": "Pavyzdiniai duomenys",
+    "APPROVED": "Patvirtinta",
+    "PAY": "Atlygis",
+    "BONUS": "Priedas",
+    "TOTAL": "Iš viso"
   },
   "Security": {
     "TITLE": "Kibernetinis saugumas",
@@ -133,6 +159,11 @@
         "title": "Nepriklausoma išvadų patikra",
         "text": "Kliento kodą su AI agentais tikrinau pagal OWASP ASVS standartą ir NIST gaires. Agentai keturias spragas įvertino kaip kritines. Per nepriklausomą patikrą toks vertinimas pasitvirtino tik vienu atveju."
       }
+    ],
+    "SHORT": [
+      "Projektavimo įmonės rangovai mato tik savo projektus. Serveris tikrina kiekvieną užklausą.",
+      "Įmonė, kurioje dirbu, priėmė mano parengtas AI naudojimo taisykles. Jos riboja duomenų perdavimą ir įpareigoja žmogų peržiūrėti kiekvieną agento kodo pakeitimą.",
+      "Per vieną auditą AI keturias problemas įvertino kaip kritines. Nepriklausomas specialistas tokį įvertinimą patvirtino tik vienai."
     ]
   },
   "Experience": {
@@ -148,7 +179,10 @@
       "text": "2025 m. birželį „Turing College“ baigiau daugiau kaip 200 valandų kursą apie kalbos modelius, paieška papildytą generavimą ir agentus."
     },
     "CERTIFICATE": "Peržiūrėti sertifikatą",
-    "LANGUAGES": "Lietuvių kalba gimtoji, angliškai kalbu laisvai"
+    "LANGUAGES": "Lietuvių kalba gimtoji, angliškai kalbu laisvai",
+    "PROFILE": "Gyvenu Klaipėdoje. Nuo 2021 m. dirbu JK programinės įrangos įmonėje. Vadovauju kibernetinės rizikos sistemos kūrimui ir padedu kolegoms taikyti AI.",
+    "OWNER": "Taip pat kuriu savo produktus. Vienas jų – „Strive“, o „Repperoni“ kūrėme dviese. Ši patirtis padeda su klientais nuspręsti, ką kurti pirmiausia.",
+    "DETAILS": "Technologijos, mokslai ir pažymėjimas"
   },
   "Hire": {
     "TITLE": "Dirbkime kartu",
@@ -189,7 +223,7 @@
     "TERMS": [
       {
         "title": "Kaina",
-        "text": "Prieš pradėdami sutariame dėl darbų ir kainos. Galimas valandinis įkainis, projekto kaina ar mėnesinis mokestis. Sąskaitas įmonėms išrašau Lietuvoje."
+        "text": "Prieš pradėdami sutariame dėl darbų ir kainos. Galimas valandinis įkainis, projekto kaina ar mėnesinis mokestis. Dirbu Lietuvoje ir išrašau sąskaitas įmonėms."
       },
       {
         "title": "Ryšys",
@@ -205,7 +239,11 @@
       }
     ],
     "CTA": "Papasakokite apie projektą",
-    "CV": "Atsisiųsti CV anglų kalba (PDF)"
+    "CV": "Atsisiųsti CV anglų kalba (PDF)",
+    "OTHER": "Darbas jūsų komandoje",
+    "SHORT": "Parodykite užduotį per skambutį arba atsiųskite pavyzdį el. paštu ar per „Slack“. Kartu nuspręsime, ką patikėti AI agentui, ir išbandysime jį su jau atliktomis užduotimis.",
+    "REMOTE": "Nuotoliu konsultuoju ir dirbu su JK, ES ir JAV komandomis.",
+    "TEAM": "Galiu prisijungti ilgesniam projektui arba dirbti vyresniuoju inžinieriumi ar komandos vadovu. Parašykite, ką kuriate ir kada norėtumėte pradėti."
   },
   "Contact": {
     "TITLE": "Kontaktai",

@@ -12,11 +12,11 @@ Both the poster and the canvas have a transparent background. The poster hides w
 
 ## Project films
 
-`WorkSection/comps/Film.tsx` serves six-second H.264 loops at 30 fps. The files in `public/images/work` are 1280 × 960, with 768 × 576 versions for screens up to 600px wide. Each film has a matching WebP poster.
+`WorkSection/comps/Film.tsx` serves six-second H.264 loops at 30 fps. The files in `public/images/work` are 1280 × 960, with separate 800 × 800 compositions for screens up to 680px wide. Each film has a matching WebP poster.
 
-CSS selects the poster before hydration. Once the browser resolves the theme, each player loads the matching film. The dark variants use the suffix `-dark` before the optional `-small`.
+CSS selects the poster before hydration. Each player selects a film by theme and viewport width. Changing the theme or crossing the 680px breakpoint loads the matching version. The dark variants use the suffix `-dark` before the optional `-small`.
 
-Run `python3 design-src/films.py --proof` to preview frames from the scenes in the sibling `design-lab` checkout. Add `--dark` for the graphite studio. In the script, `orbit` sets camera travel and `travel` sets how far the devices move and turn. Strive uses a 0.3-second crossfade between lessons. Omit `--proof` to regenerate both video sizes and the posters for the selected theme.
+Run `python3 design-src/films.py --proof` to preview frames from the scenes in the sibling `design-lab` checkout. Add `--dark` for the graphite studio. In the script, `orbit` sets camera travel and `travel` sets how far the devices move and turn. Strive uses a 0.3-second crossfade between lessons. Omit `--proof` to render the desktop films and posters. Run again with `--mobile` to render the square versions. Repeat both commands with `--dark` for the dark theme.
 
 The sculpture and videos run continuously without playback controls, including when the visitor requests reduced motion. Global styles still reduce transitions and smooth scrolling. A browser can block playback or suspend a background tab. The player retries on visibility changes, page restoration and user input.
 

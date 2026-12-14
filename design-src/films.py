@@ -2,6 +2,7 @@
 
 Requires the sibling design-lab checkout, Playwright with Chromium, and ffmpeg.
 Use --dark for the graphite studio and --proof for preview frames.
+Pass --mobile for the square phone compositions and their matching posters.
 Set RENDER_DIR to stage a complete export outside the site.
 """
 
@@ -20,11 +21,12 @@ base = lab / "process/explorations"
 assets = lab / "src/explorations/img"
 proof = "--proof" in sys.argv
 dark = "--dark" in sys.argv
+mobile = "--mobile" in sys.argv
 default = Path(tempfile.gettempdir()) / "pf-films" if proof else site / "public/images/work"
 out = Path(os.getenv("RENDER_DIR", default))
 out.mkdir(exist_ok=True, parents=True)
-width = 560 if proof else 1280
-height = width * 3 // 4
+width = 480 if proof else (800 if mobile else 1280)
+height = width if mobile else width * 3 // 4
 fps = 30
 duration = 6
 
@@ -32,15 +34,16 @@ duration = 6
 # at the same scale while the lighting and reflections follow the devices.
 motion = """
     const wide = id === 8;
-    const orbit = wide ? .22 : .64;
-    const travel = wide ? .24 : .70;
-    const d = wide ? 3.43 : 3.23;
+    const square = st.w === st.h;
+    const orbit = square ? (wide ? .15 : .43) : (wide ? .22 : .64);
+    const travel = square ? (wide ? .18 : .52) : (wide ? .24 : .70);
+    const d = square ? (wide ? 3.39 : 3.09) : (wide ? 3.43 : 3.23);
     camera.position.set(
       -.31 + .45 * orbit * sway,
       .68 + .18 * orbit * Math.cos(a),
       d - .075 - .15 * orbit * (move - .5)
     );
-    camera.lookAt(wide ? .03 : 0, .468, 0);
+    camera.lookAt(wide ? .03 : 0, square ? .462 : .468, 0);
     const slide = .5 + travel * (move - .5);
     const blend = (from, to) => S.seg(t / dur, from, to, S.ease.sine);
     set.items.forEach((v, i) => {
@@ -103,6 +106,11 @@ window.setup=async (id,w,h)=>{
             "const slabs = setups[id];",
             "const slabs = setups[id]; if (id === 8) slabs[0].mode = 'fade';",
         )
+        if mobile:
+            src = src.replace("0.21, 0.23, -0.48", "0.17, 0.23, -0.43")
+            src = src.replace("-0.29, -0.45, -0.48", "-0.25, -0.45, -0.44")
+            src = src.replace(".46*exp(-t*1.6)", ".34*exp(-t*2.9)")
+            src = src.replace(".21*exp(-t*2.7)", ".18*exp(-t*3.1)")
         src = src[: src.index("    const compact")] + motion + src[src.index("    set.L[0]") :]
         return route.fulfill(body=src, content_type="text/javascript")
     for prefix, root in [("r9/", base / "round-9/studio"), ("img/", assets)]:
@@ -131,6 +139,8 @@ with sync_playwright() as pw:
     for name, num in [("strive", 8), ("rep", 9), ("kas", 7)]:
         if dark:
             name += "-dark"
+        if mobile:
+            name += "-small"
         p = browser.new_page()
         p.on("pageerror", lambda e: print(e))
         p.route("http://films/**", serve)
@@ -149,13 +159,13 @@ with sync_playwright() as pw:
                 "ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
                 "-vcodec", "png" if dark else "mjpeg", "-i", "-",
             ]
-            for suffix, w, crf in [("", width, 16), ("-small", 768, 18)]:
-                cmd.extend([
-                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
-                    "-vf", f"scale={w}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-movflags", "+faststart", "-an", out / f"{name}{suffix}.mp4",
-                ])
+            crf = 21 if mobile else 16
+            cmd.extend([
+                "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
+                "-vf", f"scale={width}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-movflags", "+faststart", "-an", out / f"{name}.mp4",
+            ])
             with Popen(cmd, stdin=PIPE) as ff:
                 for i in range(fps * duration):
                     ff.stdin.write(frame(i / (fps * duration), 12, "png" if dark else "jpeg"))

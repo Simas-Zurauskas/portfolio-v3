@@ -4,12 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 
 export function Film({ name }: { name: string }) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [square, setSquare] = useState<boolean>();
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 680px)');
+    const update = () => setSquare(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const base = '/images/work/' + name;
   // The server can't know a saved preference. Let CSS choose the first frame
   // and defer the video source until the browser has resolved the theme.
-  if (!mounted) {
+  if (square === undefined) {
     return (
       <div
         className="film"
@@ -17,13 +23,15 @@ export function Film({ name }: { name: string }) {
         style={
           {
             '--light-poster': `url(${base}.webp)`,
+            '--light-small': `url(${base}-small.webp)`,
+            '--dark-small': `url(${base}-dark-small.webp)`,
             '--dark-poster': `url(${base}-dark.webp)`,
           } as React.CSSProperties
         }
       />
     );
   }
-  const path = base + (resolvedTheme === 'dark' ? '-dark' : '');
+  const path = base + (resolvedTheme === 'dark' ? '-dark' : '') + (square ? '-small' : '');
   return <Loop key={path} path={path} />;
 }
 
@@ -79,7 +87,6 @@ function Loop({ path }: { path: string }) {
       width={1280}
       height={960}
     >
-      <source src={path + '-small.mp4'} media="(max-width: 600px)" type="video/mp4" />
       <source src={path + '.mp4'} type="video/mp4" />
     </video>
   );
