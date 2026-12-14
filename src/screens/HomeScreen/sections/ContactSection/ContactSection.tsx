@@ -67,7 +67,13 @@ export function ContactSection() {
   const [errors, setErrors] = useState<Errors>({});
   const pending = status === 'pending';
   const request = useRef<AbortController | null>(null);
+  const result = useRef<HTMLParagraphElement>(null);
   useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => {
+    if (status !== 'idle' && status !== 'pending') {
+      result.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }, [status]);
   function error(field: Field, input: FieldElement) {
     if (
       !input.value.trim() ||
@@ -88,7 +94,9 @@ export function ContactSection() {
     setErrors(validation);
     const first = fields.find((field) => validation[field]);
     if (first) {
-      (form.elements.namedItem(first) as FieldElement).focus();
+      const input = form.elements.namedItem(first) as FieldElement;
+      input.focus({ preventScroll: true });
+      requestAnimationFrame(() => input.scrollIntoView({ block: 'start', behavior: 'instant' }));
       setStatus('idle');
       return;
     }
@@ -135,8 +143,9 @@ export function ContactSection() {
               disabled: pending,
               'aria-invalid': Boolean(errors[field]),
               'aria-describedby': errors[field] ? field + '-error' : undefined,
-              onBlur: (e: React.FocusEvent<FieldElement>) =>
-                setErrors({ ...errors, [field]: error(field, e.currentTarget) }),
+              onBlur: (e: React.FocusEvent<FieldElement>) => {
+                if (e.currentTarget.value) setErrors({ ...errors, [field]: error(field, e.currentTarget) });
+              },
               onChange: (e: React.ChangeEvent<FieldElement>) => {
                 if (status !== 'idle') setStatus('idle');
                 if (errors[field]) setErrors({ ...errors, [field]: error(field, e.currentTarget) });
@@ -155,6 +164,16 @@ export function ContactSection() {
                     maxLength={field === 'name' ? 200 : 320}
                     type={field === 'name' ? 'text' : 'email'}
                     autoComplete={field}
+                    autoCapitalize={field === 'name' ? 'words' : 'none'}
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    onKeyDown={(event) => {
+                      if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+                      event.preventDefault();
+                      const next = field === 'name' ? 'email' : 'message';
+                      event.currentTarget.form?.querySelector<FieldElement>('#' + next)?.focus();
+                    }}
                   />
                 )}
                 {errors[field] && (
@@ -171,7 +190,7 @@ export function ContactSection() {
             </button>
             <span>{t('FORM.REPLY_TIME')}</span>
           </div>
-          <p role="status" className={status === 'success' ? 'success' : 'error'}>
+          <p ref={result} role="status" className={status === 'success' ? 'success' : 'error'}>
             {status === 'success'
               ? t('FORM.SUCCESS_MESSAGE')
               : status === 'error'
@@ -181,7 +200,7 @@ export function ContactSection() {
                   : null}
           </p>
           <p className="notice">
-            {t('RECAPTCHA.PROTECTED_BY')}{' '}
+            <span>{t('RECAPTCHA.PROTECTED_BY')}</span>{' '}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               {t('RECAPTCHA.PRIVACY')}
             </a>{' '}

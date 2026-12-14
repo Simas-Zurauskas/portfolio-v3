@@ -6,7 +6,8 @@ The homepage follows Round 20 V05. A founder should see what Simas can build, ho
 
 - Use Hanken Grotesk at weights 400, 500 and 600. The theme picker sits beside the language switch. System follows the device, and a visitor can choose Light or Dark.
 - Above 900px, give the offer 51% of the opening and the live sculpture 49%. Keep the two headline lines together. The example is a proposed order check. The projects below it describe work Simas has done.
-- On phones, put the sculpture between the offer and the example. Show the email button before the sculpture when space is tight.
+- On portrait phones, place the email button just below the offer and the sculpture above the example. Keep the menu in reach as visitors scroll. Let it move out of the way when they type.
+- In landscape, set the sculpture beside the headline. Move gallery controls to the right of the image so visitors can use the full screen height and still see Close.
 - Lead with Strive, then pair Repperoni with Kas pirmas. Show the whole device and its reflection against the page background. Name the product’s purpose above its title. Show the engineering decision and its effect in the caption so visitors can compare projects without expanding anything. Keep links and galleries below the story.
 - Separate project summaries with fine rules. Keep project stories in Selected work. Give cybersecurity a direct link in both menus. Pair the client’s decision about access with concrete examples of permissions, policy and audit work. Set the portrait beside the first-person account of Simas’s work.
 

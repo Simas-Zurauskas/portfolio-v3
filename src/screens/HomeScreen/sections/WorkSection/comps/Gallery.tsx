@@ -13,7 +13,7 @@ export function Gallery({ title, images, label }: { title: string; images: reado
   const [index, setIndex] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const start = useRef(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
 
   function move(delta: number) {
     setZoomed(false);
@@ -52,7 +52,11 @@ export function Gallery({ title, images, label }: { title: string; images: reado
           if (e.key === 'ArrowRight') move(1);
         }}
         onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
+          if (e.target !== e.currentTarget) return;
+          const { left, right, top, bottom } = e.currentTarget.getBoundingClientRect();
+          if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) {
+            e.currentTarget.close();
+          }
         }}
       >
         <div className="gallery-head">
@@ -81,12 +85,19 @@ export function Gallery({ title, images, label }: { title: string; images: reado
           className="slide"
           key={index}
           onTouchStart={(e) => {
-            start.current = e.touches[0].clientX;
+            const { clientX: x, clientY: y } = e.touches[0];
+            start.current = !zoomed && e.touches.length === 1 ? { x, y } : null;
+          }}
+          onTouchCancel={() => {
+            start.current = null;
           }}
           onTouchEnd={(e) => {
-            if (zoomed) return;
-            const dx = e.changedTouches[0].clientX - start.current;
-            if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+            const origin = start.current;
+            start.current = null;
+            if (!origin || zoomed || e.touches.length) return;
+            const dx = e.changedTouches[0].clientX - origin.x;
+            const dy = e.changedTouches[0].clientY - origin.y;
+            if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
           }}
         >
           {index !== null && (
@@ -100,13 +111,15 @@ export function Gallery({ title, images, label }: { title: string; images: reado
                 const slide = button.parentElement!;
                 const rect = button.getBoundingClientRect();
                 const image = button.querySelector('img')!;
+                if (!image.naturalWidth) return;
                 const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
                 const x = event.detail ? event.clientX - rect.left - rect.width / 2 : 0;
                 const y = event.detail ? event.clientY - rect.top - rect.height / 2 : 0;
                 if (!zoomed) {
                   requestAnimationFrame(() => {
-                    slide.scrollLeft = (slide.scrollWidth - slide.clientWidth) / 2 + x / scale;
-                    slide.scrollTop = (slide.scrollHeight - slide.clientHeight) / 2 + y / scale;
+                    const zoom = Math.min(image.width / image.naturalWidth, image.height / image.naturalHeight) / scale;
+                    slide.scrollLeft = (slide.scrollWidth - slide.clientWidth) / 2 + x * zoom;
+                    slide.scrollTop = (slide.scrollHeight - slide.clientHeight) / 2 + y * zoom;
                   });
                 }
                 setZoomed(!zoomed);

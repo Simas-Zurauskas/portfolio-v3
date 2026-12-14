@@ -17,6 +17,8 @@ The site describes agency work as part of the full-time role. Keep employers and
 
 The five featured projects retain their `work-<id>` anchors. Four have galleries. The cyber-risk client has no public screens. `Gallery.tsx` uses a native dialog with arrow buttons, keyboard controls, horizontal swipe and an expanded view in the same tab. Select the image to zoom in or out. Close and Escape return to the project from either view. The [films](animations.md) run independently.
 
+On phones, tap a detail to centre it and drag to explore the enlarged image. Tap again to fit the image before swiping to the next screen. Check both orientations in Safari. The preview should stay the same height as you swipe, and Close should remain visible even when you zoom in.
+
 The internal tool uses four example screens from `design-src/internal-tool/`. The compositions use invented data. Keep client names, figures and wording private. The fourth cover identifies the AI proposals as designs. Run `node render.mjs` there and convert the output to `public/images/proj/tool-cover-1..4.webp`.
 
 Kas pirmas opens its gallery with the green cover from `design-src/kas-pirmas/`. Keep the junction example on a later slide. Strive uses five 16∶9 covers rendered at double resolution from `Strive/showcase-covers/source/render-16x9.mjs`. Repperoni uses the product artwork and two sets of store images.

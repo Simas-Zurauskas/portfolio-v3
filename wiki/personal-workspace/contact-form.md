@@ -1,6 +1,6 @@
 # Contact form
 
-`ContactSection.tsx` shows the email address, a copy button and the current time in Klaipėda. The form accepts a name, an email address and a message. It checks each field on blur and again on submit, then focuses the first problem. Failed requests keep the draft. A successful response clears it.
+`ContactSection.tsx` shows the email address, a copy button and the current time in Klaipėda. The form accepts a name, an email address and a message. It checks nonempty fields when the visitor leaves them. On submission it checks all three fields and brings the first error into view above the phone keyboard. Failed requests keep the draft. A successful response clears it.
 
 ## Delivery
 

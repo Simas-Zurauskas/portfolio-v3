@@ -556,6 +556,7 @@ export const Page = styled.div`
     background: var(--field);
     width: 100%;
     min-height: 52px;
+    scroll-margin-block: 96px;
     padding: 12px 14px;
     border-radius: 4px;
   }
@@ -630,6 +631,9 @@ export const Page = styled.div`
   form p:empty {
     display: none;
   }
+  form [role='status'] {
+    scroll-margin-block: 84px 40px;
+  }
   [aria-invalid='true'] {
     border-color: var(--danger);
   }
@@ -689,6 +693,7 @@ export const Page = styled.div`
   }
   .gallery-head button {
     flex-shrink: 0;
+    outline-offset: -2px;
   }
   .gallery-head .gallery-close {
     width: auto;
@@ -698,15 +703,13 @@ export const Page = styled.div`
     border-radius: 99px;
     font-weight: 500;
   }
-  .gallery-head .gallery-close:hover {
-    background: var(--button-hover);
-  }
   .gallery-nav {
     justify-content: center;
     font-variant-numeric: tabular-nums;
   }
   .slide {
     position: relative;
+    container-type: size;
     height: min(62vw, calc(94dvh - 120px));
     overflow: auto;
     overscroll-behavior: contain;
@@ -721,6 +724,8 @@ export const Page = styled.div`
     outline-offset: -3px;
   }
   .gallery-image[aria-pressed='true'] {
+    display: grid;
+    place-items: center;
     width: max-content;
     min-width: 100%;
     height: max-content;
@@ -735,10 +740,29 @@ export const Page = styled.div`
     filter: brightness(var(--gallery-brightness));
   }
   .gallery-image[aria-pressed='true'] img {
-    width: max-content;
+    width: auto;
     height: auto;
-    margin: auto;
-    max-width: none;
+    max-width: 300cqw;
+    max-height: 300cqh;
+  }
+  @media (pointer: coarse) {
+    a,
+    button,
+    summary {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a:active,
+    button:active,
+    summary:active {
+      transition: none;
+      color: var(--accent);
+    }
+    .primary:active,
+    .gallery-head .gallery-close:active {
+      background: var(--button-hover);
+      color: var(--paper);
+    }
   }
   @media (hover: hover) {
     a:hover,
@@ -746,6 +770,7 @@ export const Page = styled.div`
     summary:hover {
       color: var(--accent);
     }
+    .gallery-head .gallery-close:hover,
     .primary:hover {
       background: var(--button-hover);
       color: var(--paper);
@@ -771,7 +796,7 @@ export const Page = styled.div`
   @media (max-width: 900px) {
     --gutter: clamp(18px, 5.1vw, 38px);
     --body: 17px;
-    --display: min(9.8vw, 62px);
+    --display: min(10.9vw, 62px);
     --space: 60px;
     h1,
     h2,
@@ -785,10 +810,20 @@ export const Page = styled.div`
       padding-block: 7px;
       min-height: 58px;
       gap: 12px;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      background: var(--paper);
     }
     header > nav,
     .direct {
       display: none;
+    }
+    header:has(details[open])::before {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 100dvh;
+      background: rgb(12 13 16 / 32%);
     }
     .signature {
       font-size: 16px;
@@ -798,15 +833,15 @@ export const Page = styled.div`
       margin-left: auto;
       margin-right: -12px;
     }
-    header:has(.appearance[open]) {
-      padding-bottom: 75px;
-    }
     .appearance[open] > div {
       display: flex;
-      inset: 58px 0 auto;
+      inset: 100% 0 auto;
       width: auto;
-      padding: 4px;
+      padding: 8px var(--gutter) 12px;
       gap: 4px;
+      border-inline: none;
+      border-radius: 0;
+      background: var(--paper);
       box-shadow: none;
     }
     .appearance button {
@@ -826,9 +861,6 @@ export const Page = styled.div`
       min-width: 76px;
       justify-content: flex-end;
     }
-    header:has(.menu[open]) {
-      padding-bottom: 266px;
-    }
     .menu summary > span {
       display: flex;
       align-items: center;
@@ -840,8 +872,12 @@ export const Page = styled.div`
     }
     .menu nav {
       position: absolute;
-      inset: 58px calc(-1 * var(--gutter)) auto;
-      padding: 0 var(--gutter) 18px;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - 58px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 var(--gutter) 12px;
+      box-shadow: 0 12px 18px -14px rgb(0 0 0 / 22%);
       background: var(--paper);
       flex-direction: column;
       align-items: stretch;
@@ -853,7 +889,7 @@ export const Page = styled.div`
     }
     .opening {
       grid-template-columns: 100%;
-      grid-template-areas: 'role' 'title' 'proof' 'art' 'intro' 'actions' 'reach';
+      grid-template-areas: 'role' 'title' 'proof' 'actions' 'art' 'intro' 'reach';
       padding-block: 16px 30px;
       row-gap: 12px;
       min-height: 0;
@@ -864,7 +900,7 @@ export const Page = styled.div`
       top: auto;
       transform: none;
       width: 100%;
-      height: clamp(192px, min(69vw, 31svh), 362px);
+      height: clamp(192px, min(70vw, 34svh), 362px);
     }
     .proof {
       max-width: 48ch;
@@ -894,15 +930,14 @@ export const Page = styled.div`
       justify-content: space-between;
     }
     .projects {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 30px;
     }
     article,
     article:first-child {
-      grid-template-columns: 1fr;
-      gap: 22px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
       width: 100%;
-      max-width: 640px;
       margin: auto;
     }
     article:first-child .film,
@@ -914,8 +949,9 @@ export const Page = styled.div`
       border-top: 1px solid var(--line);
     }
     .film {
+      width: calc(100% + 2 * var(--gutter));
       max-width: 510px;
-      margin: auto;
+      justify-self: center;
     }
     .caption {
       max-width: none;
@@ -942,6 +978,13 @@ export const Page = styled.div`
     .resources {
       gap: 0 18px;
     }
+    .email span {
+      min-height: 1.44em;
+      color: var(--accent);
+    }
+    .local-time {
+      margin-top: 0;
+    }
     footer {
       padding-block: 30px;
       gap: 8px 20px;
@@ -951,6 +994,41 @@ export const Page = styled.div`
     }
     footer a:last-child {
       margin-left: auto;
+    }
+  }
+  @media (max-width: 900px) and (min-height: 501px) {
+    header {
+      position: sticky;
+      top: 0;
+      box-shadow: 0 1px var(--line);
+    }
+    header:has(+ main form :is(input, textarea):focus) {
+      position: relative;
+    }
+    main :is(a, .gallery-link, summary) {
+      scroll-margin-top: 70px;
+    }
+    main,
+    article,
+    .row {
+      scroll-margin-top: 74px;
+    }
+    .chapter {
+      scroll-margin-top: 26px;
+    }
+  }
+  @media (min-width: 681px) and (max-width: 900px) {
+    .links {
+      display: flex;
+    }
+    article,
+    article:first-child {
+      grid-template-columns: minmax(0, 42%) 1fr;
+      align-items: center;
+      gap: 3vw;
+    }
+    .film {
+      width: 100%;
     }
   }
   @media (max-width: 680px) {
@@ -971,16 +1049,134 @@ export const Page = styled.div`
     .resources {
       column-gap: 14px;
     }
+    .submit {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+    .submit .primary {
+      justify-content: center;
+    }
+    .notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 4px;
+      text-align: center;
+    }
     dialog {
       padding-inline: 8px;
     }
-    .slide {
-      height: min(61vw, calc(94dvh - 120px));
+    dialog[open]:where(:not(.expanded)) {
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-head,
+    .gallery-nav {
+      flex-shrink: 0;
+    }
+    .gallery-head {
+      padding-block: 8px;
+      gap: 6px;
+    }
+    .gallery-head .gallery-close {
+      padding-inline: 12px;
     }
   }
-  @media (max-width: 900px) and (max-height: 740px), (max-width: 359px) {
+  @media (max-width: 380px) {
+    .notice span {
+      width: 100%;
+    }
+  }
+  @media (min-width: 681px) and (max-width: 900px),
+    (min-width: 560px) and (max-width: 1024px) and (max-height: 500px) {
+    --display: min(6.3vw, 15svh, 54px);
     .opening {
-      grid-template-areas: 'role' 'title' 'proof' 'actions' 'art' 'intro' 'reach';
+      grid-template-columns: 55% 45%;
+      grid-template-areas: 'role art' 'title art' 'proof art' 'actions art' 'intro reach';
+      min-height: 0;
+      padding-block: 24px 32px;
+      row-gap: 14px;
+    }
+    .sculpture {
+      grid-area: art;
+      position: relative;
+      width: 100%;
+      height: min(40vw, 72svh);
+      top: auto;
+      transform: none;
+    }
+    .intro,
+    .reach {
+      align-self: start;
+      margin-top: 12px;
+    }
+    .intro {
+      padding-right: 4vw;
+    }
+  }
+  @media (max-height: 500px) and (min-width: 560px) {
+    .opening {
+      padding-top: 4px;
+      row-gap: 8px;
+    }
+    .menu nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+    }
+    dialog[open] {
+      display: grid;
+      height: 94dvh;
+      grid-template-columns: minmax(0, 1fr) 122px;
+      grid-template-rows: 1fr auto;
+      padding-right: env(safe-area-inset-right);
+    }
+    dialog.expanded {
+      height: 100dvh;
+    }
+    .slide {
+      grid-area: 1 / 1 / -1 / 2;
+      height: 100%;
+    }
+    .gallery-head,
+    .expanded .gallery-head {
+      flex-direction: column;
+      padding: 8px 4px;
+      gap: 4px;
+      justify-content: center;
+    }
+    .gallery-head strong {
+      text-align: center;
+      margin: 0;
+    }
+    .gallery-head .gallery-close {
+      padding-inline: 12px;
+    }
+    .gallery-nav {
+      display: grid;
+      grid-template-columns: 44px 44px;
+      gap: 4px;
+      padding-bottom: 8px;
+    }
+    .gallery-nav span {
+      grid-area: 1 / 1 / 2 / -1;
+      text-align: center;
+    }
+  }
+  @media (min-width: 560px) and (max-width: 1024px) and (max-height: 290px),
+    (min-width: 560px) and (max-width: 680px) and (max-height: 320px) {
+    .opening {
+      grid-template-areas: 'role art' 'title art' 'actions art' 'proof proof' 'intro reach';
+    }
+    .proof {
+      max-width: none;
+    }
+  }
+  @media (max-height: 260px) and (min-width: 560px) {
+    .gallery-head strong {
+      display: none;
     }
   }
   @media (max-width: 430px) {
