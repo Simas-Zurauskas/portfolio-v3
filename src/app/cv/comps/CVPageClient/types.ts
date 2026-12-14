@@ -49,7 +49,7 @@ export type CV = {
   systems: ProjectEntry[];
 };
 
-export type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';
+export type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general' | 'public';
 
 export type CVVariant = {
   id: VariantId;

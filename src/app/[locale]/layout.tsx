@@ -1,5 +1,7 @@
-import type { Metadata } from 'next';
+import { portfolioMessages } from '@/messages';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { ReactNode } from 'react';
 import { LOCALES, Locale } from '@/types';
@@ -15,31 +17,33 @@ const PERSON_JSON_LD = {
   sameAs: ['https://www.linkedin.com/in/simas-zurauskas', 'https://github.com/Simas-Zurauskas'],
 };
 
-export const generateStaticParams = () => {
-  return LOCALES.map((locale) => ({ locale }));
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
 };
 
-const getMessages = async (locale: string) => {
-  try {
-    const messages = (await import(`../../messages/${locale}.json`)).default;
-    return messages;
-  } catch (error) {
-    console.error(`Failed to load messages for locale: ${locale}`, error);
-    return (await import(`../../messages/en.json`)).default;
-  }
+export const generateStaticParams = () => {
+  return LOCALES.map((locale) => ({ locale }));
 };
 
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> => {
   const { locale } = await params;
   const safeLocale = (LOCALES.includes(locale as Locale) ? locale : 'en') as Locale;
-  const messages = await getMessages(safeLocale);
-  const meta = messages.Meta as { TITLE: string; DESCRIPTION: string };
+  const messages = await portfolioMessages(safeLocale);
+  const meta = messages.Meta;
+  const preview = {
+    url: safeLocale === 'lt' ? '/og-lt.png?v=probe' : '/og.png?v=probe',
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt: `${PERSON_JSON_LD.name} — ${messages.Hero.TITLE.join(' ')}`,
+  };
   const path = safeLocale === 'lt' ? '/lt' : '/';
 
   return {
     metadataBase: new URL(BASE_URL),
     title: meta.TITLE,
     description: meta.DESCRIPTION,
+    appleWebApp: { title: PERSON_JSON_LD.name, capable: true },
     alternates: {
       canonical: path,
       languages: { en: '/', lt: '/lt', 'x-default': '/' },
@@ -49,7 +53,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
       description: meta.DESCRIPTION,
       url: path,
       siteName: 'Simas Žurauskas',
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: meta.TITLE }],
+      images: [preview],
       locale: safeLocale === 'lt' ? 'lt_LT' : 'en_US',
       type: 'website',
     },
@@ -57,7 +61,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
       card: 'summary_large_image',
       title: meta.TITLE,
       description: meta.DESCRIPTION,
-      images: ['/og.png'],
+      images: [preview],
     },
   };
 };
@@ -71,11 +75,16 @@ const LocaleLayout = async ({ children, params }: LayoutProps) => {
   const { locale } = await params;
   const isValidLocale = LOCALES.includes(locale as Locale);
   if (!isValidLocale) notFound();
+  setRequestLocale(locale);
 
-  const messages = await getMessages(locale);
+  const { Nav, Contact, Work } = await portfolioMessages(locale as Locale);
+  const { GALLERY, PREVIOUS, NEXT, CLOSE, IMAGE, FULL, EXIT_FULL, ZOOM, FIT } = Work;
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <NextIntlClientProvider
+      locale={locale}
+      messages={{ Nav, Contact, Work: { GALLERY, PREVIOUS, NEXT, CLOSE, IMAGE, FULL, EXIT_FULL, ZOOM, FIT } }}
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }} />
       {children}
     </NextIntlClientProvider>

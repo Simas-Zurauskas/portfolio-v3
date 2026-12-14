@@ -1,494 +1,196 @@
 'use client';
-
-import React, { useState, useCallback } from 'react';
-import styled from 'styled-components';
-import { Send, Check, AlertCircle, Copy, Clock } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { useTranslations } from 'next-intl';
-import { SectionWrapper, Button } from '@/components';
+import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { EMAIL } from '@/conf';
 
-const Content = styled.div`
-  width: 100%;
-  max-width: 1140px;
-  display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  gap: clamp(48px, 6vw, 96px);
-  align-items: start;
+const fields = ['name', 'email', 'message'] as const;
+type Field = (typeof fields)[number];
+type Errors = Partial<Record<Field, string>>;
+type FieldElement = HTMLInputElement | HTMLTextAreaElement;
+type Status = 'idle' | 'pending' | 'success' | 'error' | 'unavailable';
 
-  @media (max-width: 1024px) {
-    display: block;
-    max-width: 800px;
-  }
-`;
-
-const IntroCol = styled.div`
-  min-width: 0;
-`;
-
-const Description = styled.p`
-  font-size: 1rem;
-  line-height: 1.7;
-  color: ${({ theme }) => theme.colors.muted};
-  margin-bottom: 40px;
-  max-width: 600px;
-
-  @media (max-width: 1024px) {
-    margin-bottom: 24px;
-  }
-`;
-
-const EmailRow = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  @media (max-width: 1024px) {
-    margin-bottom: 40px;
-  }
-
-  a {
-    color: ${({ theme }) => theme.colors.foreground};
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.2s ease;
-
-    @media (pointer: coarse) {
-      display: inline-block;
-      padding: 8px 0;
-      margin: -8px 0;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: ${({ theme }) => theme.colors.accent};
-      }
-    }
-  }
-`;
-
-const CopyButton = styled.button<{ $copied: boolean }>`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  min-height: unset;
-  min-width: unset;
-  flex-shrink: 0;
-  padding: 0;
-  background: ${({ theme, $copied }) => ($copied ? `${theme.hex.success}15` : 'transparent')};
-  border: 1px solid ${({ theme, $copied }) => ($copied ? theme.colors.success : theme.colors.border)};
-  color: ${({ theme, $copied }) => ($copied ? theme.colors.success : theme.colors.muted)};
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  @media (pointer: coarse) {
-    width: 40px;
-    height: 40px;
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      border-color: ${({ theme, $copied }) => ($copied ? theme.colors.success : theme.colors.accent)};
-      color: ${({ theme, $copied }) => ($copied ? theme.colors.success : theme.colors.accent)};
-    }
-  }
-
-  svg {
-    width: 14px;
-    height: 14px;
-  }
-`;
-
-const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-`;
-
-const FormRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const FormGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-`;
-
-const Label = styled.label`
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.foreground};
-`;
-
-const Input = styled.input`
-  padding: 16px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  color: ${({ theme }) => theme.colors.foreground};
-  font-size: 16px; /* Prevent iOS zoom on focus */
-  font-family: inherit;
-  transition: all 0.2s ease;
-  min-height: 52px;
-  border-radius: 0; /* Consistent across browsers */
-
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.muted};
-  }
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.accent};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.hex.accent}25;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-`;
-
-const TextArea = styled.textarea`
-  padding: 16px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  color: ${({ theme }) => theme.colors.foreground};
-  font-size: 16px; /* Prevent iOS zoom on focus */
-  font-family: inherit;
-  min-height: 160px;
-  resize: none;
-  transition: all 0.2s ease;
-  border-radius: 0; /* Consistent across browsers */
-
-  @media (max-width: 480px) {
-    min-height: 140px;
-  }
-
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.muted};
-  }
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.accent};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.hex.accent}25;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-`;
-
-const SubmitRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-`;
-
-const SubmitButtonWrapper = styled.div<{ $status: 'idle' | 'loading' | 'success' | 'error' }>`
-  @media (max-width: 480px) {
-    width: 100%;
-
-    button {
-      width: 100%;
-    }
-  }
-
-  button {
-    ${({ $status, theme }) =>
-      $status === 'success' &&
-      `
-      background: ${theme.colors.success} !important;
-      border-color: ${theme.colors.success} !important;
-      @media (hover: hover) {
-        &:hover { 
-          background: ${theme.hex.success}dd !important;
-          border-color: ${theme.hex.success}dd !important;
-        }
-      }
-    `}
-    ${({ $status, theme }) =>
-      $status === 'error' &&
-      `
-      background: ${theme.colors.error} !important;
-      border-color: ${theme.colors.error} !important;
-      @media (hover: hover) {
-        &:hover { 
-          background: ${theme.hex.error}dd !important;
-          border-color: ${theme.hex.error}dd !important;
-        }
-      }
-    `}
-  }
-`;
-
-const ReplyTime = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.muted};
-
-  svg {
-    width: 14px;
-    height: 14px;
-    opacity: 0.7;
-  }
-
-`;
-
-const StatusMessage = styled.p<{ $type: 'success' | 'error' }>`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: ${({ theme, $type }) => ($type === 'success' ? theme.colors.success : theme.colors.error)};
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
-`;
-
-const RecaptchaNotice = styled.p`
-  font-size: 0.75rem;
-  color: ${({ theme }) => theme.colors.muted};
-
-  a {
-    color: ${({ theme }) => theme.colors.muted};
-    text-decoration: underline;
-
-    @media (pointer: coarse) {
-      display: inline-block;
-      padding: 8px 4px;
-      margin: -8px -4px;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: ${({ theme }) => theme.colors.foreground};
-      }
-    }
-  }
-`;
-
-type FormStatus = 'idle' | 'loading' | 'success' | 'error';
-
-export const ContactSection: React.FC = () => {
+function LocalTime() {
   const t = useTranslations('Contact');
-  const tc = useTranslations('Common');
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Vilnius',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZoneName: 'shortOffset',
+    });
+    const update = () => setTime(clock.format(new Date()));
+    update();
+    const timer = setInterval(update, 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <p className="local-time">
+      {t('LOCAL')} <span>{time}</span>
+    </p>
+  );
+}
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [status, setStatus] = useState<FormStatus>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [copied, setCopied] = useState(false);
-  const { executeRecaptcha } = useGoogleReCaptcha();
-
-  const copyEmail = async () => {
+function Email() {
+  const t = useTranslations('Contact');
+  const [state, setState] = useState<'COPY' | 'COPIED' | 'COPY_ERROR'>('COPY');
+  useEffect(() => {
+    if (state === 'COPY') return;
+    const timer = setTimeout(() => setState('COPY'), 3000);
+    return () => clearTimeout(timer);
+  }, [state]);
+  async function copy() {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setState('COPIED');
     } catch {
-      // Fallback for older browsers
-      const textArea = document.createElement('textarea');
-      textArea.value = EMAIL;
-      document.body.appendChild(textArea);
-      textArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textArea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setState('COPY_ERROR');
     }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      setStatus('loading');
-      setErrorMessage('');
-
-      if (!executeRecaptcha) {
-        setStatus('error');
-        setErrorMessage(t('FORM.RECAPTCHA_NOT_READY'));
-        setTimeout(() => setStatus('idle'), 5000);
-        return;
-      }
-
-      try {
-        // Get reCAPTCHA token
-        const recaptchaToken = await executeRecaptcha('contact_form');
-
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...formData, recaptchaToken }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || t('FORM.GENERIC_ERROR'));
-        }
-
-        setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-
-        // Reset to idle after 5 seconds
-        setTimeout(() => setStatus('idle'), 5000);
-      } catch (error) {
-        setStatus('error');
-        setErrorMessage(error instanceof Error ? error.message : t('FORM.GENERIC_ERROR'));
-
-        // Reset to idle after 5 seconds
-        setTimeout(() => setStatus('idle'), 5000);
-      }
-    },
-    [executeRecaptcha, formData, t],
-  );
-
-  const sectionTitle = t.raw('TITLE') as Array<Array<{ text: string; type?: 'normal' | 'accent' | 'muted' }>>;
-
+  }
   return (
-    <SectionWrapper
-      id="contact"
-      title={sectionTitle}
-      sidebarText={t('SIDEBAR_LEFT')}
-      alternate
-    >
-      <Content>
-        <IntroCol>
-          <Description>{t('DESCRIPTION')}</Description>
+    <div className="email">
+      <a href={'mailto:' + EMAIL}>{EMAIL}</a>
+      <button type="button" onClick={copy} aria-label={t('COPY')} title={t('COPY')}>
+        {state === 'COPIED' ? <Check /> : <Copy />}
+      </button>
+      <span role="status">{state !== 'COPY' && t(state)}</span>
+    </div>
+  );
+}
 
-          <EmailRow>
-            <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer">
-              {EMAIL}
-            </a>
-            <CopyButton
-              $copied={copied}
-              onClick={copyEmail}
-              aria-label={copied ? tc('COPIED') : tc('COPY_EMAIL')}
-              title={copied ? tc('COPIED') : tc('COPY_EMAIL')}
-            >
-              {copied ? <Check /> : <Copy />}
-            </CopyButton>
-          </EmailRow>
-        </IntroCol>
-
-        <Form onSubmit={handleSubmit}>
-          <FormRow>
-            <FormGroup>
-              <Label htmlFor="name">{t('FORM.NAME_LABEL')}</Label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                placeholder={t('FORM.NAME_PLACEHOLDER')}
-                value={formData.name}
-                onChange={handleChange}
-                required
-                disabled={status === 'loading'}
-              />
-            </FormGroup>
-
-            <FormGroup>
-              <Label htmlFor="email">{t('FORM.EMAIL_LABEL')}</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder={t('FORM.EMAIL_PLACEHOLDER')}
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={status === 'loading'}
-              />
-            </FormGroup>
-          </FormRow>
-
-          <FormGroup>
-            <Label htmlFor="message">{t('FORM.MESSAGE_LABEL')}</Label>
-            <TextArea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              disabled={status === 'loading'}
-            />
-          </FormGroup>
-
-          <SubmitRow>
-            <SubmitButtonWrapper $status={status}>
-              <Button
-                type="submit"
-                size="lg"
-                loading={status === 'loading'}
-                icon={status === 'success' ? <Check /> : status === 'error' ? <AlertCircle /> : <Send />}
-              >
-                {status === 'success' && t('FORM.SUBMIT_SUCCESS')}
-                {status === 'error' && t('FORM.SUBMIT_ERROR')}
-                {(status === 'idle' || status === 'loading') &&
-                  (status === 'loading' ? t('FORM.SUBMIT_LOADING') : t('FORM.SUBMIT'))}
-              </Button>
-            </SubmitButtonWrapper>
-            <ReplyTime>
-              <Clock />
-              {t('FORM.REPLY_TIME')}
-            </ReplyTime>
-          </SubmitRow>
-
-          {status === 'success' && (
-            <StatusMessage $type="success">
-              <Check /> {t('FORM.SUCCESS_MESSAGE')}
-            </StatusMessage>
-          )}
-
-          {status === 'error' && (
-            <StatusMessage $type="error">
-              <AlertCircle /> {errorMessage}
-            </StatusMessage>
-          )}
-
-          <RecaptchaNotice>
+export function ContactSection() {
+  const t = useTranslations('Contact');
+  const { executeRecaptcha } = useGoogleReCaptcha();
+  const [status, setStatus] = useState<Status>('idle');
+  const [errors, setErrors] = useState<Errors>({});
+  const pending = status === 'pending';
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
+  function error(field: Field, input: FieldElement) {
+    if (
+      !input.value.trim() ||
+      !input.validity.valid ||
+      (field === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()))
+    )
+      return t('FORM.' + field.toUpperCase() + '_ERROR');
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (request.current) return;
+    const form = event.currentTarget;
+    const validation: Errors = {};
+    for (const field of fields) {
+      const problem = error(field, form.elements.namedItem(field) as FieldElement);
+      if (problem) validation[field] = problem;
+    }
+    setErrors(validation);
+    const first = fields.find((field) => validation[field]);
+    if (first) {
+      (form.elements.namedItem(first) as FieldElement).focus();
+      setStatus('idle');
+      return;
+    }
+    if (!executeRecaptcha) {
+      setStatus('unavailable');
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    const controller = new AbortController();
+    request.current = controller;
+    setStatus('pending');
+    try {
+      const recaptchaToken = await executeRecaptcha('contact_form');
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, recaptchaToken }),
+        signal: controller.signal,
+      });
+      if (!response.ok || !(await response.json()).success) throw new Error();
+      form.reset();
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    } finally {
+      request.current = null;
+    }
+  }
+  return (
+    <section className="chapter" id="contact">
+      <h2>{t('TITLE')}</h2>
+      <div className="get-in-touch">
+        <div>
+          <p>{t('DESCRIPTION')}</p>
+          <Email />
+          <LocalTime />
+        </div>
+        <form onSubmit={submit} noValidate aria-busy={pending}>
+          {fields.map((field) => {
+            const attrs = {
+              id: field,
+              name: field,
+              required: true,
+              disabled: pending,
+              'aria-invalid': Boolean(errors[field]),
+              'aria-describedby': errors[field] ? field + '-error' : undefined,
+              onBlur: (e: React.FocusEvent<FieldElement>) =>
+                setErrors({ ...errors, [field]: error(field, e.currentTarget) }),
+              onChange: (e: React.ChangeEvent<FieldElement>) => {
+                if (status !== 'idle') setStatus('idle');
+                if (errors[field]) setErrors({ ...errors, [field]: error(field, e.currentTarget) });
+              },
+            };
+            return (
+              <div key={field}>
+                <label htmlFor={field}>
+                  {t('FORM.' + field.toUpperCase() + '_LABEL')} <span aria-hidden="true">*</span>
+                </label>
+                {field === 'message' ? (
+                  <textarea {...attrs} rows={4} maxLength={5000} />
+                ) : (
+                  <input
+                    {...attrs}
+                    maxLength={field === 'name' ? 200 : 320}
+                    type={field === 'name' ? 'text' : 'email'}
+                    autoComplete={field}
+                  />
+                )}
+                {errors[field] && (
+                  <p id={field + '-error'} className="error">
+                    {errors[field]}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+          <div className="submit">
+            <button type="submit" className="primary" disabled={pending}>
+              {t(pending ? 'FORM.SUBMIT_LOADING' : 'FORM.SUBMIT')} <ArrowUpRight />
+            </button>
+            <span>{t('FORM.REPLY_TIME')}</span>
+          </div>
+          <p role="status" className={status === 'success' ? 'success' : 'error'}>
+            {status === 'success'
+              ? t('FORM.SUCCESS_MESSAGE')
+              : status === 'error'
+                ? t('FORM.GENERIC_ERROR')
+                : status === 'unavailable'
+                  ? t('FORM.RECAPTCHA_NOT_READY')
+                  : null}
+          </p>
+          <p className="notice">
             {t('RECAPTCHA.PROTECTED_BY')}{' '}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               {t('RECAPTCHA.PRIVACY')}
             </a>{' '}
-            &{' '}
             <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
               {t('RECAPTCHA.TERMS')}
             </a>
-          </RecaptchaNotice>
-        </Form>
-      </Content>
-    </SectionWrapper>
+          </p>
+        </form>
+      </div>
+    </section>
   );
-};
+}

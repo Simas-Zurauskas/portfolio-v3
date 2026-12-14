@@ -9,7 +9,7 @@ const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY || '';
 const RECAPTCHA_SCORE_THRESHOLD = 0.5; // Adjust threshold as needed (0.0 - 1.0)
 const RECAPTCHA_EXPECTED_ACTION = 'contact_form'; // Must match executeRecaptcha('contact_form') in ContactSection.tsx
 
-// Defensive input caps — the UI does not enforce these.
+// Request limits also apply to clients that bypass the form.
 const NAME_MAX_LENGTH = 200;
 const EMAIL_MAX_LENGTH = 320; // RFC 3696 upper bound for an address
 const MESSAGE_MAX_LENGTH = 5000;

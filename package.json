@@ -6,15 +6,16 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "icons": "node design-src/icons.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource/crimson-text": "^5.2.7",
     "@fontsource/inter": "^5.2.8",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.23.26",
     "html-to-image": "^1.11.13",
-    "keen-slider": "^6.8.6",
     "lucide-react": "^0.562.0",
     "next": "15.5.9",
     "next-intl": "^4.7.0",
@@ -24,15 +25,18 @@
     "react-dom": "19.1.0",
     "react-google-recaptcha-v3": "^1.11.0",
     "react-to-print": "^3.2.0",
-    "styled-components": "^6.1.19"
+    "styled-components": "^6.1.19",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.180.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.9",
+    "sharp": "^0.34.3",
     "typescript": "^5"
   }
 }

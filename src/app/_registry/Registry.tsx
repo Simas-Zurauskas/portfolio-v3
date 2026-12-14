@@ -14,7 +14,7 @@ const Registry = ({ children }: { children: React.ReactNode }) => {
       attribute="data-theme"
       defaultTheme="system"
       disableTransitionOnChange
-      themes={['light', 'dark', 'system'] satisfies ColorScheme[]}
+      themes={['light', 'dark'] satisfies ColorScheme[]}
     >
       <GoogleReCaptchaProvider
         reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ''}

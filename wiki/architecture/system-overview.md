@@ -19,9 +19,9 @@ RootLayout (server)                    [src/app/layout.tsx]
                  │
                  └─ HomeScreen          [src/screens/HomeScreen/HomeScreen.tsx]
                       Nav
-                      Hero1
+                      Hero
                       WorkSection
-                      AgentsSection
+                      SecuritySection
                       ExperienceSection
                       HireSection
                       ContactSection
@@ -47,8 +47,8 @@ The `RootLayout` is a **server component** that renders the `<html>` and `<body>
 Accepts POST with JSON body: `{ name, email, message, recaptchaToken }`.
 
 Pipeline:
-1. Verify reCAPTCHA v3 token against Google's API (score threshold: 0.5)
-2. Validate required fields and email format
+1. Check the request fields, lengths and email format.
+2. Verify the reCAPTCHA action and require a score of at least 0.5.
 3. Send HTML + plaintext email via Mailjet
 4. Return `{ success: true }` or error with appropriate status code
 
@@ -63,7 +63,8 @@ The `'use client'` boundary is drawn at exactly one point in the layout tree: `R
 | `RootLayout` | Server | Static HTML shell, metadata, font loading |
 | `Registry` | **Client** (`'use client'`) | Wraps next-themes, reCAPTCHA, styled-components -- all require browser APIs or React context |
 | `LocaleLayout` | Server | Async function that loads JSON message files via dynamic `import()` |
-| `HomeScreen` + all sections | Client | Marked `'use client'` -- use styled-components, `useTranslations`, `useGoogleReCaptcha` |
+| `HomeScreen`, content sections and footer | Server | Render the localized copy, links and native disclosures |
+| `Page`, `Nav`, `Sculpture`, `Film`, `Gallery`, `ContactSection` | Client | Provide styles, browser interactions, media and the form |
 
 `LocaleLayout` is an **async** server component that sits _inside_ the client boundary. This works because it is passed as `children` (a serialized React tree), not imported directly by `Registry`.
 
@@ -136,7 +137,7 @@ export const generateStaticParams = () => {
 };
 ```
 
-This produces two statically generated pages: `/` (English) and `/lt` (Lithuanian). The message JSON files are loaded at build time via dynamic `import()` in `getMessages()`, with a fallback to English if loading fails.
+This produces two statically generated pages: `/` (English) and `/lt` (Lithuanian). The layout sets the request locale and loads the matching catalog with `portfolioMessages()`.
 
 ---
 

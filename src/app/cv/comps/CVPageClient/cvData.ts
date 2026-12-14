@@ -92,10 +92,9 @@ const freelance = (points: string[]): ExperienceEntry => ({
 const lead = {
   policy:
     'Wrote the AI development policy Radical adopted in August 2026. It sets data permissions, requires an approved plan before coding and puts a human reviewer on every agent-written change.',
-  // Counts are from the application's review log, 30 Nov to 8 Dec 2026: 133 verdicts, 48 of them
-  // "fix" or "revise". The application is not named.
+  // The review log covers 30 Nov to 8 Dec 2026. Count each development task once, excluding design reviews.
   pipeline:
-    'Set up Notion automation that runs a team of orchestrated agents on an internal application. Each task card on the board starts agents that design, build and document the change. Reviewers that did not build it, mostly review agents, check it before merge. In nine days they sent work back for fixes in 48 of 133 reviews.',
+    'Connected a Notion task board to AI agents that build and document changes to an internal app. Separate reviewers checked 82 development tasks in nine days. They sent 32 back for fixes and approved all 32 after revision.',
   audit:
     'Ran a multi-agent audit of a 266-file client codebase against OWASP ASVS and NIST guidance. An independent review then checked the four findings rated critical and kept that rating for one.',
   aiVideo:
@@ -205,6 +204,7 @@ export const variants: CVVariant[] = [
   { id: 'freelance', label: 'Freelance' },
   { id: 'fulltime', label: 'Full-time' },
   { id: 'contract', label: 'Contract' },
+  { id: 'public', label: 'Public' },
 ];
 
 // The label is always followed by the languages that shipped, so screens still find them.
@@ -231,6 +231,71 @@ const shared = {
 };
 
 export const cvVariants: Record<VariantId, CV> = {
+  public: {
+    header,
+    contact: {
+      location: contact.location,
+      email: contact.email,
+      websiteLabel: contact.websiteLabel,
+      websiteUrl: contact.websiteUrl,
+      linkedinLabel: contact.linkedinLabel,
+      linkedinUrl: contact.linkedinUrl,
+      githubLabel: contact.githubLabel,
+      githubUrl: contact.githubUrl,
+    },
+    summary:
+      'I build AI products and lead software delivery for UK clients. I also design the checks engineering teams use to review code written by AI agents. Most of my work is in TypeScript. I’ve also shipped software in Kotlin, Swift, Python and PHP.',
+    skills,
+    experience: [
+      {
+        role: 'Full-Stack Developer to Tech Lead & AI Engineer',
+        company: 'Software agency · UK · Remote · Full-time',
+        date: '2021 – Present',
+        points: [
+          'Main engineer on a client’s cyber risk platform since late 2023. Moved into the tech lead role in 2026.',
+          'Built a reporting service on AWS Fargate that generates PDF, PowerPoint and Word board reports from a single template.',
+          'Wrote the agency’s AI development policy, adopted in August 2026. It defines what data agents can use and requires an approved plan and human review of every AI-written change.',
+          'Ran a security audit using AI agents, OWASP ASVS and NIST guidance. Independent review reduced the number of findings rated critical from four to one.',
+          'Built a working capital planning tool for a UK bank and a claims portal for an insurer.',
+        ],
+      },
+      freelance([solo.tool, solo.ownership]),
+      {
+        role: 'Mobile Engineer',
+        date: '2025 – 2026',
+        company: 'Lithuania · Remote · Part-time',
+        points: [fleet.team, fleet.gps],
+      },
+    ],
+    projects: [
+      {
+        ...strive,
+        description:
+          'I built and run a learning platform where LangGraph agents turn notes into courses with quizzes and a tutor. I track generation costs per course. When a model upgrade raised token costs by about a third, I kept prices steady for learners.',
+      },
+      { ...kasPirmas, name: 'Kas pirmas' },
+      {
+        ...repperoni,
+        description:
+          'Two of us built a private scoreboard for friends and released it on Google Play. We set priorities in Notion and tested the app on our phones. AI agents designed the screens, wrote code and updated the documentation. A separate agent reviewed the code.',
+      },
+    ],
+    systemsNote: 'Tools I built for Claude Code and Codex.',
+    systemsLinkLabel,
+    systemsLinkUrl,
+    systems: [
+      {
+        ...wikiSystem,
+        description:
+          'Maps code entry points and dependencies for coding agents. I tested unattended runs in GitHub Actions across 18 scenarios, including one where a source comment contained instructions the agent had to ignore.',
+      },
+      engRulebook,
+      blueprint,
+    ],
+    education: [{ title: 'Turing College, AI Engineering', meta: '2025 · 200+ hours · LLMs, RAG and agents' }],
+    languages,
+  },
+
   // ── General ────────────────────────────────────────────────
   general: {
     ...shared,

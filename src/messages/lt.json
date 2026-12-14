@@ -1,271 +1,195 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Techninis vadovas ir AI inžinierius",
-    "DESCRIPTION": "Simas Žurauskas kuria AI produktus ir parengia sustyguotas AI agentų komandas, kurios programinę įrangą kuria pagal aprašytus standartus. Techninis vadovas ir AI inžinierius. Konsultuoja ir dirba pagal sutartis."
+    "DESCRIPTION": "Simas Žurauskas kuria AI agentus verslui, interneto sistemas, mobiliąsias programėles ir įrankius programuotojams. Konsultuoja ir dirba pagal sutartis."
   },
   "Nav": {
     "WORK": "Darbai",
-    "AGENTS": "Agentai",
+    "SECURITY": "Saugumas",
     "EXPERIENCE": "Patirtis",
     "HIRE": "Bendradarbiavimas",
     "CONTACT": "Kontaktai",
-    "EMAIL_ME": "Susisiekti",
-    "ROLE": "Techninis vadovas ir AI inžinierius"
-  },
-  "Common": {
-    "COPY_EMAIL": "Kopijuoti el. paštą",
-    "COPIED": "Nukopijuota!",
-    "OPEN_MENU": "Atidaryti meniu",
-    "CLOSE_MENU": "Uždaryti meniu",
-    "THEME_LIGHT": "Šviesi tema",
-    "THEME_DARK": "Tamsi tema",
-    "THEME_SYSTEM": "Sistemos tema",
-    "SWITCH_TO_EN": "Perjungti į anglų kalbą",
-    "SWITCH_TO_LT": "Perjungti į lietuvių kalbą"
+    "EMAIL_ME": "Parašyti man",
+    "ROLE": "Techninis vadovas ir AI inžinierius",
+    "MENU": "Meniu",
+    "THEME": "Tema",
+    "system": "Kaip sistemoje",
+    "light": "Šviesi",
+    "dark": "Tamsi",
+    "CLOSE": "Uždaryti",
+    "MAIN": "Pagrindinis meniu",
+    "TOP": "Į viršų",
+    "SKIP": "Pereiti prie turinio"
   },
   "Hero": {
-    "TITLE_LINE1": "AI produktai",
-    "TITLE_ACCENT": "ir agentų ",
-    "TITLE_SKETCH": "sistemos",
-    "DESCRIPTION": "Taikomasis AI produktų komandoms ir verslo steigėjams. Kuriu produktus su kalbos modeliais ir parengiu sustyguotas AI agentų komandas su peržiūromis, kurios tikrina jų darbą. Esu pagrindinis kibernetinės rizikos vertinimo sistemos programuotojas, kūręs sistemas ir bankui bei kelioms draudimo bendrovėms.",
-    "AVAILABILITY": "Dirbu iš Klaipėdos. Imuosi konsultacijų ir sutartinių darbų JK, ES ir JAV komandoms.",
-    "CTA_PRIMARY": "Aptarkime projektą",
-    "CTA_SECONDARY": "Mano darbai",
-    "PRODUCTS_LABEL": "Mano veikiantys produktai",
-    "PRODUCTS": {
-      "ON_GOOGLE_PLAY": "„Google Play“ parduotuvėje",
-      "LIVE_ON_WEB": "Veikia internete"
-    }
+    "TITLE": [
+      "Kuriu AI agentus",
+      "jūsų verslui."
+    ],
+    "PROOF": "Sujungiu agentus su jūsų įmonės sistemomis ir išbandau juos su užduotimis, kurias jau atliko jūsų komanda.",
+    "INTRO": "Agentas gali palyginti užsakymą su pasiūlymu, pažymėti neatitikimus ir parengti atsakymą. Ką išsiųsti, sprendžiate jūs.",
+    "REACH": "Dirbu nuotoliu iš Klaipėdos. Galiu konsultuoti JK, ES ir JAV komandas arba dirbti su jomis pagal sutartį.",
+    "JUMP": "Mano projektai",
+    "SKILLS": "Agentų įrankiai „GitHub“",
+    "LINKS": "Projektai ir profilis",
+    "ROTATE": "Erdvinė skulptūra. Sukite tempdami arba rodyklių klavišais. Pradinę padėtį atkursite klavišu „Home“."
   },
   "Work": {
-    "SIDEBAR_LEFT": "Darbai",
-    "TITLE": [
-      [
-        {
-          "text": "Atrinkti "
-        },
-        {
-          "text": "darbai",
-          "type": "accent"
-        }
-      ]
-    ],
-    "INTRO": "AI agentų sukurta programėlė, AI produktas, produktas, kurį vienas išleidau per dešimt savaičių, sistema, kurioje viena įmonė tvarko projektus ir atlyginimus, ir kliento sistema, su kuria dirbu ilgiausiai.",
+    "TITLE": "Mano projektai",
     "PROJECTS": {
-      "repperoni": {
-        "INDUSTRY": "Sukūrė AI agentai",
-        "DESCRIPTION": "„Repperoni“ sukūrėme dviese, vadovaudami AI agentams. Agentai ėmė užduotis iš „Notion“ lentos ir rašė kodą, dizainą bei dokumentaciją, o kodą peržiūrėjo atskiras agentas. Mes sprendėme, ką kurti, ir testavome savo telefonuose. Programėlė yra uždara draugų grupės rezultatų lenta: galima skaičiuoti atsispaudimus, perskaitytus puslapius ar šaltus dušus, o kiekvieną įrašą grupė mato iškart.",
-        "HIGHLIGHTS": [
-          "Kodą, dizainą ir dokumentaciją rašė AI agentai",
-          "Agentai užduotis ima iš „Notion“ lentos",
-          "Kodą peržiūri atskiras agentas"
-        ]
-      },
-      "kas-pirmas": {
-        "INDUSTRY": "Išleista per dešimt savaičių",
-        "DESCRIPTION": "„Kas Pirmas“ sukūriau vienas ir per dešimt savaičių išleidau į „Google Play“. Tai programėlė besiruošiantiems B kategorijos teorijos egzaminui: turinį parengia „Python“ programos, o atsakymus tikrina taisyklių variklis. Mokytis galima be interneto ir be paskyros, o prie kiekvieno atsakymo nurodomas KET punktas.",
-        "HIGHLIGHTS": [
-          "Iki „Google Play“ per dešimt savaičių",
-          "Daugiau nei 4 000 klausimų",
-          "„Python“ turinio rengimas ir taisyklių variklis"
-        ]
-      },
       "strive": {
-        "INDUSTRY": "AI produktas",
-        "DESCRIPTION": "„Strive“ sukūriau ir prižiūriu pats. Tai mokymosi produktas, kuriame kursus rengia „LangGraph“ agentai. Žmogus įkelia savo užrašus arba aprašo, ko nori išmokti, ir gauna kursą su testais bei AI mokytoju. Skaičiuoju, kiek kainuoja kiekvienas kurso generavimas: pakeitus modelį, žetonų kaina išaugo maždaug trečdaliu, bet kainos besimokantiesiems nekėliau.",
-        "HIGHLIGHTS": [
-          "Kursus rengia „LangGraph“ agentai",
-          "Pamokos su testais ir AI mokytoju",
-          "Kiekvieno generavimo sąnaudų apskaita"
-        ]
+        "title": "Strive",
+        "category": "Individualūs mokymosi kursai",
+        "text": "Įkeliate užrašus arba nurodote, ko norite išmokti. AI agentai parengia jums kursą su pamokomis ir testais. Į klausimus atsako AI mokytojas.",
+        "detail": "„Strive“ sukūriau ir prižiūriu pats. Stebiu kiekvieno kurso savikainą. Naujasis AI modelis kainavo maždaug trečdaliu daugiau, tačiau besimokantiems kainos nekeičiau."
       },
-      "internal-tool": {
-        "TITLE": "Vidaus sistema pastatų projektavimo įmonei",
-        "INDUSTRY": "Vienai įmonei sukurta sistema",
-        "DESCRIPTION": "Pastatų projektavimo įmonė šioje sistemoje tvarko savo projektus ir mėnesio atlyginimus. Vienas ją kuriu ir prižiūriu nuo 2023 m. Projektų vadovai pažymi atliktą darbą, išorės inžinieriai mato atskirą vaizdą, o vadovas tvirtina; tada sistema iš patvirtinto darbo apskaičiuoja vienetinį atlygį ir premijas. 2026 m. įvertinau, kur šioje sistemoje praverstų dirbtinis intelektas, ir paaiškėjo, kad daugiausia naudos duotų įprastos funkcijos.",
-        "HIGHLIGHTS": [
-          "Kiekvienas mato tik savo darbus – tai tikrina serveris",
-          "Mėnesio atlyginimai uždaromi vieną kartą, net jei mygtukas paspaudžiamas du kartus",
-          "AI auditas prieš ką nors kuriant"
-        ]
+      "rep": {
+        "title": "Repperoni",
+        "category": "Draugų varžybos",
+        "text": "Draugai privačioje grupėje varžosi, kas padarys daugiau atsispaudimų ar perskaitys daugiau puslapių. Įvedus rezultatą iškart matyti, kas pirmauja.",
+        "detail": "Programėlę dviese sukūrėme maždaug per mėnesį. Mes sprendėme, ką kurti, ir bandėme programėlę telefonuose. AI agentai kūrė dizainą ir rašė kodą, o atskiras agentas jį tikrino."
       },
-      "cyber-platform": {
-        "TITLE": "Kibernetinės rizikos sistema",
-        "INDUSTRY": "Kliento sistema",
-        "DESCRIPTION": "Kibernetinės rizikos vertinimo sistema klientui, kurio įvardyti negaliu. Ją kuriu dirbdamas visu etatu JK programinės įrangos agentūroje. Su šia sistema dirbu nuo 2021 m., o nuo 2023 m. pabaigos esu pagrindinis jos programuotojas: didžiąją dalį išleidžiamų pakeitimų sujungiu aš. Sukūriau ir ataskaitų servisą, kuris iš vieno puslapio aprašo parengia PDF, „PowerPoint“ ir „Word“ ataskaitas valdybai.",
-        "HIGHLIGHTS": [
-          "„React“ ir „Apollo GraphQL“ naudotojo sąsaja",
-          "Visą eigą tikrinantys „Cypress“ testai",
-          "Ataskaitas rengia vienkartinė „AWS Fargate“ užduotis"
-        ],
-        "NDA": "Klientą saugo konfidencialumo sutartis. Ekranų nerodau."
+      "kas": {
+        "title": "Kas pirmas",
+        "category": "Vairavimo teorijos egzaminas",
+        "text": "Suklydus programėlė parodo, kuris Kelių eismo taisyklių punktas paaiškina teisingą atsakymą. Vėliau tą pačią taisyklę tenka pritaikyti sprendžiant kitą užduotį.",
+        "detail": "Per dešimt savaičių vienas sukūriau programėlę ir išleidau ją „Google Play“. Ji tikrina atsakymus pačiame telefone, tad mokytis galima be interneto ir registracijos."
+      },
+      "tool": {
+        "title": "Įmonėms pritaikyti vidaus įrankiai",
+        "text": "Nuo 2023 m. vienas kuriu ir prižiūriu pastatų projektavimo įmonės vidaus sistemą. Projektų vadovai nurodo, kokius darbus atliko jų komandos. Savininkui juos patvirtinus, sistema pagal įmonės taisykles apskaičiuoja mėnesio atlygį ir priedus.",
+        "detail": "Galime susiskambinti ir aptarti, kaip dirba jūsų komanda. Jei patogiau, atsiųskite pavyzdį el. paštu ar per „Slack“. Kai išbandysite pirmąją įrankio versiją kasdieniame darbe, kartu nuspręsime, ką patobulinti.",
+        "gallery": "Ekranai su pavyzdiniais duomenimis"
+      },
+      "risk": {
+        "title": "Kibernetinės rizikos vertinimas",
+        "role": "Prie projekto prisijungiau 2021 m., dirbdamas JK programinės įrangos įmonėje. Nuo 2023 m. pabaigos esu pagrindinis sistemos programuotojas.",
+        "text": "Saugumo komandos šioje sistemoje vertina, kurie kibernetiniai incidentai įmonei galėtų kainuoti daugiausia. Valdyba gali palyginti, kiek kainuotų siūlomos apsaugos priemonės ir kiek jos galėtų sumažinti metinius nuostolius.",
+        "detail": "Mano sukurtas įrankis iš tų pačių rizikos vertinimo duomenų parengia skaidres valdybos posėdžiui ir rašytinę ataskaitą. Pasikeitus skaičiams, juos pakanka patikslinti vienoje vietoje."
       }
     },
-    "ROLES": {
-      "SOLO": "Kūriau savarankiškai",
-      "CO_CREATOR": "Bendraautorius",
-      "MAIN_ENGINEER": "Pagrindinis programuotojas"
-    },
-    "TEAM_OF": "{count} žmonių komanda",
-    "LINK": {
-      "VISIT_SITE": "Apsilankyti",
-      "GOOGLE_PLAY": "Google Play"
-    },
-    "MORE": {
-      "LABEL": "Kiti AI darbai klientams",
-      "NOTE": "Klientų neįvardiju.",
-      "ITEMS": [
-        {
-          "title": "AI vaizdo įrašų programėlė",
-          "text": "Vienas sukūriau iš naujo: prijungiau kelis modelių tiekėjus ir sukūriau užduočių eilę, veikiančią keliuose serveriuose."
-        },
-        {
-          "title": "Pasakų knygų generatorius",
-          "text": "Iš vaiko žaislo nuotraukos nupiešia veikėją ir išlaiko jį vienodą kiekviename iliustruotame puslapyje."
-        },
-        {
-          "title": "CV formatavimo agentas",
-          "text": "Atrankos specialistai įkelia CV, pokalbyje nurodo, ką pakeisti, ir atsisiunčia agentūros šabloną atitinkantį PDF. Sukūriau agentą ir PDF generavimo dalį."
-        }
-      ]
-    }
-  },
-  "Agents": {
-    "SIDEBAR_LEFT": "Agentai",
-    "TITLE": [
-      [
-        {
-          "text": "Agentų "
-        },
-        {
-          "text": "inžinerija",
-          "type": "accent"
-        }
-      ]
+    "MORE": "Kiti projektai",
+    "ITEMS": [
+      {
+        "title": "Apyvartinių lėšų planavimas",
+        "text": "JK bankui sukūriau įrankį, kuriuo galima įvertinti, kaip pasikeistų įmonės apyvartinių lėšų poreikis, jei klientai sąskaitas apmokėtų anksčiau."
+      },
+      {
+        "title": "Pranešimai apie žalą",
+        "text": "Draudimo bendrovei sukūriau portalą, kuriame klientai gali pasitikrinti, kokių dokumentų reikės, aprašyti įvykį ir pateikti pranešimą."
+      },
+      {
+        "title": "Kodo žemėlapiai",
+        "text": "Sukūriau įrankį, kuris parodo programavimo agentams, kur prasideda konkreti operacija ir kurios sistemos dalys ją atlieka. Pasikeitus kodui, įrankis atnaujina žemėlapį."
+      },
+      {
+        "title": "Navigacija vairuotojams",
+        "text": "Įdiegiau „HERE Maps“ navigaciją ir GPS vietos nustatymo modulį. Kai po „Android“ tarnybos paleidimo iš naujo 18 valandų negavome GPS duomenų, pataisiau modulį ir išbandžiau jį vairuotojų planšetėse."
+      },
+      {
+        "title": "Kurjerių programėlė",
+        "text": "Kūriau programėlę, kurioje kurjeriai susirašo realiuoju laiku. Prisijungti galima PIN kodu arba biometriniais duomenimis."
+      },
+      {
+        "title": "Draugų rekomendacijos",
+        "text": "Aštuonių žmonių komandoje vadovavau mobiliosios programėlės kūrimui. Joje draugai vieni kitiems rekomenduoja paslaugų teikėjus."
+      },
+      {
+        "title": "Vaizdo įrašų kūrimas su AI",
+        "text": "Vienas iš naujo sukūriau programėlę ir prijungiau kelių tiekėjų AI modelius. Įdiegiau bendrą užduočių eilę, iš kurios kiekvienas serveris ima kitą užduotį vos baigęs ankstesnę."
+      },
+      {
+        "title": "Pasakos apie vaiko žaislą",
+        "text": "Mano sukurtas įrankis vaiko žaislą iš nuotraukos paverčia pasakos veikėju. Visoms iliustracijoms naudojamas tas pats pavyzdys, tad vaikas atpažįsta savo žaislą kiekviename puslapyje."
+      },
+      {
+        "title": "Viktorina telefonu",
+        "text": "Sujungiau žaidėjų telefonus per „Socket.IO“, kad visi dalyviai tuo pačiu metu matytų tą patį klausimą."
+      }
     ],
-    "LEAD": "Programinę įrangą kuriu su sustyguota AI agentų komanda. Agentai rašo reikalavimus, dizainą, kodą ir dokumentaciją, o žmonės sprendžia, ką kurti, ir tvirtina kiekvieną etapą.",
-    "PROCESS": {
-      "LABEL": "Kaip vyksta darbas",
-      "INTRO": "Kiekvienas etapas turi aprašytą standartą, kurį agentai įkelia „Claude Code“ arba „Codex“. Standartus nuolat atnaujinu ir vertinu.",
-      "STEPS": [
-        {
-          "title": "Reikalavimai",
-          "text": "Agentas iš idėjos parašo reikalavimų dokumentą. Kiti agentai ieško jame spragų, o mes atsakome į jų klausimus, kol nelieka nė vieno atviro."
-        },
-        {
-          "title": "Dizainas",
-          "text": "Agentai nubraižo wireframe’us, tada kelias dizaino kryptis sukuria kaip tikrus ekranus. Išsirenkame vieną ir išgryniname ją iki visų komponentų ir ekranų bibliotekos."
-        },
-        {
-          "title": "Kūrimas ir peržiūra",
-          "text": "Agentai rašo kodą ciklais. Kiekvieną pakeitimą peržiūri agentas, nematęs jų darbo, tada pakeitimas tikrinamas automatiniais testais ir tikrame telefone."
-        },
-        {
-          "title": "Lenta ir dokumentacija",
-          "text": "Kiekviena užduotis yra kortelė „Notion“ lentoje. Perkėlus kortelę agentui, šis pradeda darbą, komentuoja eigą ir grąžina kortelę tvirtinti. Dokumentacija atsinaujina kartu su kodu."
-        }
-      ],
-      "OUTCOME": "Taip sukūrėme „Repperoni“: dviese, maždaug per vieną intensyvų mėnesį.",
-      "PUBLIC": "Dauguma standartų yra vieši.",
-      "LINK": "agent-skills – „GitHub“"
-    },
-    "ALSO": {
-      "LABEL": "Tas pats metodas kitur",
-      "ITEMS": [
-        {
-          "title": "Mano darbdavio vidaus sistema",
-          "text": "Kortelės lentoje paleidžia agentus, o pakeitimą prieš sujungiant patikrina jo nekūrę peržiūrėtojai. Per vieną devynių dienų laikotarpį jie taisyti grąžino apie trečdalį pateiktų darbų."
-        },
-        {
-          "title": "Kliento kodo saugumo auditas",
-          "text": "Agentai auditavo kliento kodą pagal OWASP ASVS ir NIST gaires. Iš keturių išvadų, iš pradžių įvertintų kaip kritinės, po nepriklausomos peržiūros kritinė liko viena."
-        }
-      ]
-    }
+    "GALLERY": "Ekrano vaizdai",
+    "PREVIOUS": "Ankstesnis vaizdas",
+    "NEXT": "Kitas vaizdas",
+    "CLOSE": "Uždaryti galeriją",
+    "IMAGE": "{number} iš {total}",
+    "FULL": "Išskleisti vaizdą",
+    "EXIT_FULL": "Išeiti iš viso ekrano režimo",
+    "ZOOM": "Priartinti",
+    "FIT": "Rodyti visą vaizdą"
+  },
+  "Security": {
+    "TITLE": "Kibernetinis saugumas",
+    "INTRO": "Prieš suteikdamas AI agentui prieigą prie jūsų sistemų, su jumis sutariu, kokius duomenis jis gali skaityti, ką gali keisti ir kada turi prašyti jūsų leidimo.",
+    "ITEMS": [
+      {
+        "title": "Prieiga prie projektų",
+        "text": "Projektavimo įmonės sistemoje rangovai mato tik tuos projektus, prie kurių dirba. Prieigos teises tikrina serveris, kad šis apribojimas galiotų ir jungiantis tiesiogiai."
+      },
+      {
+        "title": "AI naudojimo taisyklės",
+        "text": "2026 m. rugpjūtį JK įmonė, kurioje dirbu, patvirtino mano parengtas taisykles. Jos nustato, kokius duomenis galima perduoti AI. Prieš programuojant reikia patvirtinti planą, o kiekvieną agento pakeitimą turi peržiūrėti žmogus."
+      },
+      {
+        "title": "Nepriklausoma išvadų patikra",
+        "text": "Kliento kodą su AI agentais tikrinau pagal OWASP ASVS standartą ir NIST gaires. Agentai keturias spragas įvertino kaip kritines. Per nepriklausomą patikrą toks vertinimas pasitvirtino tik vienu atveju."
+      }
+    ]
   },
   "Experience": {
-    "SIDEBAR_LEFT": "Patirtis",
-    "TITLE": [
-      [
-        {
-          "text": "Patirtis"
-        }
-      ]
-    ],
-    "LEAD": [
-      "Nuo 2021 m. visu etatu dirbu JK programinės įrangos agentūroje, dabar – techniniu vadovu ir AI inžinieriumi. Esu pagrindinis kibernetinės rizikos vertinimo sistemos programuotojas, kūriau sistemas ir kitiems klientams: apyvartinių lėšų valdymo įrankį JK bankui ir žalų administravimo portalą draudimo bendrovei. Parašiau ir AI naudojimo programuojant tvarką, kurią agentūra patvirtino 2026 m. rugpjūtį.",
-      "Greta šio darbo kuriu savo produktus ir dirbu kaip laisvai samdomas programuotojas. Nuo 2023 m. vienas kuriu ir prižiūriu vidaus sistemą, kurioje pastatų projektavimo įmonė tvarko projektus ir mėnesio atlygį. 2025–2026 m. ne visu etatu kūriau „React Native“ programėlę „Android“ įrenginiams ir parašiau jos „Kotlin“ modulius navigacijai ir vietos sekimui fone."
-    ],
-    "RANGE": {
-      "LABEL": "Programavimo kalbos",
-      "TEXT": "Neprisirišu prie vienos programavimo kalbos: daugiausia rašau „TypeScript“, bet esu išleidęs ir „Kotlin“, „Swift“, „Python“ bei PHP kodo."
-    },
+    "TITLE": "Patirtis",
+    "LEAD": "Esu Simas Žurauskas, techninis vadovas ir AI inžinierius iš Klaipėdos. Nuo 2021 m. visu etatu dirbu JK programinės įrangos įmonėje. Kuriu kibernetinės rizikos valdymo sistemą ir padedu kolegoms taikyti AI programuojant.",
+    "SIDE": "Man ypač patinka kurti ir plėtoti savo produktus. Sukūriau „Strive“ – AI įrankį, kuris iš užrašų parengia mokymosi kursą. Programėlę „Repperoni“ kūrėme dviese. Joje draugai varžosi, kas perskaitys daugiau puslapių ar padarys daugiau atsispaudimų. Ši patirtis praverčia, kai kartu su klientais sprendžiame, ką kurti pirmiausia ir kas gali palaukti.",
     "STACK": {
-      "LABEL": "Dažniausiai naudoju",
-      "TEXT": "TypeScript, React, Next.js, React Native, Node.js, LangGraph, „Anthropic“ ir „OpenAI“ API, AWS."
+      "title": "Technologijos",
+      "text": "Dažniausiai naudoju „TypeScript“, „React“, „Next.js“, „React Native“, „Node.js“ ir AWS. AI projektams renkuosi „Python“, „LangGraph“, „Anthropic“ ir „OpenAI“ API. Taip pat esu kūręs programas su „Kotlin“, „Swift“ ir PHP."
     },
     "EDUCATION": {
-      "LABEL": "Išsilavinimas",
-      "TEXT": "„Turing College“, AI inžinerija, 2025 m. Daugiau nei 200 valandų apie kalbos modelius, RAG ir agentus.",
-      "LINK": "Peržiūrėti sertifikatą"
+      "title": "AI inžinerija",
+      "text": "2025 m. birželį „Turing College“ baigiau daugiau kaip 200 valandų kursą apie kalbos modelius, paieška papildytą generavimą ir agentus."
     },
-    "CV": {
-      "LABEL": "Darbo istorija",
-      "TEXT": "Darbovietės ir datos nurodytos mano CV. Paprašytas jį atsiųsiu.",
-      "LINK": "Paprašyti CV"
-    }
+    "CERTIFICATE": "Peržiūrėti sertifikatą",
+    "LANGUAGES": "Lietuvių kalba gimtoji, angliškai kalbu laisvai"
   },
   "Hire": {
-    "SIDEBAR_LEFT": "Bendradarbiavimas",
-    "TITLE": [
-      [
-        {
-          "text": "Dirbkime "
-        },
-        {
-          "text": "kartu",
-          "type": "accent"
-        }
-      ]
-    ],
+    "TITLE": "Dirbkime kartu",
     "WAYS": [
       {
         "title": "Projektai ir konsultacijos",
-        "text": "Aiškios apimties kūrimo darbas, auditas arba agentų parengimas jūsų komandai."
+        "text": "Aprašykite pasikartojančią užduotį ir pateikite gero rezultato pavyzdį. Sutarsime, ką agentas galės atlikti pats, kada reikės jūsų patvirtinimo ir kaip jį išbandysime su ankstesniais atvejais."
       },
       {
-        "title": "Sutartinis darbas",
-        "text": "Ilgesnis darbas jūsų komandoje nuo sutartos datos."
+        "title": "Darbas jūsų komandoje",
+        "text": "Galiu prisijungti prie jūsų komandos ilgesniam projektui. Parašykite, kokios pagalbos reikia ir kada norėtumėte pradėti."
       },
       {
         "title": "Vyresniojo inžinieriaus ir vadovo pareigos",
-        "text": "Jei pareigos tinkamos, mielai pasikalbėsiu."
+        "text": "Jei ieškote komandos nario, parašykite, ką kuriate ir kokios patirties jums reikia."
       }
     ],
     "OFFERS_LABEL": "Kokių darbų imuosi",
     "OFFERS": [
       {
-        "title": "AI funkcija arba agentas iki veikiančios versijos",
-        "text": "Vienas aiškios apimties darbas. Rezultatą vertiname pagal pavyzdžius, dėl kurių sutariame pradžioje."
+        "title": "AI funkcijos",
+        "text": "Sukuriu ir įdiegiu agentą. Jo darbą įvertiname pagal kartu atrinktus pavyzdžius."
       },
       {
-        "title": "Produktas arba vidaus sistema nuo pradžios iki galo",
-        "text": "Interneto sistemą, mobiliąją programėlę ir serverio dalį sukuria vienas žmogus. Mano sukurtoje sistemoje pastatų projektavimo įmonė nuo 2023 m. tvarko projektus ir mėnesio atlyginimus."
+        "title": "Produktai ir vidaus sistemos",
+        "text": "Galiu sukurti ir išleisti interneto sistemą, mobiliąją programėlę ir joms reikalingą serverio dalį."
       },
       {
-        "title": "Sustyguota AI agentų komanda jūsų projektui",
-        "text": "Agentai projektuoja, kuria, dokumentuoja ir peržiūri darbą. Juos paleidžia kortelės jūsų lentoje, o dirba jie pagal aprašytus standartus. Jūsų programuotojai parašo užduotį, atsako į klausimus ir patvirtina. Viską parengiu „Claude Code“ arba „Codex“ aplinkoje, jūsų kode, ir apmokau komandą."
+        "title": "Programavimo agentai",
+        "text": "Sujungiu agentus su jūsų kodo saugykla ir užduočių lenta, aprašau patikros taisykles ir apmokau programuotojus."
       },
       {
-        "title": "Auditas kaip pirmas žingsnis",
-        "text": "Peržiūriu AI darbo eigą arba agentų parašytą kodą ir pateikiu išvadas pagal svarbą. Vieno kliento sistemai dar nieko nekūręs įvertinau, kur praverstų AI; daugiausia naudos žadėjo įprastos funkcijos."
+        "title": "Auditas",
+        "text": "Patikrinu, kaip naudojate AI, arba peržiūriu agentų parašytą kodą. Pasiūlau, ką taisyti pirmiausia."
       }
     ],
-    "TERMS_LABEL": "Sąlygos",
+    "TERMS_LABEL": "Kaina, teisės į kodą ir priežiūra",
     "TERMS": [
       {
         "title": "Kaina",
-        "text": "Prieš pradėdami sutariame dėl darbų ir kainos. Galimas valandinis įkainis, projekto kaina ar mėnesinis mokestis."
+        "text": "Prieš pradėdami sutariame dėl darbų ir kainos. Galimas valandinis įkainis, projekto kaina ar mėnesinis mokestis. Sąskaitas įmonėms išrašau Lietuvoje."
       },
       {
         "title": "Ryšys",
@@ -280,54 +204,34 @@
         "text": "Jei reikia, po paleidimo prižiūriu sistemą ir rengiu naujas versijas."
       }
     ],
-    "CTA": "Papasakokite apie projektą"
+    "CTA": "Papasakokite apie projektą",
+    "CV": "Atsisiųsti CV anglų kalba (PDF)"
   },
   "Contact": {
-    "SIDEBAR_LEFT": "Kontaktai",
-    "TITLE": [
-      [
-        {
-          "text": "Parašykite"
-        }
-      ]
-    ],
+    "TITLE": "Kontaktai",
     "DESCRIPTION": "Trumpai parašykite, ką norite sukurti ar pataisyti ir kas tuo naudosis.",
     "FORM": {
       "NAME_LABEL": "Vardas",
-      "NAME_PLACEHOLDER": "Jūsų vardas",
       "EMAIL_LABEL": "El. paštas",
-      "EMAIL_PLACEHOLDER": "jusu@pastas.lt",
       "MESSAGE_LABEL": "Žinutė",
       "SUBMIT": "Siųsti žinutę",
       "SUBMIT_LOADING": "Siunčiama...",
-      "SUBMIT_SUCCESS": "Išsiųsta!",
-      "SUBMIT_ERROR": "Bandyti dar kartą",
       "SUCCESS_MESSAGE": "Ačiū! Netrukus susisieksiu.",
       "GENERIC_ERROR": "Nepavyko išsiųsti. Bandykite dar kartą arba parašykite man el. paštu.",
-      "RECAPTCHA_NOT_READY": "reCAPTCHA neįkelta. Prašau atnaujinti puslapį.",
-      "REPLY_TIME": "Paprastai atsakau per 24 val."
+      "RECAPTCHA_NOT_READY": "Nepavyko atlikti patikros. Įkelkite puslapį iš naujo arba parašykite man el. paštu.",
+      "REPLY_TIME": "Paprastai atsakau per 24 val.",
+      "NAME_ERROR": "Įrašykite vardą.",
+      "EMAIL_ERROR": "Įrašykite el. pašto adresą, pvz., vardas@example.com.",
+      "MESSAGE_ERROR": "Parašykite trumpą žinutę."
     },
     "RECAPTCHA": {
       "PROTECTED_BY": "Apsaugota „reCAPTCHA“.",
       "PRIVACY": "Privatumas",
       "TERMS": "Sąlygos"
-    }
-  },
-  "Footer": {
-    "TAGLINE": "Techninis vadovas ir AI inžinierius",
-    "CREDENTIAL_TITLE": "AI inžinerija",
-    "CREDENTIAL_ISSUED": "Išduota 2025 m. birželį",
-    "CREDENTIAL_ID_PREFIX": "ID:",
-    "LINK_GROUP_NAV": "Navigacija",
-    "LINK_GROUP_CONTACT": "Kontaktai",
-    "HOME": "Pradžia"
-  },
-  "ImageSlider": {
-    "IMAGES_COMING_SOON": "Nuotraukos jau netrukus",
-    "EXPAND_IMAGE": "Išdidinti",
-    "CLOSE_ESC": "Uždaryti (Esc)",
-    "GO_TO_SLIDE": "Rodyti {num} skaidrę",
-    "PREVIOUS": "Ankstesnė skaidrė",
-    "NEXT": "Kita skaidrė"
+    },
+    "COPY": "Kopijuoti el. paštą",
+    "COPIED": "Nukopijuota!",
+    "COPY_ERROR": "Pažymėkite adresą ir nukopijuokite.",
+    "LOCAL": "Dabar Klaipėdoje"
   }
 }

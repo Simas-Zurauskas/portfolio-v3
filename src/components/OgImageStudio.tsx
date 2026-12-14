@@ -1,6 +1,9 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import '@fontsource-variable/hanken-grotesk';
+import en from '@/messages/en.json';
+import lt from '@/messages/lt.json';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { toPng } from 'html-to-image';
 import { COUNT_DOMAINS, COUNT_PROJECTS, COUNT_YEARS } from '@/conf';
@@ -11,7 +14,7 @@ import { COUNT_DOMAINS, COUNT_PROJECTS, COUNT_YEARS } from '@/conf';
 const OG_W = 1200;
 const OG_H = 630;
 
-type VariantId = 'hero' | 'work' | 'capabilities' | 'code' | 'certificate';
+type VariantId = 'probe' | 'probe-lt' | 'hero' | 'work' | 'capabilities' | 'code' | 'certificate';
 
 type VariantSpec = {
   id: VariantId;
@@ -20,6 +23,8 @@ type VariantSpec = {
 };
 
 const VARIANTS: VariantSpec[] = [
+  { id: 'probe', label: 'English', subtitle: 'og.png' },
+  { id: 'probe-lt', label: 'Lithuanian', subtitle: 'og-lt.png' },
   { id: 'hero', label: 'Simple Intro', subtitle: 'Name + what I do' },
   { id: 'work', label: 'Track Record', subtitle: 'Results speak' },
   { id: 'capabilities', label: 'What I Build', subtitle: 'Core services' },
@@ -33,7 +38,8 @@ const Overlay = styled.div`
   background: #030712;
   z-index: 9999;
   overflow: auto;
-  padding: 28px;
+  padding: clamp(12px, 3vw, 28px);
+  font-family: 'Hanken Grotesk Variable', sans-serif;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -53,35 +59,42 @@ const Controls = styled.div`
   align-items: center;
 `;
 
-const Label = styled.span`
-  font-size: 12px;
+const Label = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 `;
 
 const Select = styled.select`
-  padding: 10px 12px;
+  padding: 8px;
+  min-height: 44px;
   background: #0f172a;
   color: #f1f5f9;
   border: 1px solid #1e293b;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 16px;
 `;
 
 const Button = styled.button<{ $secondary?: boolean }>`
   padding: 10px 14px;
+  min-height: 44px;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
-  border: 1px solid ${({ $secondary }) => ($secondary ? '#1e293b' : '#ff6b35')};
-  background: ${({ $secondary }) => ($secondary ? 'transparent' : '#ff6b35')};
+  border: 1px solid ${({ $secondary }) => ($secondary ? '#1e293b' : '#45d5b5')};
+  background: ${({ $secondary }) => ($secondary ? 'transparent' : '#45d5b5')};
   color: ${({ $secondary }) => ($secondary ? '#f1f5f9' : '#030712')};
-  transition: all 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
-    background: ${({ $secondary }) => ($secondary ? '#0b1220' : '#ff8a5c')};
-    border-color: ${({ $secondary }) => ($secondary ? '#334155' : '#ff8a5c')};
+    background: ${({ $secondary }) => ($secondary ? '#0b1220' : '#6fe5cc')};
+    border-color: ${({ $secondary }) => ($secondary ? '#334155' : '#6fe5cc')};
   }
 
   &:disabled {
@@ -95,20 +108,22 @@ const Grid = styled.div`
   flex-direction: column;
   gap: 20px;
   width: 100%;
-  max-width: 900px;
+  max-width: 632px;
 `;
 
 const Card = styled.button<{ $active: boolean }>`
-  border: 1px solid ${({ $active }) => ($active ? '#ff6b35' : '#1e293b')};
+  border: 1px solid ${({ $active }) => ($active ? '#45d5b5' : '#1e293b')};
   background: rgba(15, 23, 42, 0.35);
   border-radius: 14px;
   padding: 14px;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
-    border-color: ${({ $active }) => ($active ? '#ff6b35' : '#334155')};
+    border-color: ${({ $active }) => ($active ? '#45d5b5' : '#334155')};
     background: rgba(15, 23, 42, 0.5);
   }
 `;
@@ -133,6 +148,8 @@ const CardSub = styled.div`
 `;
 
 const PreviewWrap = styled.div`
+  position: relative;
+  aspect-ratio: ${OG_W} / ${OG_H};
   width: 100%;
   max-width: 600px;
   border-radius: 10px;
@@ -142,10 +159,12 @@ const PreviewWrap = styled.div`
 `;
 
 const PreviewScaled = styled.div`
+  position: absolute;
+  inset: 0;
   width: ${OG_W}px;
   height: ${OG_H}px;
   transform-origin: top left;
-  transform: scale(0.5);
+  transform: scale(var(--preview-scale, 0.5));
 `;
 
 // Shared OG frame styles
@@ -288,7 +307,72 @@ const Url = styled.div`
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 `;
 
+const ShareCard = styled.div`
+  position: relative;
+  box-sizing: border-box;
+  width: ${OG_W}px;
+  height: ${OG_H}px;
+  padding: 60px 64px;
+  background: white url('/images/probe.webp') right 26px center / 532px 532px no-repeat;
+  color: #151619;
+  font:
+    500 30px/1.2 'Hanken Grotesk Variable',
+    sans-serif;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  strong {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 40px;
+    letter-spacing: -0.03em;
+  }
+
+  strong i {
+    width: 54px;
+    height: 54px;
+    background: url('/icon0.svg') center / contain no-repeat;
+  }
+
+  span {
+    display: block;
+    white-space: pre;
+    font-size: 81px;
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+  }
+
+  small {
+    color: #52555d;
+    font-size: 27px;
+  }
+`;
+
+function PortfolioCard({ lithuanian }: { lithuanian: boolean }) {
+  const { Nav, Hero } = lithuanian ? lt : en;
+  return (
+    <ShareCard lang={lithuanian ? 'lt' : 'en'}>
+      <strong>
+        <i aria-hidden="true" />
+        Simas Žurauskas
+      </strong>
+      <div>
+        <div style={{ marginBottom: 24 }}>{Nav.ROLE}</div>
+        <span>{Hero.TITLE.join('\n')}</span>
+      </div>
+      <small>simaszurauskas.com</small>
+    </ShareCard>
+  );
+}
+
 function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
+  if (id === 'probe' || id === 'probe-lt') return <PortfolioCard lithuanian={id === 'probe-lt'} />;
+
   return (
     <OgFrame $w={w} $h={h}>
       <Spotlight />
@@ -357,8 +441,8 @@ function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
             </H1>
             <div style={{ height: 22 }} />
             <H2 style={{ maxWidth: 900 }}>
-              I build products on language models, and set up the agents that write software and the reviews that
-              check them.
+              I build products on language models, and set up the agents that write software and the reviews that check
+              them.
             </H2>
 
             <div style={{ height: 32 }} />
@@ -550,7 +634,7 @@ function shuffle<T>(arr: T[], rng: () => number) {
 }
 
 export const OgImageStudio = () => {
-  const [selected, setSelected] = useState<VariantId>('hero');
+  const [selected, setSelected] = useState<VariantId>('probe');
   const [downloading, setDownloading] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [exportPreset, setExportPreset] = useState<'og' | 'retina'>('og');
@@ -559,8 +643,13 @@ export const OgImageStudio = () => {
   const outW = OG_W * pixelRatio;
   const outH = OG_H * pixelRatio;
 
-  const ordered = useMemo(() => shuffle(VARIANTS, mulberry32(shuffleSeed)), [shuffleSeed]);
+  const ordered = useMemo(
+    () => (shuffleSeed === 1 ? VARIANTS : shuffle(VARIANTS, mulberry32(shuffleSeed))),
+    [shuffleSeed],
+  );
   const refs = useRef<Record<VariantId, HTMLDivElement | null>>({
+    probe: null,
+    'probe-lt': null,
     hero: null,
     work: null,
     capabilities: null,
@@ -568,10 +657,29 @@ export const OgImageStudio = () => {
     certificate: null,
   });
 
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const container = grid.current;
+    const preview = container?.querySelector('[data-preview]');
+    if (!container || !preview) return;
+    const observer = new ResizeObserver(([entry]) => {
+      container.style.setProperty('--preview-scale', String(entry.contentRect.width / OG_W));
+    });
+    observer.observe(preview);
+    return () => observer.disconnect();
+  }, []);
+
   const downloadOne = async (id: VariantId) => {
     const node = refs.current[id];
     if (!node) return;
-    const file = `og-${id}-${outW}x${outH}.png`;
+    const file =
+      pixelRatio === 1 && (id === 'probe' || id === 'probe-lt')
+        ? id === 'probe'
+          ? 'og.png'
+          : 'og-lt.png'
+        : `og-${id}-${outW}x${outH}.png`;
+
+    await document.fonts.ready;
 
     const dataUrl = await toPng(node, {
       width: OG_W,
@@ -604,23 +712,24 @@ export const OgImageStudio = () => {
   return (
     <Overlay>
       <Controls>
-        <Label>OG recommended:</Label>
-        <Label style={{ color: '#f1f5f9' }}>1200×630</Label>
-
-        <Label style={{ marginLeft: 8 }}>Export:</Label>
-        <Select value={exportPreset} onChange={(e) => setExportPreset(e.target.value as 'og' | 'retina')}>
-          <option value="og">1200×630</option>
-          <option value="retina">Retina (2×)</option>
-        </Select>
-
-        <Label style={{ marginLeft: 8 }}>Selected:</Label>
-        <Select value={selected} onChange={(e) => setSelected(e.target.value as VariantId)}>
-          {VARIANTS.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.label}
-            </option>
-          ))}
-        </Select>
+        <h1 style={{ fontSize: 18, margin: 0, color: '#f1f5f9' }}>Link previews</h1>
+        <Label>
+          Size
+          <Select value={exportPreset} onChange={(e) => setExportPreset(e.target.value as 'og' | 'retina')}>
+            <option value="og">1200×630</option>
+            <option value="retina">Retina (2×)</option>
+          </Select>
+        </Label>
+        <Label>
+          Preview
+          <Select value={selected} onChange={(e) => setSelected(e.target.value as VariantId)}>
+            {VARIANTS.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.label}
+              </option>
+            ))}
+          </Select>
+        </Label>
 
         <Button $secondary type="button" onClick={() => setShuffleSeed((s) => s + 1)} disabled={downloading}>
           Shuffle
@@ -631,11 +740,11 @@ export const OgImageStudio = () => {
         </Button>
 
         <Button type="button" onClick={downloadAll} disabled={downloading}>
-          Download all (5)
+          Download all ({VARIANTS.length})
         </Button>
       </Controls>
 
-      <Grid>
+      <Grid ref={grid}>
         {ordered.map((v) => (
           <Card key={v.id} $active={selected === v.id} type="button" onClick={() => setSelected(v.id)}>
             <CardTop>
@@ -645,13 +754,11 @@ export const OgImageStudio = () => {
               </div>
               <CardSub>{selected === v.id ? 'Selected' : 'Click'}</CardSub>
             </CardTop>
-            <PreviewWrap>
+            <PreviewWrap data-preview>
               {/* Scale down for preview, render at native OG size for accurate typography */}
-              <div style={{ width: '100%', aspectRatio: `${OG_W}/${OG_H}` }}>
-                <PreviewScaled style={{ transform: `scale(${Math.min(1, 520 / OG_W)})` }}>
-                  <OgVariant id={v.id} w={OG_W} h={OG_H} />
-                </PreviewScaled>
-              </div>
+              <PreviewScaled>
+                <OgVariant id={v.id} w={OG_W} h={OG_H} />
+              </PreviewScaled>
             </PreviewWrap>
           </Card>
         ))}

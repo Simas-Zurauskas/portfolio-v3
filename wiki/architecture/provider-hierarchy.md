@@ -11,7 +11,7 @@ RootLayout (server)                         [src/app/layout.tsx]
    │
    └─ NextThemeProvider                     next-themes
    │    attribute="data-theme"
-   │    themes=['light', 'dark', 'system']
+   │    themes=['light', 'dark']
    │    enableSystem, defaultTheme="system"
    │    disableTransitionOnChange
    │
@@ -27,10 +27,10 @@ RootLayout (server)                         [src/app/layout.tsx]
    │
    └─ NextIntlClientProvider                [src/app/[locale]/layout.tsx]
         locale={locale}
-        messages={messages}
+        messages={Nav, Contact and gallery labels}
 ```
 
-`Registry.tsx` is the single `'use client'` directive in the layout chain. Everything above it (RootLayout) is a server component. Everything inside it runs on the client.
+`Registry.tsx` is the single `'use client'` directive in the layout chain. Everything above it (RootLayout) is a server component. Server components pass through the registry as children. The interactive parts hydrate in the browser.
 
 `NextIntlClientProvider` is technically rendered in `LocaleLayout` (a server component), but because it is passed as `children` through the client boundary, it participates in the client tree.
 

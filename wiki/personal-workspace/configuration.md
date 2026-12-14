@@ -116,7 +116,7 @@ For details on how these variables are consumed, see [Contact Form](contact-form
 
 **File:** `src/app/layout.tsx`
 
-Vercel Web Analytics (`@vercel/analytics`) is mounted in the root layout via the `<Analytics />` component imported from `@vercel/analytics/next`, rendered inside `<body>` after `<Registry>`.
+The root layout includes `<Analytics />` when the build environment defines `VERCEL`.
 
 It is cookieless — visitors are identified by a short-lived request hash discarded after 24 hours, and only aggregated data is stored. Web Analytics must be enabled per-project in the Vercel dashboard (Project → Analytics → Enable); data collection begins on the next deployment after enabling. Beacons go to `/_vercel/insights/*`, which the `src/middleware.ts` matcher already excludes.
 
@@ -128,8 +128,8 @@ It is cookieless — visitors are identified by a short-lived request hash disca
 
 | Property | Value |
 |---|---|
-| `name` | `MyWebSite` |
-| `short_name` | `MySite` |
+| `name` | `Simas Žurauskas — Tech Lead & AI Engineer` |
+| `short_name` | `Simas Ž` |
 | `display` | `standalone` |
 | `theme_color` | `#ffffff` |
 | `background_color` | `#ffffff` |
@@ -168,7 +168,8 @@ The project is deployed on **Vercel**.
 | `node-mailjet` | ^6.0.11 | Server-side Mailjet SDK for sending transactional emails. |
 | `react-google-recaptcha-v3` | ^1.11.0 | Client-side reCAPTCHA v3 integration (invisible challenge). |
 | `react-to-print` | ^3.2.0 | Trigger browser print dialogs for specific components (CV export). |
-| `keen-slider` | ^6.8.6 | Lightweight, touch-friendly slider/carousel. |
+| `three` | 0.180.0 | Homepage sculpture |
+| `@fontsource-variable/hanken-grotesk` | ^5.3.1 | Homepage font |
 | `lucide-react` | ^0.562.0 | Icon library (tree-shakeable SVG icons). |
 | `html-to-image` | ^1.11.13 | Converts DOM nodes to PNG/JPEG/SVG for image export. |
 | `@fontsource/crimson-text` | ^5.2.7 | Self-hosted Crimson Text serif font. |

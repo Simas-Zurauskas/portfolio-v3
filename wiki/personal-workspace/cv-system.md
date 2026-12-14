@@ -40,7 +40,7 @@ CVPageClient.tsx (Client Component, 'use client')
 ## CV Variants
 
 ```ts
-type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';
+type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general' | 'public';
 ```
 
 | Variant   | Emphasis                                                       |
@@ -49,8 +49,9 @@ type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general';
 | Freelance | AI features and internal tools for small teams, owner collaboration |
 | Full-time | Leadership, policy, agent pipeline, audit, long tenure on one platform |
 | Contract  | Long-term ownership, bank and insurer workflows                 |
+| Public    | Senior and lead roles, with employer names and the phone number omitted |
 
-Every variant has the same `header.title`, "Tech Lead & AI Engineer", which matches the current role. Variants differ in the summary and in which bullets each role shows. Every summary ends with the same sentence on language range (`rangeLine`). Contact, skills, education, languages, the three owned products (Strive, Kas Pirmas and Repperoni) and the agent systems are shared.
+Every variant has the same `header.title`, "Tech Lead & AI Engineer", which matches the current role. Variants differ in the summary and in which bullets each role shows. The four private variants share contact details and end their summaries with `rangeLine`. The public variant has its own contact list and includes only public agent tools.
 
 ---
 
@@ -84,6 +85,8 @@ Content rules, also stated at the top of the file:
 
 ## PDF Export
 
+Both homepage languages link to `public/Simas-Zurauskas-CV.pdf`. To refresh this file, open `/cv` in development, choose **Public** and select **Print / Save PDF**. Check the exported text and links for personal phone numbers, employer names and private project names before replacing the file. Keep the four private exports outside `public`.
+
 Export uses `useReactToPrint`. The page box is set in `pageStyle`; all other print rules live in `styles.ts` under `@media print`.
 
 - **Page size**: A4, margins from `PRINT_MARGIN` (`13mm 14mm`) in `styles.ts`.
@@ -92,4 +95,4 @@ Export uses `useReactToPrint`. The page box is set in `pageStyle`; all other pri
 - **Fonts**: Inter 400/500/600/700 via `@fontsource/inter`.
 - The browser's print dialog doubles as "Save as PDF". Turn off the browser's own headers and footers there.
 
-After editing copy, check all four variants still come out at two pages. Section headings use `letter-spacing: 0.04em`; wider spacing made PDF text extraction split them into single letters.
+After editing copy, check all five variants still come out at two pages. Section headings use `letter-spacing: 0.04em`; wider spacing made PDF text extraction split them into single letters.

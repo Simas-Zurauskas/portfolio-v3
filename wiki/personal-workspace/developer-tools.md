@@ -1,6 +1,12 @@
 # Developer Tools
 
-Development-only utilities for generating visual assets. Both tools share a common pattern: gated behind `notFound()` in production, use `html-to-image` for PNG export, and implement deterministic shuffle for layout randomisation.
+Run `yarn icons` to rebuild the site icons. Run `yarn dev` and open [the link preview studio](http://localhost:3000/og) to export the English and Lithuanian share images. The studio returns a 404 in production.
+
+## Site icons
+
+Edit the five pins and the colour bands in `design-src/icons.mjs`, then run `yarn icons`. Next.js links the SVG, 96 px PNG, multi-size ICO and 180 px Apple touch icon from `src/app`. The generator also writes regular and maskable PNGs at 192 and 512 px to `public`. The maskable versions leave more room around the mark so a circular crop keeps all five pins.
+
+Check the favicon at 16 px on light and dark tabs. If the mark changes, export both share images again.
 
 **Related**: [CV System](cv-system.md) | [Configuration](configuration.md)
 
@@ -60,10 +66,14 @@ The seed is stored in state and incremented via a "Shuffle" button, producing a 
 
 ### Variants
 
-Five OG image variants are available:
+The studio opens with the two current portfolio cards. Select a language, keep the 1200 × 630 size and choose **Download selected**. Save both files in `public`. Each card uses the role and headline from the matching file in `src/messages`, the SVG favicon and the sculpture poster. Repeat the export when any of these change.
+
+The locale layout sets the Open Graph and Twitter image URLs and alt text. Check the metadata on `/` and `/lt` after replacing the files.
 
 | ID            | Label          | Content                          |
 | ------------- | -------------- | -------------------------------- |
+| `probe`       | English        | `public/og.png`                  |
+| `probe-lt`    | Lithuanian     | `public/og-lt.png`               |
 | `hero`        | Simple Intro   | Name + role + key metrics        |
 | `work`        | Track Record   | Project count + industry chips   |
 | `capabilities`| What I Build   | Service areas + tech chips       |
@@ -81,13 +91,7 @@ const pixelRatio = exportPreset === 'og' ? 1 : 2;
 
 ### Design Language
 
-All variants share a consistent visual system:
-- **Dark background** (`#030712`)
-- **Noise texture** -- SVG fractalNoise filter at 4% opacity
-- **Grid lines** -- 64px grid, 18% opacity
-- **Spotlight gradient** -- radial orange glow (`rgba(255, 107, 53, 0.18)`) positioned top-left with 55px blur
-- **Accent pills** -- monospace labels with an orange dot indicator
-- **Footer bar** -- metrics (years, projects, clients) on the left, URL on the right, separated by a border-top
+The two portfolio cards use Hanken Grotesk on white. The five earlier studies retain their dark backgrounds and orange accents.
 
 ### Export
 
@@ -105,7 +109,7 @@ const downloadOne = async (id: VariantId) => {
 ```
 
 - **Single download**: exports the currently selected variant
-- **Download all**: processes all 5 variants sequentially with a 200ms delay between each to avoid memory spikes
+- **Download all**: processes all seven variants sequentially with a 200ms delay between each to avoid memory spikes
 - **Hidden export targets**: rendered in a `div` positioned at `left: -99999` so they exist in the DOM at native resolution without being visible
 
 ### Controls
@@ -121,7 +125,7 @@ const downloadOne = async (id: VariantId) => {
 
 **Component**: `src/components/FaviconPreview.tsx`
 
-> **Note**: This component is defined and exported but **not currently mounted in any page route**. It may be intended for future integration or manual dev use.
+> This unmounted component contains earlier favicon studies. The site uses the [generated icons](#site-icons).
 
 ### Icon Variants
 

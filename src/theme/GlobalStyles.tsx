@@ -64,6 +64,24 @@ export const GlobalStyles = createGlobalStyle`
     overflow-x: clip; /* Use clip instead of hidden - allows sticky to work */
   }
 
+  html:has(#top .sculpture) {
+    --paper: #fff;
+    background: var(--paper);
+  }
+  html[data-theme='dark']:has(#top .sculpture) {
+    --paper: #101114;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]):has(#top .sculpture) {
+      --paper: #101114;
+      color-scheme: dark;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     color: var(--foreground);
     background: var(--background);

@@ -1,6 +1,6 @@
 # Design System
 
-This document describes the visual foundation of the portfolio-v3 project: colors, theming, typography, layout grid, responsive breakpoints, global styles, and the Button component API.
+The [homepage guide](../../DESIGN.md) covers both palettes, the live sculpture, Hanken Grotesk and responsive layout in `HomeScreen/Page.tsx`. The shared theme and button below serve components outside that layout.
 
 ---
 
@@ -155,7 +155,7 @@ Dark mode is driven by CSS custom properties, toggled via the `data-theme` attri
 
 1. `next-themes` is configured with `attribute="data-theme"` in the provider hierarchy.
 2. `GlobalStyles` sets light-mode values on `:root` and overrides them inside `[data-theme="dark"], .dark`.
-3. Because all component styles reference `var(--*)`, the entire UI re-themes instantly when the attribute changes -- no React re-render needed for CSS-driven values.
+3. The homepage uses its own palette in `HomeScreen/Page.tsx`. The picker in `Nav.tsx` defaults to System and saves the choice across visits and languages. System tracks changes to the device setting. Light and Dark stay fixed until the visitor chooses another option.
 
 ```css
 /* Simplified from GlobalStyles */
@@ -212,42 +212,14 @@ theme.scheme   // 'light' | 'dark' | 'system'
 
 ---
 
-## 4. Responsive Breakpoints
+## 4. Homepage breakpoints
 
-The project uses seven breakpoints, applied directly as `@media (max-width: Xpx)` rules in styled-components. There is no breakpoint abstraction object -- values are written inline.
-
-| Breakpoint | Width | Primary purpose |
-|---|---|---|
-| `1200px` | Large desktop | Grid column count reductions (e.g. project cards 5 -> 4 columns) |
-| `1024px` | Tablet landscape | Sidebar gutters shrink 80px -> 60px; Hero internal layout collapses to single column |
-| `768px` | Tablet portrait | Sidebar gutters, rails and side labels hidden, content padding 24px at the sides; section `min-height` switches to `100svh`; sidebar text font shrinks |
-| `600px` | Large phone | Service items, process steps, project cards, and footer reflow to stacked layouts |
-| `480px` | Phone | Main content padding becomes `72px 20px 60px`; Button `sm` increases to 44px min-height for touch targets |
-| `400px` | Small phone | Nav subtitle hidden |
-| `360px` | Extra-small phone | Hero mobile metrics grid collapses from 4 to 2 columns |
-
-### Example
-
-```ts
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  @media (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
-  }
-`;
-```
-
----
+| Width | Layout |
+| --- | --- |
+| Above 1050px | Three columns for the short project summaries |
+| Up to 1050px | Two columns for the summaries |
+| Up to 900px | Mobile menu, stacked hero and one film per row |
+| Up to 680px | Portrait above the biography and one summary per row |
 
 ## 5. Grid System
 
@@ -276,28 +248,9 @@ Sidebar gutters contain a sticky, vertically-rotated label (`writing-mode: verti
 
 The `$alternate` prop swaps the background from `theme.colors.background` to `theme.colors.surface` and changes corner/index styling for visual rhythm.
 
-### Hero Grid
-
-**File:** `src/screens/HomeScreen/sections/Hero/Hero.tsx`
-
-The Hero uses a two-column grid (content + right sidebar only):
-
-```css
-grid-template-columns: minmax(0, 1fr) 80px;
-```
-
-| Breakpoint | Columns |
-|---|---|
-| Desktop (> 1024px) | `minmax(0, 1fr) 80px` |
-| Tablet (1024px) | `minmax(0, 1fr) 60px` |
-| Tablet portrait (768px) | `minmax(0, 1fr) 40px` |
-| Phone (480px) | `1fr` (sidebar removed) |
-
----
-
 ## 6. Typography
 
-### Primary Fonts (site-wide)
+### Default fonts
 
 Loaded in `src/app/layout.tsx` via `next/font/google`:
 
@@ -329,7 +282,7 @@ body {
 
 | Variable | Font | Usage |
 |---|---|---|
-| `--font-geist-sans` | Geist Sans | All body text, headings, UI elements |
+| `--font-geist-sans` | Geist Sans | Default body font outside the homepage |
 | `--font-geist-mono` | Geist Mono | Code snippets, monospace elements |
 
 ### CV Page Font
@@ -445,7 +398,7 @@ border: 2px solid ${({ theme }) => theme.colors.border};
 
 ### Shared Easing
 
-All button transitions use the cubic-bezier easing `[0.16, 1, 0.3, 1]` -- an ease-out curve with a strong deceleration that matches the animation easing used throughout the project (see [Animation System](animations.md)):
+All button transitions use the cubic-bezier easing `[0.16, 1, 0.3, 1]` -- an ease-out curve with a strong deceleration for the shared button:
 
 ```css
 transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -465,4 +418,4 @@ Disabled buttons receive `opacity: 0.6`, `cursor: not-allowed`, and all hover tr
 
 - [Provider Hierarchy](../architecture/provider-hierarchy.md) -- how `ThemeProvider`, `next-themes`, and `GlobalStyles` are wired together
 - [Sections & Components](sections-and-components.md) -- component catalog with section-level layout details
-- [Animation System](animations.md) -- shared easing curves, Framer Motion variants, and intersection-triggered animations
+- [Animation System](animations.md) -- sculpture and project playback

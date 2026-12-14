@@ -2,7 +2,7 @@
 
 ## What is Personal Workspace?
 
-Personal Workspace is the bilingual (English / Lithuanian) portfolio website for Simas Zurauskas, a tech lead and AI engineer. Built with Next.js 15 App Router and React 19, the home page has a first screen and five sections: Selected work, Agent engineering, Experience, Work with me and Contact. It also includes developer-only tooling such as a multi-variant CV page with PDF export and an OG Image Studio. The site is deployed on Vercel and uses Turbopack for both development and production builds.
+Personal Workspace is the bilingual (English / Lithuanian) portfolio website for Simas Žurauskas, a tech lead and AI engineer. The [homepage](../DESIGN.md) introduces his work with AI agents, shows product films and shorter project summaries, and explains how he handles cybersecurity. It covers his background and terms. It also includes developer-only tooling such as a multi-variant CV page with PDF export and an OG Image Studio. The site is deployed on Vercel and uses Turbopack for both development and production builds.
 
 ## Tech Stack
 
@@ -18,7 +18,8 @@ Personal Workspace is the bilingual (English / Lithuanian) portfolio website for
 | node-mailjet | 6.0.11 | Transactional email via Mailjet API |
 | react-google-recaptcha-v3 | 1.11.0 | Spam protection for contact form |
 | react-to-print | 3.2.0 | PDF export for CV page |
-| keen-slider | 6.8.6 | Touch-friendly carousel/slider |
+| Three.js | 0.180.0 | Interactive homepage sculpture |
+| Hanken Grotesk | 5.3.1 | Variable font for the homepage |
 | lucide-react | 0.562.0 | Icon library |
 | html-to-image | 1.11.13 | DOM-to-image capture for OG tooling |
 | Vercel | — | Hosting and deployment |
@@ -35,11 +36,11 @@ src/
 │   ├── og/         # OG Image Studio
 │   └── layout.tsx  # Root layout
 ├── screens/        # Page-level screen components
-│   └── HomeScreen/ # Main page: first screen and 5 sections
+│   └── HomeScreen/ # Main page: first screen and 6 sections
 │       └── sections/
 │           ├── Hero/
 │           ├── WorkSection/
-│           ├── AgentsSection/
+│           ├── SecuritySection/
 │           ├── ExperienceSection/
 │           ├── HireSection/
 │           └── ContactSection/
@@ -61,7 +62,7 @@ src/
 ├── types/          # Shared TypeScript types
 ├── conf.ts         # App configuration
 ├── i18n.ts         # Internationalization setup
-└── middleware.ts   # Next.js middleware (locale detection)
+└── middleware.ts   # Next.js middleware (locale routing)
 ```
 
 ## Documentation
@@ -73,8 +74,8 @@ src/
 | [Provider Hierarchy](architecture/provider-hierarchy.md) | 5-layer provider nesting, SSR/CSR behavior |
 | [Design System](personal-workspace/design-system.md) | 3-layer color system, responsive grid, typography |
 | [Internationalization](personal-workspace/internationalization.md) | Bilingual support with next-intl |
-| [Animation System](personal-workspace/animations.md) | Framer Motion patterns and performance |
-| [Sections & Components](personal-workspace/sections-and-components.md) | Page composition, SectionWrapper, Nav |
+| [Animation System](personal-workspace/animations.md) | WebGL, video and poster fallbacks |
+| [Sections & Components](personal-workspace/sections-and-components.md) | Page composition, project galleries and content |
 | [Contact Form](personal-workspace/contact-form.md) | reCAPTCHA + Mailjet email flow |
 | [CV System](personal-workspace/cv-system.md) | Dev-only CV with 4 variants and PDF export |
 | [Developer Tools](personal-workspace/developer-tools.md) | OG Image Studio, Favicon Preview |

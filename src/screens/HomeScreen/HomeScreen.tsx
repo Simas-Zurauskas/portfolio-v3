@@ -1,28 +1,38 @@
-'use client';
+import '@fontsource-variable/hanken-grotesk';
+import { Nav } from '@/components/Nav';
+import { Footer } from '@/components/Footer';
+import { portfolioMessages } from '@/messages';
+import type { Locale } from '@/types';
+import {
+  Hero,
+  WorkSection,
+  SecuritySection,
+  ExperienceSection,
+  HireSection,
+  ContactSection,
+} from './sections';
+import { Page } from './Page';
 
-import React from 'react';
-import styled from 'styled-components';
-import { Nav, Footer } from '@/components';
-import { WorkSection, AgentsSection, ExperienceSection, HireSection, ContactSection } from './sections';
-import { Hero1 } from './sections/Hero/variants/Hero1';
-
-const Main = styled.main`
-  min-height: 100vh;
-`;
-
-const HomeScreen: React.FC = () => {
+export default async function HomeScreen({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  const copy = await portfolioMessages(locale);
   return (
-    <Main>
-      <Nav />
-      <Hero1 />
-      <WorkSection />
-      <AgentsSection />
-      <ExperienceSection />
-      <HireSection />
-      <ContactSection />
-      <Footer />
-    </Main>
+    <Page id="top" lang={locale}>
+      <div className="site">
+        <a className="skip" href="#main">
+          {copy.Nav.SKIP}
+        </a>
+        <Nav />
+        <main id="main">
+          <Hero hero={copy.Hero} nav={copy.Nav} />
+          <WorkSection copy={copy.Work} />
+          <SecuritySection copy={copy.Security} />
+          <ExperienceSection copy={copy.Experience} />
+          <HireSection copy={copy.Hire} />
+          <ContactSection />
+        </main>
+        <Footer nav={copy.Nav} />
+      </div>
+    </Page>
   );
-};
-
-export default HomeScreen;
+}

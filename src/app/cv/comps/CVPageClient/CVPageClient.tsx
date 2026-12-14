@@ -74,7 +74,7 @@ export const CVPageClient: React.FC = () => {
 
   const handlePrint = useReactToPrint({
     contentRef: cvRef,
-    documentTitle: 'Simas_Zurauskas_CV',
+    documentTitle: activeVariant === 'public' ? 'Simas-Zurauskas-CV' : 'Simas_Zurauskas_CV',
     // Layout rules for print live in styles.ts (@media print). Only the page box is set here.
     pageStyle: `
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');

@@ -1,271 +1,195 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Tech Lead & AI Engineer",
-    "DESCRIPTION": "Simas Žurauskas builds AI products and sets up orchestrated teams of AI agents that build software to written standards. Tech lead and AI engineer, available for consulting and contract work."
+    "DESCRIPTION": "Simas Žurauskas builds AI agents for business workflows, web and mobile products, and tools for engineering teams. Available for consulting and contract work."
   },
   "Nav": {
     "WORK": "Work",
-    "AGENTS": "Agents",
+    "SECURITY": "Security",
     "EXPERIENCE": "Background",
     "HIRE": "Work with me",
     "CONTACT": "Contact",
-    "EMAIL_ME": "Contact me",
-    "ROLE": "Tech lead & AI engineer"
-  },
-  "Common": {
-    "COPY_EMAIL": "Copy email",
-    "COPIED": "Copied!",
-    "OPEN_MENU": "Open menu",
-    "CLOSE_MENU": "Close menu",
-    "THEME_LIGHT": "Light mode",
-    "THEME_DARK": "Dark mode",
-    "THEME_SYSTEM": "System theme",
-    "SWITCH_TO_EN": "Switch to English",
-    "SWITCH_TO_LT": "Switch to Lithuanian"
+    "EMAIL_ME": "Email me",
+    "ROLE": "Tech lead and AI engineer",
+    "MENU": "Menu",
+    "THEME": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "CLOSE": "Close",
+    "MAIN": "Main navigation",
+    "TOP": "Back to top",
+    "SKIP": "Skip to content"
   },
   "Hero": {
-    "TITLE_LINE1": "AI products",
-    "TITLE_ACCENT": "& agent ",
-    "TITLE_SKETCH": "systems",
-    "DESCRIPTION": "Applied AI for product teams and founders. I build products on language models, and set up orchestrated teams of AI agents, with the reviews that check their work. I am the main engineer on a cyber-risk platform and have also built for a bank and several insurance companies.",
-    "AVAILABILITY": "Based in Klaipėda, Lithuania. Available to UK, EU and US teams for consulting and contract work.",
-    "CTA_PRIMARY": "Discuss your project",
-    "CTA_SECONDARY": "See my work",
-    "PRODUCTS_LABEL": "My live products",
-    "PRODUCTS": {
-      "ON_GOOGLE_PLAY": "On Google Play",
-      "LIVE_ON_WEB": "Live on the web"
-    }
+    "TITLE": [
+      "I build AI agents",
+      "for your business."
+    ],
+    "PROOF": "I connect agents to your software and test them on tasks your team has already handled.",
+    "INTRO": "An agent can compare an order with a quote, flag differences and draft a reply. Your team decides what to send.",
+    "REACH": "Based in Klaipėda, Lithuania. Available for remote consulting and contracts with UK, EU and US teams.",
+    "JUMP": "See what I’ve built",
+    "SKILLS": "Agent skills on GitHub",
+    "LINKS": "Public work and profile",
+    "ROTATE": "3D sculpture. Drag or use arrow keys to rotate. Home resets the view."
   },
   "Work": {
-    "SIDEBAR_LEFT": "Work",
-    "TITLE": [
-      [
-        {
-          "text": "Selected "
-        },
-        {
-          "text": "work",
-          "type": "accent"
-        }
-      ]
-    ],
-    "INTRO": "An app built by AI agents, an AI product, a product I shipped alone in ten weeks, a tool one firm runs its projects and pay on, and the client platform I have worked on longest.",
+    "TITLE": "Selected work",
     "PROJECTS": {
-      "repperoni": {
-        "INDUSTRY": "Built by AI agents",
-        "DESCRIPTION": "Two of us built Repperoni by directing AI agents. The agents took tasks from a Notion board and wrote the code, design and documentation, and a separate agent reviewed the code. We decided what to build and tested it on our phones. The app is a private scoreboard for friend groups: count push-ups, pages read or cold showers, and every log appears live for the group.",
-        "HIGHLIGHTS": [
-          "Code, design and docs by AI agents",
-          "Agents take tasks from a Notion board",
-          "Code review by a separate agent"
-        ]
-      },
-      "kas-pirmas": {
-        "INDUSTRY": "Ten weeks to launch",
-        "DESCRIPTION": "I built Kas Pirmas alone and shipped it to Google Play in ten weeks. It is an app for the Lithuanian driving theory exam: a Python pipeline prepares the content and a rules engine checks answers. Learners practise offline, without an account, and see the traffic rule behind each answer.",
-        "HIGHLIGHTS": [
-          "Solo launch in ten weeks",
-          "4,000+ questions",
-          "Python content pipeline and a rules engine"
-        ]
-      },
       "strive": {
-        "INDUSTRY": "AI product",
-        "DESCRIPTION": "I built and run Strive, a learning product on LangGraph agents. Learners upload their notes or describe a goal and get a course with quizzes and a tutor. I meter provider cost per generation: when a model upgrade raised token costs by about a third, I kept the price learners paid the same.",
-        "HIGHLIGHTS": [
-          "LangGraph course generation",
-          "Quizzes and a tutor for each lesson",
-          "Cost tracked per generation"
-        ]
+        "title": "Strive",
+        "category": "AI course builder",
+        "text": "Learners upload their notes or describe a goal. AI agents turn that material into lessons and quizzes, and a tutor answers questions along the way.",
+        "detail": "I built and run Strive, tracking the cost of each course. When I switched to a model that cost about a third more per token, I absorbed the difference and kept prices steady for learners."
       },
-      "internal-tool": {
-        "TITLE": "Internal tool for a building-design firm",
-        "INDUSTRY": "Custom business tool",
-        "DESCRIPTION": "A building-design firm runs its projects and monthly pay on this tool. I have built and run it alone since 2023. Project leads report progress, outside engineers get their own view and the owner approves; the system then turns approved progress into piece-rate pay and bonuses. In 2026 I audited where AI fits in it, and most of the value turned out to be plain software.",
-        "HIGHLIGHTS": [
-          "Each role sees only its own work, enforced on the server",
-          "A month’s pay closes once, even if the button is pressed twice",
-          "AI audit before anything is built"
-        ]
+      "rep": {
+        "title": "Repperoni",
+        "category": "Private challenges for friends",
+        "text": "Friends compete to see who can do the most push-ups or read the most pages. Every entry updates the group’s scoreboard in real time.",
+        "detail": "Two of us built Repperoni in about a month. We chose the features and tested them on our phones. AI agents designed the screens and wrote the code. A separate agent reviewed it."
       },
-      "cyber-platform": {
-        "TITLE": "Cyber-risk platform",
-        "INDUSTRY": "Client platform",
-        "DESCRIPTION": "A cyber-risk SaaS for a client I cannot name, built in my full-time role at a UK software agency. I have worked on it since 2021 and have been its main engineer since late 2023, merging most of what ships. I also built its report service, which turns one page schema into PDF, PowerPoint and Word board reports.",
-        "HIGHLIGHTS": [
-          "React and Apollo GraphQL frontend",
-          "Cypress end-to-end tests",
-          "Reports rendered by a one-shot AWS Fargate task"
-        ],
-        "NDA": "Client under NDA. No screens shown."
+      "kas": {
+        "title": "Kas pirmas",
+        "category": "Driving theory practice",
+        "text": "Learners preparing for the Lithuanian driving test can see the rule behind each answer. If they make a mistake, the app gives them a different question about the same rule.",
+        "detail": "I built the app on my own and shipped it to Google Play in ten weeks. I put the rules engine on the phone so learners can practise offline without an account."
+      },
+      "tool": {
+        "title": "Custom internal tools",
+        "text": "I built a project tracking system for a building design firm and have been its sole developer since 2023. Once the owner approves the work reported by project leads, the system calculates monthly pay and bonuses using the firm’s own rules.",
+        "detail": "You can walk me through your process on a call or send me an example by email or Slack. Once your team tries an early version on a real task, we decide together what to change.",
+        "gallery": "View screens with sample data"
+      },
+      "risk": {
+        "title": "Cyber risk platform",
+        "role": "I joined the project through a UK agency in 2021. I’ve been the platform’s main engineer since late 2023.",
+        "text": "Security teams use the platform to identify which cyber incidents could cost their organisation the most. The board can weigh the cost of new safeguards against the losses they could prevent each year.",
+        "detail": "I built a tool that generates the board’s slides and written report from the same risk assessment. If an estimate changes, the team updates it in one place."
       }
     },
-    "ROLES": {
-      "SOLO": "Sole engineer",
-      "CO_CREATOR": "Co-creator",
-      "MAIN_ENGINEER": "Main engineer"
-    },
-    "TEAM_OF": "Team of {count}",
-    "LINK": {
-      "VISIT_SITE": "Visit site",
-      "GOOGLE_PLAY": "Google Play"
-    },
-    "MORE": {
-      "LABEL": "More AI builds for clients",
-      "NOTE": "Clients are not named.",
-      "ITEMS": [
-        {
-          "title": "Consumer AI video app",
-          "text": "Rebuilt as sole engineer, with several model providers and a job queue that runs across instances."
-        },
-        {
-          "title": "Storybook generator",
-          "text": "Repaints a child’s toy from a photo into one reference character and keeps it consistent on every illustrated page."
-        },
-        {
-          "title": "CV formatting agent",
-          "text": "Recruiters upload a CV, ask for edits in chat and export a PDF in their agency’s format. I built the agent and the PDF rendering."
-        }
-      ]
-    }
-  },
-  "Agents": {
-    "SIDEBAR_LEFT": "Agents",
-    "TITLE": [
-      [
-        {
-          "text": "Agent "
-        },
-        {
-          "text": "engineering",
-          "type": "accent"
-        }
-      ]
+    "MORE": "More projects",
+    "ITEMS": [
+      {
+        "title": "Working capital planning",
+        "text": "I built a tool for a UK bank that shows how a company’s working capital needs would change if its customers paid invoices sooner."
+      },
+      {
+        "title": "Insurance claims",
+        "text": "I built a portal for an insurer where people can check which documents they need, describe the incident and review their claim before submitting it."
+      },
+      {
+        "title": "Codebase maps",
+        "text": "I built a tool that shows coding agents where a feature starts and which parts of the system it depends on. It updates the map as the code changes."
+      },
+      {
+        "title": "Fleet navigation",
+        "text": "I integrated HERE Maps and built GPS tracking for Android. After a restart interrupted tracking for 18 hours, I changed how the app recovers and tested the fix on drivers’ tablets."
+      },
+      {
+        "title": "Messaging for couriers",
+        "text": "I worked on a mobile app where couriers sign in with a PIN or biometrics and exchange messages in real time."
+      },
+      {
+        "title": "Recommendations from friends",
+        "text": "I led mobile development on a team of eight. We built a React Native app where friends recommend businesses to each other."
+      },
+      {
+        "title": "AI video generation",
+        "text": "I rebuilt a video app to work with several AI providers. I gave the servers a shared queue so each can pick up the next request as soon as it’s free."
+      },
+      {
+        "title": "Personalised storybooks",
+        "text": "I built a tool that turns a photo of a child’s toy into a storybook character. Each illustration uses the same reference so the toy stays recognisable throughout the book."
+      },
+      {
+        "title": "Live multiplayer quiz",
+        "text": "I used Socket.IO to keep the game in sync across phones so everyone sees the same question at the same time."
+      }
     ],
-    "LEAD": "I build software with an orchestrated team of AI agents. Agents write the requirements, design, code and documentation; people decide what to build and approve each stage.",
-    "PROCESS": {
-      "LABEL": "How the work runs",
-      "INTRO": "Each stage follows a written standard that the agents load in Claude Code or Codex. I keep the standards up to date and evaluate them.",
-      "STEPS": [
-        {
-          "title": "Requirements",
-          "text": "An agent turns the idea into a requirements document. Other agents look for gaps in it, and we answer their questions until none are open."
-        },
-        {
-          "title": "Design",
-          "text": "Agents draw wireframes, then build several design directions as real screens. We choose one and refine it into a library of every component and screen."
-        },
-        {
-          "title": "Build and review",
-          "text": "Agents write the code in cycles. An agent that has not seen their work reviews each change, and then it is tested automatically and on a real phone."
-        },
-        {
-          "title": "Board and documentation",
-          "text": "Each task is a card on a Notion board. Moving the card to an agent starts the work; the agent comments on its progress and returns the card for approval. Documentation updates with the code."
-        }
-      ],
-      "OUTCOME": "Repperoni was built this way: two people, about one intensive month.",
-      "PUBLIC": "Most of the standards are public.",
-      "LINK": "agent-skills on GitHub"
-    },
-    "ALSO": {
-      "LABEL": "The same method elsewhere",
-      "ITEMS": [
-        {
-          "title": "An internal application at my employer",
-          "text": "Cards on a board start the agents, and reviewers that did not build the change check it before it merges. In one nine-day stretch they sent about a third of the submissions back for fixes."
-        },
-        {
-          "title": "A client security audit",
-          "text": "Agents audited a client codebase against OWASP ASVS and NIST guidance. Of four findings first rated critical, an independent review kept one."
-        }
-      ]
-    }
+    "GALLERY": "Screenshots",
+    "PREVIOUS": "Previous image",
+    "NEXT": "Next image",
+    "CLOSE": "Close gallery",
+    "IMAGE": "Image {number} of {total}",
+    "FULL": "Expand image",
+    "EXIT_FULL": "Exit full screen",
+    "ZOOM": "Zoom in",
+    "FIT": "Fit image"
+  },
+  "Security": {
+    "TITLE": "Cybersecurity",
+    "INTRO": "Before I connect an agent to your systems, we agree on what it can read, what it can change and when it needs your approval.",
+    "ITEMS": [
+      {
+        "title": "Access to business data",
+        "text": "In the design firm’s system, contractors can see only their own projects. I put the permission checks on the server so they apply even if someone bypasses the interface."
+      },
+      {
+        "title": "AI development policy",
+        "text": "In August 2026 my employer adopted the policy I wrote. It limits what data developers can share with AI and requires an approved plan before coding. A person must review every change an agent writes."
+      },
+      {
+        "title": "Checking audit findings",
+        "text": "I used AI agents to audit a client’s code against the OWASP Application Security Verification Standard and NIST guidance. The agents flagged four issues as critical. An independent reviewer confirmed that rating for one."
+      }
+    ]
   },
   "Experience": {
-    "SIDEBAR_LEFT": "Background",
-    "TITLE": [
-      [
-        {
-          "text": "Background"
-        }
-      ]
-    ],
-    "LEAD": [
-      "Since 2021 I have worked full-time at a UK software agency, where I am now a tech lead and AI engineer. I am the main engineer on a cyber-risk platform, and I have built for other clients too, including a working-capital tool for a UK bank and a claims portal for an insurance company. I also wrote the AI development policy the agency adopted in August 2026.",
-      "Outside that role I build my own products and take freelance work. Since 2023 I have been the sole engineer on the internal system a building-design firm runs its projects and monthly pay on. From 2025 to 2026 I also worked part-time on a React Native app for Android and built its Kotlin modules for navigation and background GPS."
-    ],
-    "RANGE": {
-      "LABEL": "Programming languages",
-      "TEXT": "I am language-agnostic: mainly TypeScript, and I have also shipped Kotlin, Swift, Python and PHP."
-    },
+    "TITLE": "Background",
+    "LEAD": "I’m Simas Žurauskas, a tech lead and AI engineer based in Klaipėda, Lithuania. I’ve worked full-time at a UK software agency since 2021. Today I lead development on a cyber risk platform and help other engineers use AI in their work.",
+    "SIDE": "I love building and running my own products. I founded Strive, an AI course builder, and co-created Repperoni, where friends compete to read more or do more push-ups. I draw on that experience when clients and I decide what to build first and what can wait.",
     "STACK": {
-      "LABEL": "Stack I use most",
-      "TEXT": "TypeScript, React, Next.js, React Native, Node.js, LangGraph, Anthropic and OpenAI APIs, AWS."
+      "title": "Tools I use",
+      "text": "I work mainly in TypeScript with React, Next.js, React Native, Node.js and AWS. For AI projects I use Python, LangGraph and the Anthropic and OpenAI APIs. I’ve also shipped code in Kotlin, Swift and PHP."
     },
     "EDUCATION": {
-      "LABEL": "Education",
-      "TEXT": "Turing College, AI Engineering, 2025. 200+ hours on LLMs, RAG and agents.",
-      "LINK": "View certificate"
+      "title": "AI Engineering",
+      "text": "I completed over 200 hours of training in language models, retrieval-augmented generation and agents at Turing College in June 2025."
     },
-    "CV": {
-      "LABEL": "Work history",
-      "TEXT": "Employers and dates are in my CV, which I send on request.",
-      "LINK": "Ask for my CV"
-    }
+    "CERTIFICATE": "View certificate",
+    "LANGUAGES": "Lithuanian (native) and English (fluent)"
   },
   "Hire": {
-    "SIDEBAR_LEFT": "Work with me",
-    "TITLE": [
-      [
-        {
-          "text": "Work "
-        },
-        {
-          "text": "with me",
-          "type": "accent"
-        }
-      ]
-    ],
+    "TITLE": "Work with me",
     "WAYS": [
       {
         "title": "Projects and consulting",
-        "text": "A fixed-scope build, an audit or a setup for your team."
+        "text": "Send me a task your team repeats and an example of a good result. We’ll decide which steps an agent can take, what needs approval and how to test it on past cases."
       },
       {
-        "title": "Contract",
-        "text": "A longer engagement inside your team, from an agreed start date."
+        "title": "Contract work",
+        "text": "I can join your team for a longer project. Tell me where you need help and when you’d like to start."
       },
       {
         "title": "Senior and lead roles",
-        "text": "For the right role I am open to a conversation."
+        "text": "If you’re hiring, I’d be glad to hear about your team and what you’re building."
       }
     ],
     "OFFERS_LABEL": "What I take on",
     "OFFERS": [
       {
-        "title": "An AI feature or agent, taken to production",
-        "text": "One fixed-scope build, measured against examples we agree at the start."
+        "title": "AI features",
+        "text": "I build and deploy an agent and measure its results against examples we choose together."
       },
       {
-        "title": "A product or internal tool, built end to end",
-        "text": "Web, mobile and backend from one person. A building-design firm has run its projects and monthly pay on a tool I built since 2023."
+        "title": "Products and internal tools",
+        "text": "I can build the web interface, mobile app and backend and take them through launch."
       },
       {
-        "title": "An orchestrated team of AI agents for your project",
-        "text": "Agents that design, build, document and review, started from cards on your board and working to written standards. Your developers write the task, answer questions and approve. I set it up in Claude Code or Codex on your codebase and train the team."
+        "title": "Coding agents",
+        "text": "I connect agents to your repository and task board, write the review rules and train your developers."
       },
       {
-        "title": "An audit as a first step",
-        "text": "An AI workflow or an agent-written codebase reviewed, with the findings ranked. For one client’s tool I audited where AI fits before anything was built; most of the value was plain software."
+        "title": "Audits",
+        "text": "I review an AI workflow or code written by agents and rank the fixes by importance."
       }
     ],
-    "TERMS_LABEL": "Terms",
+    "TERMS_LABEL": "Pricing, ownership and support",
     "TERMS": [
       {
         "title": "Pricing",
-        "text": "We agree on the scope and price before work starts. I offer hourly, fixed-price and retainer arrangements."
+        "text": "We agree on the scope and price before work starts. I offer hourly, fixed-price and retainer arrangements. I invoice businesses from Lithuania."
       },
       {
         "title": "Contact",
@@ -280,58 +204,34 @@
         "text": "I can stay on for fixes and further releases."
       }
     ],
-    "CTA": "Tell me about your project"
+    "CTA": "Tell me about your project",
+    "CV": "Download my CV (PDF)"
   },
   "Contact": {
-    "SIDEBAR_LEFT": "Contact",
-    "TITLE": [
-      [
-        {
-          "text": "Get in "
-        },
-        {
-          "text": "touch",
-          "type": "accent"
-        }
-      ]
-    ],
+    "TITLE": "Contact",
     "DESCRIPTION": "Tell me what you want to build or fix and who will use it. A few lines are enough.",
     "FORM": {
       "NAME_LABEL": "Name",
-      "NAME_PLACEHOLDER": "Your name",
       "EMAIL_LABEL": "Email",
-      "EMAIL_PLACEHOLDER": "your@email.com",
       "MESSAGE_LABEL": "Message",
       "SUBMIT": "Send message",
       "SUBMIT_LOADING": "Sending...",
-      "SUBMIT_SUCCESS": "Sent!",
-      "SUBMIT_ERROR": "Try again",
       "SUCCESS_MESSAGE": "Thank you! I'll get back to you soon.",
       "GENERIC_ERROR": "Something went wrong. Please try again or email me directly.",
-      "RECAPTCHA_NOT_READY": "reCAPTCHA not loaded. Please refresh the page.",
-      "REPLY_TIME": "Typical reply within 24h"
+      "RECAPTCHA_NOT_READY": "Verification is unavailable. Reload the page or email me directly.",
+      "REPLY_TIME": "Typical reply within 24h",
+      "NAME_ERROR": "Enter your name.",
+      "EMAIL_ERROR": "Enter an email address like name@example.com.",
+      "MESSAGE_ERROR": "Write a short message."
     },
     "RECAPTCHA": {
       "PROTECTED_BY": "Protected by reCAPTCHA.",
       "PRIVACY": "Privacy",
       "TERMS": "Terms"
-    }
-  },
-  "Footer": {
-    "TAGLINE": "Tech Lead & AI Engineer",
-    "CREDENTIAL_TITLE": "AI Engineering",
-    "CREDENTIAL_ISSUED": "Issued June 2025",
-    "CREDENTIAL_ID_PREFIX": "ID:",
-    "LINK_GROUP_NAV": "Navigation",
-    "LINK_GROUP_CONTACT": "Contact",
-    "HOME": "Home"
-  },
-  "ImageSlider": {
-    "IMAGES_COMING_SOON": "Images coming soon",
-    "EXPAND_IMAGE": "Expand image",
-    "CLOSE_ESC": "Close (Esc)",
-    "GO_TO_SLIDE": "Go to slide {num}",
-    "PREVIOUS": "Previous slide",
-    "NEXT": "Next slide"
+    },
+    "COPY": "Copy email",
+    "COPIED": "Copied!",
+    "COPY_ERROR": "Select the address to copy it.",
+    "LOCAL": "Local time in Klaipėda"
   }
 }
