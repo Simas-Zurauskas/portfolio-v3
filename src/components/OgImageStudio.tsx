@@ -14,7 +14,7 @@ import { COUNT_DOMAINS, COUNT_PROJECTS, COUNT_YEARS } from '@/conf';
 const OG_W = 1200;
 const OG_H = 630;
 
-type VariantId = 'probe' | 'probe-lt' | 'hero' | 'work' | 'capabilities' | 'code' | 'certificate';
+type VariantId = 'portrait' | 'portrait-lt' | 'hero' | 'work' | 'capabilities' | 'code' | 'certificate';
 
 type VariantSpec = {
   id: VariantId;
@@ -23,8 +23,8 @@ type VariantSpec = {
 };
 
 const VARIANTS: VariantSpec[] = [
-  { id: 'probe', label: 'English', subtitle: 'og.png' },
-  { id: 'probe-lt', label: 'Lithuanian', subtitle: 'og-lt.png' },
+  { id: 'portrait', label: 'English', subtitle: 'og.png' },
+  { id: 'portrait-lt', label: 'Lithuanian', subtitle: 'og-lt.png' },
   { id: 'hero', label: 'Simple Intro', subtitle: 'Name + what I do' },
   { id: 'work', label: 'Track Record', subtitle: 'Results speak' },
   { id: 'capabilities', label: 'What I Build', subtitle: 'Core services' },
@@ -308,48 +308,42 @@ const Url = styled.div`
 `;
 
 const ShareCard = styled.div`
-  position: relative;
   box-sizing: border-box;
   width: ${OG_W}px;
   height: ${OG_H}px;
-  padding: 60px 64px;
-  background: white url('/images/probe.webp') right 26px center / 532px 532px no-repeat;
-  color: #151619;
+  padding-left: 72px;
+  background:
+    linear-gradient(90deg, #101114 49%, transparent 64%),
+    #101114 url('/images/simas.webp') right -27px top / 642px auto no-repeat;
+  color: #f2f3f5;
   font:
-    500 30px/1.2 'Hanken Grotesk Variable',
+    500 38px/1.2 'Hanken Grotesk Variable',
     sans-serif;
   letter-spacing: -0.025em;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 48px;
 
   strong {
-    display: flex;
-    gap: 16px;
-    align-items: center;
+    display: block;
+    margin-bottom: 6px;
+    color: #f2f3f5;
     font-weight: 600;
-    font-size: 40px;
-    letter-spacing: -0.03em;
+    font-size: 52px;
+    letter-spacing: -0.035em;
   }
 
-  strong i {
-    width: 54px;
-    height: 54px;
-    background: url('/icon0.svg') center / contain no-repeat;
+  div {
+    color: #61dbc0;
   }
 
   span {
-    display: block;
     white-space: pre;
-    font-size: 81px;
+    font-size: 82px;
     line-height: 1.06;
-    letter-spacing: -0.05em;
-  }
-
-  small {
-    color: #52555d;
-    font-size: 27px;
+    letter-spacing: -0.045em;
   }
 `;
 
@@ -357,21 +351,17 @@ function PortfolioCard({ lithuanian }: { lithuanian: boolean }) {
   const { Nav, Hero } = lithuanian ? lt : en;
   return (
     <ShareCard lang={lithuanian ? 'lt' : 'en'}>
-      <strong>
-        <i aria-hidden="true" />
-        Simas Žurauskas
-      </strong>
       <div>
-        <div style={{ marginBottom: 24 }}>{Nav.ROLE}</div>
-        <span>{Hero.TITLE.join('\n')}</span>
+        <strong>Simas Žurauskas</strong>
+        {Nav.ROLE}
       </div>
-      <small>simaszurauskas.com</small>
+      <span>{Hero.TITLE.join('\n')}</span>
     </ShareCard>
   );
 }
 
 function OgVariant({ id, w, h }: { id: VariantId; w: number; h: number }) {
-  if (id === 'probe' || id === 'probe-lt') return <PortfolioCard lithuanian={id === 'probe-lt'} />;
+  if (id === 'portrait' || id === 'portrait-lt') return <PortfolioCard lithuanian={id === 'portrait-lt'} />;
 
   return (
     <OgFrame $w={w} $h={h}>
@@ -634,7 +624,7 @@ function shuffle<T>(arr: T[], rng: () => number) {
 }
 
 export const OgImageStudio = () => {
-  const [selected, setSelected] = useState<VariantId>('probe');
+  const [selected, setSelected] = useState<VariantId>('portrait');
   const [downloading, setDownloading] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(1);
   const [exportPreset, setExportPreset] = useState<'og' | 'retina'>('og');
@@ -648,8 +638,8 @@ export const OgImageStudio = () => {
     [shuffleSeed],
   );
   const refs = useRef<Record<VariantId, HTMLDivElement | null>>({
-    probe: null,
-    'probe-lt': null,
+    portrait: null,
+    'portrait-lt': null,
     hero: null,
     work: null,
     capabilities: null,
@@ -673,8 +663,8 @@ export const OgImageStudio = () => {
     const node = refs.current[id];
     if (!node) return;
     const file =
-      pixelRatio === 1 && (id === 'probe' || id === 'probe-lt')
-        ? id === 'probe'
+      pixelRatio === 1 && (id === 'portrait' || id === 'portrait-lt')
+        ? id === 'portrait'
           ? 'og.png'
           : 'og-lt.png'
         : `og-${id}-${outW}x${outH}.png`;

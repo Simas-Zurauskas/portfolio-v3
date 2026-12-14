@@ -4,9 +4,9 @@ Run `yarn icons` to rebuild the site icons. Run `yarn dev` and open [the link pr
 
 ## Site icons
 
-Edit the five pins and the colour bands in `design-src/icons.mjs`, then run `yarn icons`. Next.js links the SVG, 96 px PNG, multi-size ICO and 180 px Apple touch icon from `src/app`. The generator also writes regular and maskable PNGs at 192 and 512 px to `public`. The maskable versions leave more room around the mark so a circular crop keeps all five pins.
+The generator in `design-src/icons.mjs` renders the Lucide Bot in mint on a dark background. Run `yarn icons` after changing its size, stroke or colours. Next.js links the SVG, 96 px PNG, multi-size ICO and 180 px Apple touch icon from `src/app`. The generator also writes regular and maskable PNGs at 192 and 512 px to `public`. The maskable versions leave room for the antenna and ears inside a circular crop.
 
-Check the favicon at 16 px on light and dark tabs. If the mark changes, export both share images again.
+Check the favicon at 16 px on light and dark tabs.
 
 **Related**: [CV System](cv-system.md) | [Configuration](configuration.md)
 
@@ -66,14 +66,14 @@ The seed is stored in state and incremented via a "Shuffle" button, producing a 
 
 ### Variants
 
-The studio opens with the two current portfolio cards. Select a language, keep the 1200 × 630 size and choose **Download selected**. Save both files in `public`. Each card uses the role and headline from the matching file in `src/messages`, the SVG favicon and the sculpture poster. Repeat the export when any of these change.
+The studio opens with the two current portfolio cards. Select a language, keep the 1200 × 630 size and choose **Download selected**. Save both files in `public`. Both cards use the portrait in `public/images/simas.webp` and the role and headline from the matching file in `src/messages`. When the portrait or copy changes, export both cards again and update the image version in `src/app/[locale]/layout.tsx`.
 
 The locale layout sets the Open Graph and Twitter image URLs and alt text. Check the metadata on `/` and `/lt` after replacing the files.
 
 | ID            | Label          | Content                          |
 | ------------- | -------------- | -------------------------------- |
-| `probe`       | English        | `public/og.png`                  |
-| `probe-lt`    | Lithuanian     | `public/og-lt.png`               |
+| `portrait`    | English        | `public/og.png`                  |
+| `portrait-lt` | Lithuanian     | `public/og-lt.png`               |
 | `hero`        | Simple Intro   | Name + role + key metrics        |
 | `work`        | Track Record   | Project count + industry chips   |
 | `capabilities`| What I Build   | Service areas + tech chips       |
@@ -91,7 +91,7 @@ const pixelRatio = exportPreset === 'og' ? 1 : 2;
 
 ### Design Language
 
-The two portfolio cards use Hanken Grotesk on white. The five earlier studies retain their dark backgrounds and orange accents.
+The portfolio cards set the name and headline in white and the role in mint on a dark background. The portrait fills the right side. The five earlier studies retain their dark backgrounds and orange accents.
 
 ### Export
 

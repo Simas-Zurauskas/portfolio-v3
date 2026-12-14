@@ -31,11 +31,11 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
   const messages = await portfolioMessages(safeLocale);
   const meta = messages.Meta;
   const preview = {
-    url: safeLocale === 'lt' ? '/og-lt.png?v=probe' : '/og.png?v=probe',
+    url: safeLocale === 'lt' ? '/og-lt.png?v=portrait' : '/og.png?v=portrait',
     width: 1200,
     height: 630,
     type: 'image/png',
-    alt: `${PERSON_JSON_LD.name} — ${messages.Hero.TITLE.join(' ')}`,
+    alt: `${PERSON_JSON_LD.name}, ${messages.Nav.ROLE} — ${messages.Hero.TITLE.join(' ')}`,
   };
   const path = safeLocale === 'lt' ? '/lt' : '/';
 
