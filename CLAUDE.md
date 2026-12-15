@@ -32,3 +32,11 @@ yarn lint           # Run ESLint
 - **App Router** — All routing uses the Next.js 15 App Router with locale-based dynamic segments (`[locale]`).
 - **Internationalization** — Bilingual EN/LT via `next-intl`; translation files live in `src/messages/`.
 - **Server/client split** — Default to Server Components; use `"use client"` only when interactivity or browser APIs are required.
+
+<!-- wiki-system: context -->
+Use the [codebase map](../wiki-port/AGENTS/index.md) to find the relevant source.
+Read the relevant area pages and verify the current source before editing.
+Follow the [development rules](../wiki-port/rules/development.md) before planning, implementation or review. Pass applicable rules to delegated agents.
+The [reference links](../wiki-port/LINKS.md) point to related projects and sources.
+Refresh the map only when asked, using `wiki-system update`. Update these entry pointers with `wiki-system context`.
+<!-- /wiki-system: context -->
