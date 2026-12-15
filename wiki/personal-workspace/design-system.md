@@ -334,7 +334,7 @@ Font stack for CV: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 
 ### Misc
 
-- **reCAPTCHA badge:** `.grecaptcha-badge { display: none !important; }` -- hidden because branding text is shown inline in the contact form.
+- **reCAPTCHA badge:** `.grecaptcha-badge { display: none !important; }` -- hidden because the footer carries the required notice and links to Google’s privacy policy and terms.
 - **Selection styling:** `::selection { background: var(--accent); color: #f8fafc; }` -- accent-colored text selection.
 - **Text size adjust:** `-webkit-text-size-adjust: 100%` prevents font inflation on orientation change.
 - **Tap highlight:** `-webkit-tap-highlight-color: transparent` on links and buttons removes the default mobile tap flash.

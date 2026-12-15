@@ -25,13 +25,7 @@ function ThemePicker({ inline = false }: { inline?: boolean }) {
           type="button"
           key={id}
           aria-pressed={current === id}
-          onClick={(event) => {
-            const picker = event.currentTarget.closest('details')!;
-            setTheme(id);
-            if (inline) return;
-            picker.open = false;
-            picker.querySelector('summary')?.focus({ preventScroll: true });
-          }}
+          onClick={() => setTheme(id)}
         >
           <OptionIcon aria-hidden="true" />
           {t(id)}
@@ -41,14 +35,20 @@ function ThemePicker({ inline = false }: { inline?: boolean }) {
     </div>
   );
   if (inline) return choices;
+  const next = themes[(themes.findIndex(([id]) => id === current) + 1) % themes.length][0];
   return (
-    <details className="appearance">
-      <summary aria-label={t('THEME') + ', ' + t(current)} title={t('THEME')}>
+    <>
+      <button
+        type="button"
+        className="appearance"
+        aria-label={t('THEME') + ': ' + t(current)}
+        title={t('THEME') + ': ' + t(current)}
+        onClick={() => setTheme(next)}
+      >
         <Icon aria-hidden="true" />
-      </summary>
+      </button>
       {mounted && <meta name="theme-color" content={resolvedTheme === 'dark' ? '#101114' : '#ffffff'} />}
-      {choices}
-    </details>
+    </>
   );
 }
 
@@ -77,7 +77,7 @@ export function Nav({ skills }: { skills: string }) {
       href={lt ? '/' : '/lt'}
       hrefLang={lt ? 'en' : 'lt'}
       lang={lt ? 'en' : 'lt'}
-      aria-label={lt ? 'English' : 'Lietuviškai'}
+      aria-label={lt ? 'EN, English' : 'LT, lietuviškai'}
       onClick={(event) => {
         const current = Array.from(document.querySelectorAll('main [id^="work-"], main .chapter'))
           .reverse()
@@ -98,6 +98,7 @@ export function Nav({ skills }: { skills: string }) {
   const links = (
     <>
       <a href="#work">{t('WORK')}</a>
+      <a href="#agents">{t('AGENTS')}</a>
       <a href="#security">{t('SECURITY')}</a>
       <a href="#experience">{t('EXPERIENCE')}</a>
       <a href="#hire">{t('HIRE')}</a>

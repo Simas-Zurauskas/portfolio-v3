@@ -179,7 +179,7 @@ export const ContactItem = styled.span`
 
 // Main sections
 export const Section = styled.section`
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 
   &:last-child {
     margin-bottom: 0;
@@ -202,7 +202,8 @@ export const SectionTitle = styled.h3`
 // Summary
 export const Summary = styled.p`
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.5;
+  text-wrap: pretty;
   color: ${cvColors.text};
   margin: 0;
   white-space: pre-line;
@@ -217,9 +218,9 @@ export const EducationList = styled.div`
 
 export const EducationItem = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 16px;
+  gap: 10px;
 `;
 
 export const EducationContent = styled.div``;
@@ -255,7 +256,7 @@ export const ExperienceItem = styled.div``;
 export const ExperienceHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
   margin-bottom: 2px;
   break-after: avoid;
 `;
@@ -268,7 +269,7 @@ export const ExperienceRole = styled.h4`
 `;
 
 export const ExperienceDate = styled.span`
-  font-size: 13px;
+  font-size: 12.5px;
   color: ${cvColors.light};
   white-space: nowrap;
   font-weight: 500;
@@ -290,6 +291,7 @@ export const ExperiencePoints = styled.ul`
 export const ExperiencePoint = styled.li`
   font-size: 13px;
   line-height: 1.5;
+  text-wrap: pretty;
   color: ${cvColors.text};
   margin-bottom: 4px;
   position: relative;
@@ -335,7 +337,7 @@ export const SkillList = styled.span`
 // Languages - inline
 export const LanguagesContainer = styled.div`
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.5;
 `;
 
 export const LanguageItem = styled.span`
@@ -356,7 +358,7 @@ export const ProjectItem = styled.div`
 export const ProjectHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
   margin-bottom: 2px;
 `;
 
@@ -380,7 +382,7 @@ export const ProjectLink = styled.a`
 `;
 
 export const ProjectMeta = styled.span`
-  font-size: 12px;
+  font-size: 12.5px;
   color: ${cvColors.light};
   font-weight: 500;
 `;
@@ -388,6 +390,7 @@ export const ProjectMeta = styled.span`
 export const ProjectDesc = styled.p`
   font-size: 13px;
   line-height: 1.5;
+  text-wrap: pretty;
   color: ${cvColors.text};
   margin: 0;
 `;
@@ -409,8 +412,8 @@ export const SectionHeader = styled.div``;
 export const SectionLine = styled.div``;
 export const SectionNote = styled.p`
   font-size: 12px;
-  font-style: italic;
-  color: ${cvColors.light};
+  color: ${cvColors.muted};
+  text-wrap: pretty;
   margin: 0 0 10px 0;
 
   a {

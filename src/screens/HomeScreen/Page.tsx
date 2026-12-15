@@ -48,7 +48,7 @@ export const Page = styled.div`
   --body: clamp(18px, 1.52vw, 22px);
   --small: clamp(15px, 1.16vw, 17px);
   --display: clamp(44px, 5.05vw, 86px);
-  --space: clamp(64px, 8vw, 134px);
+  --space: clamp(48px, 5.4vw, 90px);
   --film-gap: clamp(38px, 6vw, 106px);
   color: var(--ink);
   background: var(--paper);
@@ -86,10 +86,11 @@ export const Page = styled.div`
   }
   h1 span {
     display: block;
+    text-wrap: balance;
   }
   h2 {
-    font-size: clamp(42px, 4.7vw, 74px);
-    margin-bottom: clamp(32px, 4vw, 70px);
+    font-size: clamp(34px, 3.05vw, 52px);
+    margin-bottom: clamp(24px, 2.7vw, 46px);
   }
   h3 {
     font-size: clamp(23px, 2vw, 34px);
@@ -176,46 +177,11 @@ export const Page = styled.div`
     justify-content: center;
   }
   .appearance {
-    position: relative;
-    margin-right: -1.65vw;
-  }
-  .appearance summary {
     width: 44px;
     justify-content: center;
+    margin-right: -1.65vw;
     font-size: 18px;
     border-radius: 50%;
-  }
-  .appearance[open] summary {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-  }
-  .appearance > div {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 1;
-    width: max-content;
-    min-width: 164px;
-    padding: 6px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
-  }
-  .appearance button {
-    display: flex;
-    width: 100%;
-    padding: 0 12px;
-    gap: 12px;
-    border-radius: 8px;
-  }
-  .appearance button[aria-pressed='true'] {
-    font-weight: 600;
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 9%, transparent);
-  }
-  .appearance button svg + svg {
-    margin-left: auto;
   }
   .direct,
   .links a:first-child {
@@ -229,7 +195,7 @@ export const Page = styled.div`
     display: grid;
     position: relative;
     grid-template-columns: 51% 49%;
-    grid-template-areas: 'role .' 'title .' 'proof .' 'intro .' 'actions .' 'reach .';
+    grid-template-areas: 'role .' 'title .' 'proof .' 'actions .' 'reach .';
     align-content: start;
     align-items: center;
     min-height: clamp(578px, calc(100svh - 148px), 980px);
@@ -318,7 +284,6 @@ export const Page = styled.div`
   .links a {
     gap: 10px;
   }
-
   .chapter {
     padding-block: var(--space);
     border-bottom: 1px solid var(--line);
@@ -444,7 +409,7 @@ export const Page = styled.div`
     font-size: clamp(16px, 1.25vw, 19px);
   }
   .row,
-  .security,
+  .brief,
   .profile,
   .get-in-touch {
     display: grid;
@@ -488,8 +453,12 @@ export const Page = styled.div`
     border-top: 1px solid var(--line);
   }
   .other h3 {
-    font-size: clamp(32px, 3.8vw, 62px);
-    margin-bottom: 36px;
+    margin-bottom: 10px;
+  }
+  .other-note {
+    color: var(--dim);
+    font-size: var(--small);
+    margin-bottom: 28px;
   }
   .other dl {
     display: grid;
@@ -507,18 +476,120 @@ export const Page = styled.div`
     letter-spacing: -0.02em;
     font-weight: 500;
   }
-  .security h2 {
+  .brief h2 {
     margin-bottom: 24px;
   }
-  .security dl {
+  .brief dl {
     max-width: 58ch;
   }
-  .security dt {
+  .brief dt,
+  .consulting dt {
     font-size: 1.12em;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
-  .security dl div + div {
+  .brief .resources {
+    margin-top: 22px;
+  }
+  .chapter a.primary {
+    text-decoration: none;
+  }
+  .consulting .primary {
+    margin-top: 32px;
+    font-size: clamp(16px, 1.32vw, 20px);
+  }
+  .consulting > div > dl {
+    margin-bottom: 8px;
+  }
+  .gallery-link.preview {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    text-decoration: none;
+  }
+  .preview > span:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    width: 100%;
+  }
+  .payroll {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.34;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: left;
+    background-color: color-mix(in srgb, var(--ink) 4%, var(--paper));
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    container-type: inline-size;
+  }
+  .payroll::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10% -30% 16% 7%;
+    background: url('/images/proj/mobile/tool-lead.webp') left top / cover no-repeat;
+    box-shadow:
+      0 12px 28px rgb(21 22 25 / 14%),
+      0 0 0 1px var(--line);
+    border-radius: 6px;
+  }
+  .payslip {
+    position: absolute;
+    bottom: 14%;
+    right: 6%;
+    width: 56%;
+    font:
+      500 3.65cqw/1.35 'Hanken Grotesk Variable',
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #0c2537;
+    background: #fff;
+    padding: 3.6cqw;
+    border-radius: 2cqw;
+    box-shadow:
+      0 10px 30px rgb(21 22 25 / 18%),
+      0 0 0 1px rgb(21 22 25 / 8%);
+  }
+  .payslip span {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6cqw 0;
+  }
+  .payslip b {
+    color: #286832;
+    font-size: 3cqw;
+    background: #e5f4e8;
+    padding: 0.4cqw 1.6cqw;
+    border-radius: 1cqw;
+  }
+  .payslip span:first-child {
+    font-weight: 600;
+    margin-bottom: 2.4cqw;
+  }
+  .payslip span:last-child {
+    border-top: 1px solid #d5dce0;
+    margin-top: 2cqw;
+    padding: 2cqw 0 0;
+    font-size: 4.3cqw;
+  }
+  .payroll small {
+    position: absolute;
+    bottom: 4%;
+    left: 7%;
+    font-size: max(11px, 3.4cqw);
+    color: var(--dim);
+  }
+  .brief dl div + div,
+  .consulting > div > dl div + div {
     border-top: 1px solid var(--line);
     padding-top: 22px;
     margin-top: 22px;
@@ -591,10 +662,16 @@ export const Page = styled.div`
     gap: 8px 18px;
     flex-wrap: wrap;
   }
-  .submit span,
-  .notice {
+  footer small {
+    display: block;
     color: var(--dim);
     font-size: 14px;
+  }
+  footer small a {
+    display: inline;
+    min-height: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .submit button {
     font-size: 17px;
@@ -602,20 +679,6 @@ export const Page = styled.div`
   .submit button:disabled {
     opacity: 0.72;
     cursor: progress;
-  }
-  .notice a {
-    padding-inline: 6px;
-  }
-  .local-time {
-    margin-top: 14px;
-    color: var(--dim);
-    font-size: var(--small);
-    font-variant-numeric: tabular-nums;
-  }
-  .local-time span {
-    margin-left: 5px;
-    color: var(--ink);
-    white-space: nowrap;
   }
   form input:focus-visible,
   form textarea:focus-visible {
@@ -815,21 +878,24 @@ export const Page = styled.div`
     }
   }
   @media (min-width: 901px) {
-    .compact,
-    .payroll {
+    .compact {
       display: none;
     }
     .projects {
       margin-bottom: 0;
       row-gap: 0;
-      reading-flow: grid-rows;
     }
     .projects article {
       margin-bottom: var(--film-gap);
     }
     .projects .row {
       grid-column: 1 / -1;
-      order: 1;
+    }
+    .projects .row:last-child {
+      padding-bottom: clamp(32px, 4vw, 72px);
+    }
+    .tool-side .preview {
+      margin-top: 28px;
     }
   }
   .gallery-link > span:last-child {
@@ -846,12 +912,10 @@ export const Page = styled.div`
     .desktop,
     .links,
     .intro,
-    .reach,
     header > nav,
     header > .locale,
     .appearance,
-    .direct,
-    .profile figcaption {
+    .direct {
       display: none;
     }
     h1 {
@@ -860,7 +924,7 @@ export const Page = styled.div`
     h2,
     .apps-title,
     .other h3 {
-      font-size: clamp(32px, 9.4vw, 46px);
+      font-size: clamp(28px, 7.7vw, 36px);
       margin-bottom: 24px;
       letter-spacing: -0.04em;
     }
@@ -965,7 +1029,7 @@ export const Page = styled.div`
     }
     .opening {
       grid-template-columns: auto 1fr;
-      grid-template-areas: 'role role' 'title title' 'art art' 'example example' 'actions jump';
+      grid-template-areas: 'role role' 'title title' 'art art' 'proof proof' 'actions jump' 'reach reach';
       padding-block: clamp(18px, 3.2svh, 32px) 36px;
       row-gap: 12px;
       min-height: 0;
@@ -975,13 +1039,12 @@ export const Page = styled.div`
       letter-spacing: -0.01em;
     }
     .proof {
-      display: none;
-    }
-    .example {
-      grid-area: example;
       max-width: 42ch;
       line-height: 1.4;
-      letter-spacing: -0.012em;
+    }
+    .reach {
+      font-size: 15px;
+      margin-top: 2px;
     }
     .sculpture {
       grid-area: art;
@@ -1086,7 +1149,7 @@ export const Page = styled.div`
       height: 20px;
     }
     .row,
-    .security,
+    .brief,
     .get-in-touch {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
@@ -1094,101 +1157,14 @@ export const Page = styled.div`
     .row {
       padding-block: 28px;
     }
-    #work-internal-tool {
-      border-top: 0;
-      padding: 0 0 14px;
-    }
-    #work-internal-tool > div {
+    #work-internal-tool > .tool-side {
       max-width: none;
     }
     #work-internal-tool .compact > p {
       margin-top: 0;
     }
     .gallery-link.preview {
-      width: 100%;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0;
-      text-decoration: none;
       margin-top: 22px;
-    }
-    .preview > span:last-child {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      width: 100%;
-    }
-    .payroll {
-      display: block;
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1.34;
-      overflow: hidden;
-      isolation: isolate;
-      color: white;
-      text-align: left;
-      background-color: #0e2b40;
-      background-image:
-        linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
-      background-size: 24px 24px;
-      container-type: inline-size;
-    }
-    .payroll::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: 10% -30% 16% 7%;
-      background: url('/images/proj/mobile/tool-lead.webp') left top / cover no-repeat;
-      box-shadow: 0 12px 24px #00182538;
-      border-radius: 6px;
-    }
-    .payslip {
-      position: absolute;
-      bottom: 14%;
-      right: 6%;
-      width: 56%;
-      font:
-        500 3.65cqw/1.35 'Hanken Grotesk Variable',
-        sans-serif;
-      font-variant-numeric: tabular-nums;
-      color: #0c2537;
-      background: #fff;
-      padding: 3.6cqw;
-      border-radius: 2cqw;
-      box-shadow:
-        0 8px 28px #06141f47,
-        0 0 0 1px #0e2b4014;
-    }
-    .payslip span {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.6cqw 0;
-    }
-    .payslip b {
-      color: #286832;
-      font-size: 3cqw;
-      background: #e5f4e8;
-      padding: 0.4cqw 1.6cqw;
-      border-radius: 1cqw;
-    }
-    .payslip span:first-child {
-      font-weight: 600;
-      margin-bottom: 2.4cqw;
-    }
-    .payslip span:last-child {
-      border-top: 1px solid #d5dce0;
-      margin-top: 2cqw;
-      padding: 2cqw 0 0;
-      font-size: 4.3cqw;
-    }
-    .payroll small {
-      position: absolute;
-      bottom: 4%;
-      left: 7%;
-      font-size: max(11px, 3.4cqw);
-      color: #e3ecf2;
     }
     #work-cyber-platform {
       padding-bottom: 26px;
@@ -1204,6 +1180,12 @@ export const Page = styled.div`
     }
     .other {
       padding-top: 24px;
+    }
+    .other h3 {
+      margin-bottom: 8px;
+    }
+    .other-note {
+      margin-bottom: 20px;
     }
     .other dl {
       grid-template-columns: 1fr;
@@ -1229,37 +1211,21 @@ export const Page = styled.div`
     .other details[open] summary span:last-child {
       transform: rotate(45deg);
     }
-    .security {
-      --ink: #f6fbfa;
-      --dim: #c4d5d2;
-      --line: #395653;
-      background: #0c302e;
-      color: var(--ink);
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      gap: 28px;
-      border: 0;
+    .brief {
+      gap: 20px;
     }
-    .security h2 {
-      color: #77e2c8;
-      font-size: 17px;
-      margin-bottom: 18px;
-      letter-spacing: -0.01em;
+    .brief h2 {
+      margin-bottom: 14px;
     }
-    .security h2 + p {
-      font-size: clamp(23px, 6.3vw, 32px);
-      letter-spacing: -0.025em;
-      line-height: 1.21;
-    }
-    .security dl div {
+    .brief dl div {
       border-top: 1px solid var(--line);
       padding-top: 16px;
     }
-    .security dl div + div {
+    .brief dl div + div {
       margin-top: 16px;
       padding-top: 16px;
     }
-    .security dd {
+    .brief dd {
       font-size: 16px;
     }
     .profile {
@@ -1269,11 +1235,6 @@ export const Page = styled.div`
     }
     .profile figure {
       max-width: 218px;
-    }
-    .profile-name p {
-      color: var(--dim);
-      margin-top: 10px;
-      font-size: 15px;
     }
     .bio {
       grid-column: 1 / -1;
@@ -1296,9 +1257,9 @@ export const Page = styled.div`
       border: 0;
       padding: 0;
     }
-    .consulting .remote {
-      color: var(--dim);
-      font-size: 15px;
+    .consulting .primary {
+      margin-top: 24px;
+      font-size: 16px;
     }
     .consulting .compact .disclosure {
       margin-top: 0;
@@ -1339,9 +1300,6 @@ export const Page = styled.div`
       padding-top: 10px;
       z-index: 1;
     }
-    .local-time {
-      margin-top: 10px;
-    }
     input,
     textarea {
       border-radius: 8px;
@@ -1375,7 +1333,7 @@ export const Page = styled.div`
     header:has(+ main form :is(input, textarea):focus) {
       position: relative;
     }
-    main :is(a, .gallery-link, summary) {
+    main :is(a, button, summary) {
       scroll-margin-top: 70px;
     }
     main,
@@ -1398,7 +1356,7 @@ export const Page = styled.div`
       align-items: center;
       gap: 3vw;
     }
-    #work-internal-tool > div {
+    #work-internal-tool > .tool-side {
       display: contents;
     }
     #work-internal-tool .compact {
@@ -1489,14 +1447,6 @@ export const Page = styled.div`
     .submit .primary {
       justify-content: center;
     }
-    .notice {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      column-gap: 4px;
-      text-align: center;
-    }
     dialog {
       padding-inline: 8px;
     }
@@ -1516,16 +1466,11 @@ export const Page = styled.div`
       padding-inline: 12px;
     }
   }
-  @media (max-width: 380px) {
-    .notice span {
-      width: 100%;
-    }
-  }
   @media (min-width: 681px) and (max-width: 900px), (min-width: 560px) and (max-width: 1024px) and (max-height: 500px) {
     --display: min(6.3vw, 15svh, 54px);
     .opening {
       grid-template-columns: 55% 45%;
-      grid-template-areas: 'role art' 'title art' 'example art' 'actions art';
+      grid-template-areas: 'role art' 'title art' 'proof art' 'actions art' 'reach art';
       min-height: 0;
       padding-block: 24px 32px;
       row-gap: 14px;
@@ -1541,13 +1486,13 @@ export const Page = styled.div`
     .jump {
       display: none;
     }
-    .example {
+    .proof {
       padding-right: 10px;
     }
   }
   @media (min-width: 901px) and (max-width: 1024px) and (max-height: 500px) {
     .opening {
-      grid-template-areas: 'role art' 'title art' 'proof art' 'actions art' 'intro reach';
+      grid-template-areas: 'role art' 'title art' 'proof art' 'actions art' 'reach art';
     }
   }
   @media (max-height: 500px) and (min-width: 560px) {
@@ -1602,7 +1547,7 @@ export const Page = styled.div`
   @media (min-width: 560px) and (max-width: 900px) and (max-height: 290px),
     (min-width: 560px) and (max-width: 680px) and (max-height: 320px) {
     .opening {
-      grid-template-areas: 'role art' 'title art' 'actions art' 'example example';
+      grid-template-areas: 'role art' 'title art' 'actions art' 'proof proof' 'reach reach';
     }
     .proof {
       max-width: none;
@@ -1641,7 +1586,7 @@ export const Page = styled.div`
   }
   @media (max-height: 660px) and (max-width: 559px) {
     .opening {
-      grid-template-areas: 'role role' 'title title' 'example example' 'actions jump' 'art art';
+      grid-template-areas: 'role role' 'title title' 'proof proof' 'actions jump' 'reach reach' 'art art';
       row-gap: 10px;
       padding-bottom: 16px;
     }

@@ -144,7 +144,7 @@ export const GlobalStyles = createGlobalStyle`
     }
   }
 
-  /* Hide reCAPTCHA badge - branding text shown in form instead */
+  /* Hide reCAPTCHA badge - the footer carries the required notice */
   .grecaptcha-badge {
     display: none !important;
   }

@@ -17,7 +17,6 @@ export function ExperienceSection({ copy }: { copy: Messages['Experience'] }) {
       <div className="profile">
         <figure>
           <Image unoptimized src="/images/simas.webp" width={1200} height={1490} alt="Simas Žurauskas" />
-          <figcaption>{copy.LANGUAGES}</figcaption>
         </figure>
         <div className="desktop">
           <p>{copy.LEAD}</p>
@@ -26,7 +25,6 @@ export function ExperienceSection({ copy }: { copy: Messages['Experience'] }) {
         </div>
         <div className="compact profile-name">
           <h3>Simas Žurauskas</h3>
-          <p>{copy.LANGUAGES}</p>
         </div>
         <div className="compact bio">
           <p>{copy.PROFILE}</p>

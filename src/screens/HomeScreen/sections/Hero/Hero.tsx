@@ -4,7 +4,9 @@ import { EMAIL, SKILLS, LINKEDIN } from '@/conf';
 import { External } from '../../Shared';
 import { Sculpture } from './Sculpture';
 
-export function Hero({ hero, nav }: { hero: Messages['Hero']; nav: Messages['Nav'] }) {
+type Props = { hero: Messages['Hero']; nav: Messages['Nav'] };
+
+export function Hero({ hero, nav }: Props) {
   return (
     <>
       <section className="opening" aria-labelledby="offer">
@@ -14,8 +16,6 @@ export function Hero({ hero, nav }: { hero: Messages['Hero']; nav: Messages['Nav
         </h1>
         <p className="proof">{hero.PROOF}</p>
         <Sculpture label={hero.ROTATE} />
-        <p className="intro">{hero.INTRO}</p>
-        <p className="compact example">{hero.EXAMPLE}</p>
         <a className="primary email-action" href={'mailto:' + EMAIL}>
           {nav.EMAIL_ME}
           <ArrowUpRight />

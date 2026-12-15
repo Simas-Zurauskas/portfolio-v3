@@ -3,7 +3,7 @@ import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { portfolioMessages } from '@/messages';
 import type { Locale } from '@/types';
-import { Hero, WorkSection, SecuritySection, ExperienceSection, HireSection, ContactSection } from './sections';
+import { Hero, WorkSection, AgentsSection, SecuritySection, ExperienceSection, HireSection, ContactSection } from './sections';
 import { Page } from './Page';
 
 export default async function HomeScreen({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -19,12 +19,13 @@ export default async function HomeScreen({ params }: { params: Promise<{ locale:
         <main id="main">
           <Hero hero={copy.Hero} nav={copy.Nav} />
           <WorkSection copy={copy.Work} locale={locale} />
+          <AgentsSection copy={copy.Agents} skills={copy.Hero.SKILLS} />
           <SecuritySection copy={copy.Security} />
           <ExperienceSection copy={copy.Experience} />
-          <HireSection copy={copy.Hire} />
+          <HireSection copy={copy.Hire} emailMe={copy.Nav.EMAIL_ME} />
           <ContactSection />
         </main>
-        <Footer nav={copy.Nav} />
+        <Footer nav={copy.Nav} recaptcha={copy.Contact.RECAPTCHA} />
       </div>
     </Page>
   );

@@ -19,7 +19,12 @@ export type ProjectEntry = {
   linkUrl?: string;
 };
 
+/** The sections below the contact block, in the order a variant prints them. */
+export type SectionId = 'summary' | 'skills' | 'experience' | 'projects' | 'systems' | 'education';
+
 export type CV = {
+  /** Print order of the sections. Leave it out for the default order. */
+  sections?: SectionId[];
   header: {
     name: string;
     title: string;
@@ -41,7 +46,7 @@ export type CV = {
   summary: string;
   experience: ExperienceEntry[];
   projects: ProjectEntry[];
-  /** Agent skills and workflows of my own, shown as their own section. */
+  /** My own agent skills, shown under "How I work with agents". */
   systemsNote?: string;
   /** The public repository the note points to, clickable in the exported PDF. */
   systemsLinkLabel?: string;

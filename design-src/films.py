@@ -4,6 +4,7 @@ Requires the sibling design-lab checkout, Playwright with Chromium, and ffmpeg.
 Use --dark for the graphite studio and --proof for preview frames.
 Pass --mobile for the square phone compositions and their matching posters.
 Set RENDER_DIR to stage a complete export outside the site.
+Pass --only rep,kas to render some films, and --wide-shadow for the old phone floor shadow.
 """
 
 import os
@@ -22,6 +23,8 @@ assets = lab / "src/explorations/img"
 proof = "--proof" in sys.argv
 dark = "--dark" in sys.argv
 mobile = "--mobile" in sys.argv
+wide_shadow = "--wide-shadow" in sys.argv
+only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
 default = Path(tempfile.gettempdir()) / "pf-films" if proof else site / "public/images/work"
 out = Path(os.getenv("RENDER_DIR", default))
 out.mkdir(exist_ok=True, parents=True)
@@ -80,6 +83,24 @@ def dark_studio(src):
     return src
 
 
+def phone_shadow(src):
+    # The phones' cast shadow ran past the frame edges. Keep it short and close
+    # to the devices so the whole shadow stays inside the film at every size.
+    changes = [
+        ("float shadow=exp(-sq((offset.z+.33*key)/(.085+.44*key))-sq(key*1.58));",
+         "float shadow=exp(-sq((offset.z+.22*key)/(.065+.22*key))-sq(key*4.6));"),
+        ("+.20*exp(-dist*7.)", "+.15*exp(-dist*12.)"),
+    ]
+    for source, replacement in changes:
+        if source not in src:
+            raise ValueError(f"Missing shadow setting: {source}")
+        src = src.replace(source, replacement)
+    return src
+
+
+current = {"num": 0}
+
+
 def serve(route):
     key = route.request.url.split("http://films/")[1]
     if not key:
@@ -100,6 +121,8 @@ window.setup=async (id,w,h)=>{
         )
     if key == "set.js":
         src = (base / "round-12/studio/stage.js").read_text()
+        if current["num"] != 8 and not wide_shadow:
+            src = phone_shadow(src)
         if dark:
             src = dark_studio(src)
         src = src.replace(
@@ -137,6 +160,9 @@ with sync_playwright() as pw:
         args=["--enable-gpu", "--use-angle=metal", "--enable-unsafe-swiftshader"],
     )
     for name, num in [("strive", 8), ("rep", 9), ("kas", 7)]:
+        if only and name not in only:
+            continue
+        current["num"] = num
         if dark:
             name += "-dark"
         if mobile:

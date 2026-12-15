@@ -24,6 +24,7 @@ const featured = [
     film: 'rep',
     url: 'https://repperoni.com',
     app: 'com.repperoni',
+    appStore: 'https://apps.apple.com/app/id6821567565',
     images: ['repperoni_hero.png', 'repperoni_screens_1.png', 'repperoni_screens_2.png'],
     screens: ['rep-room', 'rep-home', 'rep-logpad', 'rep-rundown'],
   },
@@ -69,7 +70,7 @@ function PayrollPreview({ copy, locale }: WorkProps) {
   );
 }
 
-function Product({ project, copy }: { project: (typeof featured)[number]; copy: Work }) {
+function Product({ project, copy, locale }: { project: (typeof featured)[number]; copy: Work; locale: Locale }) {
   const entry = copy.PROJECTS[project.film];
   return (
     <article className={project.film === 'strive' ? 'lead' : 'app-panel'} id={'work-' + project.id}>
@@ -87,6 +88,7 @@ function Product({ project, copy }: { project: (typeof featured)[number]; copy: 
         </div>
         <div className="resources">
           <External href={project.url}>{entry.title}</External>
+          {'appStore' in project && locale === 'en' && <External href={project.appStore}>{copy.APP_STORE}</External>}
           {'app' in project && (
             <External href={'https://play.google.com/store/apps/details?id=' + project.app}>Google Play</External>
           )}
@@ -103,22 +105,29 @@ export function WorkSection({ copy, locale }: WorkProps) {
     <section id="work" className="chapter">
       <h2>{copy.TITLE}</h2>
       <div className="projects">
+        <Product project={featured[0]} copy={copy} locale={locale} />
+        <h3 className="compact apps-title">{copy.APPS}</h3>
+        <AppShowcase titles={[copy.PROJECTS.rep.title, copy.PROJECTS.kas.title]}>
+          <Product project={featured[1]} copy={copy} locale={locale} />
+          <Product project={featured[2]} copy={copy} locale={locale} />
+        </AppShowcase>
         <div className="row" id="work-internal-tool">
-          <h3 className="desktop">{internal.title}</h3>
-          <div>
+          <div className="tool-side">
+            <h3 className="desktop">{internal.title}</h3>
             <div className="compact">
               <p className="meta">{internal.context}</p>
               <h3>{internal.heading}</h3>
               <p>{internal.summary}</p>
             </div>
-            <p className="desktop">{internal.text}</p>
-            <p className="desktop">{internal.detail}</p>
             <Gallery title={internal.title} images={tool} screens={toolScreens} label={internal.gallery}>
               <PayrollPreview copy={copy} locale={locale} />
             </Gallery>
           </div>
+          <div className="desktop">
+            <p>{internal.text}</p>
+            <p>{internal.detail}</p>
+          </div>
         </div>
-        <Product project={featured[0]} copy={copy} />
         <div className="row" id="work-cyber-platform">
           <hgroup>
             <h3>{risk.title}</h3>
@@ -136,14 +145,10 @@ export function WorkSection({ copy, locale }: WorkProps) {
             </div>
           </div>
         </div>
-        <h3 className="compact apps-title">{copy.APPS}</h3>
-        <AppShowcase titles={[copy.PROJECTS.rep.title, copy.PROJECTS.kas.title]}>
-          <Product project={featured[1]} copy={copy} />
-          <Product project={featured[2]} copy={copy} />
-        </AppShowcase>
       </div>
       <div className="other">
         <h3>{copy.MORE}</h3>
+        <p className="other-note">{copy.MORE_NOTE}</p>
         <div className="desktop">
           <List items={copy.ITEMS} />
         </div>

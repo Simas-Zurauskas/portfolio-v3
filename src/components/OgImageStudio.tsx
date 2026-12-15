@@ -336,14 +336,22 @@ const ShareCard = styled.div`
   }
 
   div {
+    max-width: 700px;
     color: #61dbc0;
   }
 
-  span {
-    white-space: pre;
-    font-size: 82px;
+  h1 {
+    max-width: 640px;
+    margin: 0;
+    font-weight: 500;
+    font-size: 64px;
     line-height: 1.06;
     letter-spacing: -0.045em;
+  }
+
+  h1 span {
+    display: block;
+    text-wrap: balance;
   }
 `;
 
@@ -355,7 +363,11 @@ function PortfolioCard({ lithuanian }: { lithuanian: boolean }) {
         <strong>Simas Žurauskas</strong>
         {Nav.ROLE}
       </div>
-      <span>{Hero.TITLE.join('\n')}</span>
+      <h1>
+        {Hero.TITLE.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </h1>
     </ShareCard>
   );
 }

@@ -1,45 +1,39 @@
-import { ArrowDown, Download } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import type { Messages } from '@/messages';
+import { EMAIL } from '@/conf';
 import { Row, Disclosure, List } from '../../Shared';
 
-export function HireSection({ copy }: { copy: Messages['Hire'] }) {
+export function HireSection({ copy, emailMe }: { copy: Messages['Hire']; emailMe: string }) {
+  const cv = (
+    <a href="/Simas-Zurauskas-CV.pdf" download type="application/pdf">
+      {copy.CV} <Download aria-hidden="true" />
+    </a>
+  );
   return (
     <section className="chapter" id="hire">
       <h2>{copy.TITLE}</h2>
       <div className="row consulting">
-        <h3 className="desktop">{copy.WAYS[0].title}</h3>
+        <h3 className="desktop">{copy.OFFERS_LABEL}</h3>
         <div>
-          <p className="desktop">{copy.WAYS[0].text}</p>
-          <p className="compact">{copy.SHORT}</p>
-          <p className="compact remote">{copy.REMOTE}</p>
-          <Disclosure label={copy.OFFERS_LABEL}>
-            <List items={copy.OFFERS} />
-          </Disclosure>
+          <List items={copy.OFFERS} />
           <Disclosure label={copy.TERMS_LABEL}>
             <List items={copy.TERMS} />
           </Disclosure>
           <div className="compact">
             <Disclosure label={copy.OTHER}>
-              <p>{copy.TEAM}</p>
-              <a href="/Simas-Zurauskas-CV.pdf" download type="application/pdf">
-                {copy.CV} <Download aria-hidden="true" />
-              </a>
+              <List items={copy.WAYS} />
+              {cv}
             </Disclosure>
           </div>
-          <a className="desktop" href="#contact">
-            {copy.CTA}
-            <ArrowDown />
+          <a className="primary" href={'mailto:' + EMAIL}>
+            {emailMe}
+            <ArrowUpRight />
           </a>
         </div>
       </div>
       <div className="desktop">
-        <Row entry={copy.WAYS[1]} />
-        <Row entry={copy.WAYS[2]}>
-          <a href="/Simas-Zurauskas-CV.pdf" download type="application/pdf">
-            {copy.CV}
-            <Download aria-hidden="true" />
-          </a>
-        </Row>
+        <Row entry={copy.WAYS[0]} />
+        <Row entry={copy.WAYS[1]}>{cv}</Row>
       </div>
     </section>
   );

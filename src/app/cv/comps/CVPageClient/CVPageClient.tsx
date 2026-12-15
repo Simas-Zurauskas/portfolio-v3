@@ -9,7 +9,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 
-import type { ProjectEntry, VariantId } from './types';
+import type { ProjectEntry, SectionId, VariantId } from './types';
 import { cvVariants, variants } from './cvData';
 import {
   ContactBar,
@@ -67,6 +67,8 @@ const ProjectBlock: React.FC<{ project: ProjectEntry }> = ({ project }) => (
   </ProjectItem>
 );
 
+const DEFAULT_ORDER: SectionId[] = ['summary', 'skills', 'experience', 'projects', 'systems', 'education'];
+
 export const CVPageClient: React.FC = () => {
   const cvRef = useRef<HTMLDivElement>(null);
   const [activeVariant, setActiveVariant] = useState<VariantId>('general');
@@ -74,7 +76,8 @@ export const CVPageClient: React.FC = () => {
 
   const handlePrint = useReactToPrint({
     contentRef: cvRef,
-    documentTitle: activeVariant === 'public' ? 'Simas-Zurauskas-CV' : 'Simas_Zurauskas_CV',
+    // Also the PDF's Title field, so every copy carries the same name.
+    documentTitle: 'Simas-Zurauskas-CV',
     // Layout rules for print live in styles.ts (@media print). Only the page box is set here.
     pageStyle: `
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -97,6 +100,94 @@ export const CVPageClient: React.FC = () => {
       }
     `,
   });
+
+  const sections: Record<SectionId, React.ReactNode> = {
+    summary: (
+      <Section>
+        <SectionTitle>Summary</SectionTitle>
+        <Summary>{cv.summary}</Summary>
+      </Section>
+    ),
+    skills: (
+      <Section>
+        <SectionTitle>Skills</SectionTitle>
+        <SkillsContainer>
+          {cv.skills.map((group) => (
+            <SkillCategory key={group.category}>
+              <SkillLabel>{group.category}: </SkillLabel>
+              <SkillList>{group.items.join(', ')}</SkillList>
+            </SkillCategory>
+          ))}
+        </SkillsContainer>
+      </Section>
+    ),
+    experience: (
+      <Section>
+        <SectionTitle>Experience</SectionTitle>
+        <ExperienceList>
+          {cv.experience.map((e) => (
+            <ExperienceItem key={`${e.company}-${e.role}-${e.date}`}>
+              <ExperienceHeader>
+                <ExperienceRole>{e.role}</ExperienceRole>
+                <ExperienceDate>{e.date}</ExperienceDate>
+              </ExperienceHeader>
+              <ExperienceCompany>{e.company}</ExperienceCompany>
+              <ExperiencePoints>
+                {e.points.map((p) => (
+                  <ExperiencePoint key={p}>{p}</ExperiencePoint>
+                ))}
+              </ExperiencePoints>
+            </ExperienceItem>
+          ))}
+        </ExperienceList>
+      </Section>
+    ),
+    projects: (
+      <Section>
+        <SectionTitle>{cv.projects.length > 1 ? 'Own products' : 'Own product'}</SectionTitle>
+        <ProjectsList>
+          {cv.projects.map((p) => (
+            <ProjectBlock key={p.name} project={p} />
+          ))}
+        </ProjectsList>
+      </Section>
+    ),
+    systems: (
+      <Section>
+        <SectionTitle>How I work with agents</SectionTitle>
+        {cv.systemsNote && (
+          <SectionNote>
+            {cv.systemsNote}
+            {cv.systemsLinkUrl && cv.systemsLinkLabel && (
+              <>
+                {' '}
+                <a href={cv.systemsLinkUrl}>{cv.systemsLinkLabel}</a>
+              </>
+            )}
+          </SectionNote>
+        )}
+        <ProjectsList>
+          {cv.systems.map((p) => (
+            <ProjectBlock key={p.name} project={p} />
+          ))}
+        </ProjectsList>
+      </Section>
+    ),
+    education: (
+      <Section>
+        <SectionTitle>Education and languages</SectionTitle>
+        <EducationList>
+          {cv.education.map((e) => (
+            <EducationItem key={`${e.title}-${e.meta}`}>
+              <EducationTitle>{e.title}</EducationTitle>
+              <EducationMeta>{e.meta}</EducationMeta>
+            </EducationItem>
+          ))}
+          <LanguagesContainer>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</LanguagesContainer>
+        </EducationList>
+      </Section>
+    ),
+  };
 
   return (
     <PageWrapper>
@@ -153,90 +244,9 @@ export const CVPageClient: React.FC = () => {
           </ContactRow>
         </ContactBar>
 
-        {/* Summary */}
-        <Section>
-          <SectionTitle>Summary</SectionTitle>
-          <Summary>{cv.summary}</Summary>
-        </Section>
-
-        {/* Skills - categorized */}
-        <Section>
-          <SectionTitle>Skills</SectionTitle>
-          <SkillsContainer>
-            {cv.skills.map((group) => (
-              <SkillCategory key={group.category}>
-                <SkillLabel>{group.category}: </SkillLabel>
-                <SkillList>{group.items.join(', ')}</SkillList>
-              </SkillCategory>
-            ))}
-          </SkillsContainer>
-        </Section>
-
-        {/* Experience */}
-        <Section>
-          <SectionTitle>Experience</SectionTitle>
-          <ExperienceList>
-            {cv.experience.map((e) => (
-              <ExperienceItem key={`${e.company}-${e.role}-${e.date}`}>
-                <ExperienceHeader>
-                  <ExperienceRole>{e.role}</ExperienceRole>
-                  <ExperienceDate>{e.date}</ExperienceDate>
-                </ExperienceHeader>
-                <ExperienceCompany>{e.company}</ExperienceCompany>
-                <ExperiencePoints>
-                  {e.points.map((p) => (
-                    <ExperiencePoint key={p}>{p}</ExperiencePoint>
-                  ))}
-                </ExperiencePoints>
-              </ExperienceItem>
-            ))}
-          </ExperienceList>
-        </Section>
-
-        {/* Own product */}
-        <Section>
-          <SectionTitle>{cv.projects.length > 1 ? 'Own Products' : 'Own Product'}</SectionTitle>
-          <ProjectsList>
-            {cv.projects.map((p) => (
-              <ProjectBlock key={p.name} project={p} />
-            ))}
-          </ProjectsList>
-        </Section>
-
-        {/* Agent systems */}
-        <Section>
-          <SectionTitle>Agent Systems</SectionTitle>
-          {cv.systemsNote && (
-            <SectionNote>
-              {cv.systemsNote}
-              {cv.systemsLinkUrl && cv.systemsLinkLabel && (
-                <>
-                  {' '}
-                  <a href={cv.systemsLinkUrl}>{cv.systemsLinkLabel}</a>
-                </>
-              )}
-            </SectionNote>
-          )}
-          <ProjectsList>
-            {cv.systems.map((p) => (
-              <ProjectBlock key={p.name} project={p} />
-            ))}
-          </ProjectsList>
-        </Section>
-
-        {/* Education & languages */}
-        <Section>
-          <SectionTitle>Education & Languages</SectionTitle>
-          <EducationList>
-            {cv.education.map((e) => (
-              <EducationItem key={`${e.title}-${e.meta}`}>
-                <EducationTitle>{e.title}</EducationTitle>
-                <EducationMeta>{e.meta}</EducationMeta>
-              </EducationItem>
-            ))}
-            <LanguagesContainer>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</LanguagesContainer>
-          </EducationList>
-        </Section>
+        {(cv.sections ?? DEFAULT_ORDER).map((id) => (
+          <React.Fragment key={id}>{sections[id]}</React.Fragment>
+        ))}
       </CVContainer>
     </PageWrapper>
   );

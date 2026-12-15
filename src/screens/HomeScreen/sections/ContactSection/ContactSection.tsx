@@ -11,28 +11,6 @@ type Errors = Partial<Record<Field, string>>;
 type FieldElement = HTMLInputElement | HTMLTextAreaElement;
 type Status = 'idle' | 'pending' | 'success' | 'error' | 'unavailable';
 
-function LocalTime() {
-  const t = useTranslations('Contact');
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const clock = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Vilnius',
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZoneName: 'shortOffset',
-    });
-    const update = () => setTime(clock.format(new Date()));
-    update();
-    const timer = setInterval(update, 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return (
-    <p className="local-time">
-      {t('LOCAL')} <span>{time}</span>
-    </p>
-  );
-}
-
 function Email() {
   const t = useTranslations('Contact');
   const [state, setState] = useState<'COPY' | 'COPIED' | 'COPY_ERROR'>('COPY');
@@ -132,7 +110,6 @@ export function ContactSection() {
         <div>
           <p>{t('DESCRIPTION')}</p>
           <Email />
-          <LocalTime />
         </div>
         <form onSubmit={submit} noValidate aria-busy={pending}>
           {fields.map((field) => {
@@ -188,7 +165,6 @@ export function ContactSection() {
             <button type="submit" className="primary" disabled={pending}>
               {t(pending ? 'FORM.SUBMIT_LOADING' : 'FORM.SUBMIT')} <ArrowUpRight />
             </button>
-            <span>{t('FORM.REPLY_TIME')}</span>
           </div>
           <p ref={result} role="status" className={status === 'success' ? 'success' : 'error'}>
             {status === 'success'
@@ -198,15 +174,6 @@ export function ContactSection() {
                 : status === 'unavailable'
                   ? t('FORM.RECAPTCHA_NOT_READY')
                   : null}
-          </p>
-          <p className="notice">
-            <span>{t('RECAPTCHA.PROTECTED_BY')}</span>{' '}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-              {t('RECAPTCHA.PRIVACY')}
-            </a>{' '}
-            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
-              {t('RECAPTCHA.TERMS')}
-            </a>
           </p>
         </form>
       </div>

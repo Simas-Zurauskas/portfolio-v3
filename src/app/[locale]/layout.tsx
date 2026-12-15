@@ -12,7 +12,7 @@ const PERSON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Simas Žurauskas',
-  jobTitle: 'Tech Lead & AI Engineer',
+  jobTitle: 'Tech lead and applied AI engineer',
   url: BASE_URL,
   sameAs: ['https://www.linkedin.com/in/simas-zurauskas', 'https://github.com/Simas-Zurauskas'],
 };
@@ -31,11 +31,11 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
   const messages = await portfolioMessages(safeLocale);
   const meta = messages.Meta;
   const preview = {
-    url: safeLocale === 'lt' ? '/og-lt.png?v=portrait' : '/og.png?v=portrait',
+    url: safeLocale === 'lt' ? '/og-lt.png?v=checked' : '/og.png?v=checked',
     width: 1200,
     height: 630,
     type: 'image/png',
-    alt: `${PERSON_JSON_LD.name}, ${messages.Nav.ROLE} — ${messages.Hero.TITLE.join(' ')}`,
+    alt: `${PERSON_JSON_LD.name}, ${messages.Nav.ROLE.charAt(0).toLowerCase() + messages.Nav.ROLE.slice(1)}. ${messages.Hero.TITLE.join(' ')}`,
   };
   const path = safeLocale === 'lt' ? '/lt' : '/';
 
@@ -54,7 +54,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
       url: path,
       siteName: 'Simas Žurauskas',
       images: [preview],
-      locale: safeLocale === 'lt' ? 'lt_LT' : 'en_US',
+      locale: safeLocale === 'lt' ? 'lt_LT' : 'en_GB',
       type: 'website',
     },
     twitter: {

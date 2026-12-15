@@ -22,7 +22,7 @@ export function Sculpture({ label }: { label: string }) {
   return (
     <div className="sculpture">
       <Image priority unoptimized src="/images/probe.webp" width={1160} height={1160} alt="" />
-      <canvas ref={canvas} aria-label={label} tabIndex={-1} />
+      <canvas ref={canvas} role="img" aria-label={label} tabIndex={-1} />
     </div>
   );
 }

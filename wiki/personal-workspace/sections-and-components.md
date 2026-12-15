@@ -4,18 +4,19 @@
 
 | Section | Contents |
 | --- | --- |
-| Header and hero | Language switch, section links, business offer, live sculpture, email and public links |
-| Selected work | Three films and two client systems with engineering choices in the captions, plus nine short examples in `Work.ITEMS` |
-| Cybersecurity | Both menus link to `#security`. The section covers data access, the agency’s AI policy and independent review of security findings. |
-| Background | Portrait, languages, experience, stack and certificate |
-| Work with me | Projects, consulting, contracts and roles, plus four offers and their terms |
-| Contact and footer | [Contact form](contact-form.md), email, local time, social links and a return to the top |
+| Header and hero | Language switch, section links, headline, proof line, live sculpture, email, where Simas works, and a bar with a jump to the work and the public profiles. |
+| Selected work | Three films (Strive, Repperoni, Kas pirmas), then the design firm's system and the cyber-risk platform, with engineering choices in the captions, plus six short examples in `Work.ITEMS`. Repperoni's App Store link shows on the English page only. |
+| How I work with agents | `AgentsSection.tsx`, from `Agents` in the messages: written standards, a second agent checking changes, and where no model belongs. Both menus link to `#agents`. |
+| Security | Both menus link to `#security`. The section covers agent security: the platform built for security teams, agreed limits, running in the client's own cloud account, testing against attack, and EU law on bots. |
+| Background | Portrait, experience, stack and certificate |
+| Work with me | Four offers shown open, terms in a disclosure, one Email me button, then contract work and roles |
+| Contact and footer | [Contact form](contact-form.md), email, social links, a return to the top, and the short reCAPTCHA notice in the footer |
 
-The site describes agency work as part of the full-time role. Keep employers and confidential clients anonymous. Find the [CV download](cv-system.md#pdf-export) under Senior and lead roles on desktop or Joining your team on mobile. Both languages link to the public English PDF.
+The site describes agency work as part of the full-time role. Keep employers and confidential clients anonymous. Find the [CV download](cv-system.md#pdf-export) under Senior and lead roles on desktop or Contract work and roles on mobile. Both languages link to the public English PDF.
 
 ## Mobile layout
 
-At widths up to 900px, visitors see project tracking and payroll, Strive, the cyber risk platform and then the mobile apps. The payroll preview uses fictional figures and formats euros by language. The first three entries in `Work.ITEMS` appear below the apps. Visitors can expand the other six, project details, credentials and contract options in place.
+At widths up to 900px, Selected work keeps the desktop order: Strive, the mobile apps, project and pay tracking, then the cyber-risk platform. The pay preview uses fictional figures and formats euros by language, and shows at every width. The first three entries in `Work.ITEMS` appear below the platform. Visitors can expand the other three, project details, credentials and contract options in place.
 
 At widths up to 680px, `AppShowcase.tsx` lets visitors tap a name or swipe between Repperoni and Kas pirmas. On wider screens visitors see both apps on the page.
 
