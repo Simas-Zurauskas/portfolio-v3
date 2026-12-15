@@ -71,6 +71,37 @@ export function Nav({ skills }: { skills: string }) {
       document.removeEventListener('focusin', close);
     };
   }, [locale]);
+  // The open menu covers the screen, so the page behind must not move. overflow stops it everywhere
+  // except iOS, where a swipe the menu can't use itself still reaches the page.
+  useEffect(() => {
+    const menu = header.current!.querySelector<HTMLDetailsElement>('details.menu')!;
+    const panel = menu.querySelector<HTMLElement>('.menu-panel')!;
+    const root = document.documentElement;
+    const compact = window.matchMedia('(max-width: 900px)');
+    const hold = (e: TouchEvent) => {
+      if (e.touches.length > 1) return;
+      const scrolls = panel.scrollHeight > panel.clientHeight;
+      if (!scrolls || !panel.contains(e.target as Node)) e.preventDefault();
+    };
+    const unlock = () => {
+      root.style.overflow = '';
+      document.removeEventListener('touchmove', hold);
+    };
+    const sync = () => {
+      if (!compact.matches) menu.open = false;
+      unlock();
+      if (!menu.open) return;
+      root.style.overflow = 'hidden';
+      document.addEventListener('touchmove', hold, { passive: false });
+    };
+    menu.addEventListener('toggle', sync);
+    compact.addEventListener('change', sync);
+    return () => {
+      menu.removeEventListener('toggle', sync);
+      compact.removeEventListener('change', sync);
+      unlock();
+    };
+  }, []);
   const language = (
     <a
       className="locale"

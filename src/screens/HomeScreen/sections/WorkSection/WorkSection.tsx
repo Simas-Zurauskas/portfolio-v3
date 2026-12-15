@@ -1,8 +1,8 @@
+import { Plus } from 'lucide-react';
 import type { Locale } from '@/types';
 import type { Messages } from '@/messages';
 import { Disclosure, External, List } from '../../Shared';
 import { Gallery } from './comps/Gallery';
-import { AppShowcase } from './comps/AppShowcase';
 import { Film } from './comps/Film';
 
 const featured = [
@@ -106,11 +106,8 @@ export function WorkSection({ copy, locale }: WorkProps) {
       <h2>{copy.TITLE}</h2>
       <div className="projects">
         <Product project={featured[0]} copy={copy} locale={locale} />
-        <h3 className="compact apps-title">{copy.APPS}</h3>
-        <AppShowcase titles={[copy.PROJECTS.rep.title, copy.PROJECTS.kas.title]}>
-          <Product project={featured[1]} copy={copy} locale={locale} />
-          <Product project={featured[2]} copy={copy} locale={locale} />
-        </AppShowcase>
+        <Product project={featured[1]} copy={copy} locale={locale} />
+        <Product project={featured[2]} copy={copy} locale={locale} />
         <div className="row" id="work-internal-tool">
           <div className="tool-side">
             <h3 className="desktop">{internal.title}</h3>
@@ -130,9 +127,9 @@ export function WorkSection({ copy, locale }: WorkProps) {
         </div>
         <div className="row" id="work-cyber-platform">
           <hgroup>
+            <p className="compact">{risk.context}</p>
             <h3>{risk.title}</h3>
             <p className="desktop">{risk.role}</p>
-            <p className="compact">{risk.context}</p>
           </hgroup>
           <div>
             <p className="desktop">{risk.text}</p>
@@ -158,7 +155,7 @@ export function WorkSection({ copy, locale }: WorkProps) {
             <summary>
               <span>{copy.EXPAND}</span>
               <span>{copy.COLLAPSE}</span>
-              <span aria-hidden="true">+</span>
+              <Plus />
             </summary>
             <List items={copy.ITEMS.slice(3)} />
           </details>

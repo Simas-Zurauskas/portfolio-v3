@@ -33,8 +33,7 @@
     "JUMP": "See what I’ve built",
     "SKILLS": "Agent skills on GitHub",
     "LINKS": "Public work and profile",
-    "ROTATE": "3D sculpture. Drag or use arrow keys to rotate. Home resets the view.",
-    "WORK": "View work"
+    "ROTATE": "3D sculpture. Drag or use arrow keys to rotate. Home resets the view."
   },
   "Work": {
     "TITLE": "Selected work",
@@ -121,9 +120,8 @@
     "EXIT_FULL": "Exit full screen",
     "ZOOM": "Zoom in",
     "FIT": "Zoom out",
-    "EXPAND": "Show 3 more projects",
+    "EXPAND": "Show more projects",
     "COLLAPSE": "Show fewer projects",
-    "APPS": "Mobile apps",
     "SAMPLE": "Sample data",
     "APPROVED": "Approved",
     "PAY": "Pay",

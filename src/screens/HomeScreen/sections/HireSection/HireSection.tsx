@@ -1,11 +1,15 @@
 import { ArrowUpRight, Download } from 'lucide-react';
 import type { Messages } from '@/messages';
+import type { Locale } from '@/types';
 import { EMAIL } from '@/conf';
 import { Row, Disclosure, List } from '../../Shared';
 
-export function HireSection({ copy, emailMe }: { copy: Messages['Hire']; emailMe: string }) {
+// Exported from /cv with Download PDF, one file per language.
+const cvFile: Record<Locale, string> = { en: '/Simas-Zurauskas-CV.pdf', lt: '/Simas-Zurauskas-CV-LT.pdf' };
+
+export function HireSection({ copy, emailMe, locale }: { copy: Messages['Hire']; emailMe: string; locale: Locale }) {
   const cv = (
-    <a href="/Simas-Zurauskas-CV.pdf" download type="application/pdf">
+    <a href={cvFile[locale]} download type="application/pdf">
       {copy.CV} <Download aria-hidden="true" />
     </a>
   );

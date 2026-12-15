@@ -1,22 +1,18 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { useReactToPrint } from 'react-to-print';
-import { Printer, Mail, Globe, MapPin, Linkedin, Github, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download } from 'lucide-react';
 
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+import { cvFont } from '../../fonts/cvFont';
 
-import type { ProjectEntry, SectionId, VariantId } from './types';
-import { cvVariants, variants } from './cvData';
+import type { CVLang, ProjectEntry } from './types';
+import { cvByLang, cvLangs } from './cvData';
 import {
+  CVContainer,
   ContactBar,
   ContactItem,
   ContactRow,
   Controls,
-  CVContainer,
   EducationItem,
   EducationList,
   EducationMeta,
@@ -29,11 +25,13 @@ import {
   ExperiencePoint,
   ExperiencePoints,
   ExperienceRole,
+  ExportNote,
   Header,
   LanguagesContainer,
   Name,
   PageWrapper,
   PrintButton,
+  PrintPage,
   ProjectDesc,
   ProjectHeader,
   ProjectItem,
@@ -41,7 +39,6 @@ import {
   ProjectMeta,
   ProjectName,
   ProjectsList,
-  PRINT_MARGIN,
   Section,
   SectionNote,
   SectionTitle,
@@ -67,50 +64,46 @@ const ProjectBlock: React.FC<{ project: ProjectEntry }> = ({ project }) => (
   </ProjectItem>
 );
 
-const DEFAULT_ORDER: SectionId[] = ['summary', 'skills', 'experience', 'projects', 'systems', 'education'];
+type Props = { initialLang?: CVLang };
 
-export const CVPageClient: React.FC = () => {
-  const cvRef = useRef<HTMLDivElement>(null);
-  const [activeVariant, setActiveVariant] = useState<VariantId>('general');
-  const cv = cvVariants[activeVariant];
+export const CVPageClient: React.FC<Props> = ({ initialLang = 'en' }) => {
+  const [lang, setLang] = useState<CVLang>(initialLang);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const cv = cvByLang[lang];
+  const fileName = lang === 'en' ? 'Simas-Zurauskas-CV.pdf' : 'Simas-Zurauskas-CV-LT.pdf';
 
-  const handlePrint = useReactToPrint({
-    contentRef: cvRef,
-    // Also the PDF's Title field, so every copy carries the same name.
-    documentTitle: 'Simas-Zurauskas-CV',
-    // Layout rules for print live in styles.ts (@media print). Only the page box is set here.
-    pageStyle: `
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-      @page {
-        size: A4;
-        margin: ${PRINT_MARGIN};
-      }
-      @media print {
-        html,
-        body {
-          background: #ffffff !important;
-        }
-        body {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-        * {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-        }
-      }
-    `,
-  });
+  // The PDF is rendered on the dev server by headless Chrome (src/app/cv/pdf/route.ts), so every
+  // export has the same page box, footer, fonts and file name, whatever browser asks for it.
+  const downloadPdf = async () => {
+    setExporting(true);
+    setExportError(null);
+    try {
+      const res = await fetch(`/cv/pdf?lang=${lang}`);
+      if (!res.ok) throw new Error(await res.text());
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'The PDF could not be made.');
+    } finally {
+      setExporting(false);
+    }
+  };
 
-  const sections: Record<SectionId, React.ReactNode> = {
+  const sections = {
     summary: (
       <Section>
-        <SectionTitle>Summary</SectionTitle>
+        <SectionTitle>{cv.labels.summary}</SectionTitle>
         <Summary>{cv.summary}</Summary>
       </Section>
     ),
     skills: (
       <Section>
-        <SectionTitle>Skills</SectionTitle>
+        <SectionTitle>{cv.labels.skills}</SectionTitle>
         <SkillsContainer>
           {cv.skills.map((group) => (
             <SkillCategory key={group.category}>
@@ -123,7 +116,7 @@ export const CVPageClient: React.FC = () => {
     ),
     experience: (
       <Section>
-        <SectionTitle>Experience</SectionTitle>
+        <SectionTitle>{cv.labels.experience}</SectionTitle>
         <ExperienceList>
           {cv.experience.map((e) => (
             <ExperienceItem key={`${e.company}-${e.role}-${e.date}`}>
@@ -144,7 +137,7 @@ export const CVPageClient: React.FC = () => {
     ),
     projects: (
       <Section>
-        <SectionTitle>{cv.projects.length > 1 ? 'Own products' : 'Own product'}</SectionTitle>
+        <SectionTitle>{cv.labels.projects}</SectionTitle>
         <ProjectsList>
           {cv.projects.map((p) => (
             <ProjectBlock key={p.name} project={p} />
@@ -154,7 +147,7 @@ export const CVPageClient: React.FC = () => {
     ),
     systems: (
       <Section>
-        <SectionTitle>How I work with agents</SectionTitle>
+        <SectionTitle>{cv.labels.systems}</SectionTitle>
         {cv.systemsNote && (
           <SectionNote>
             {cv.systemsNote}
@@ -175,7 +168,7 @@ export const CVPageClient: React.FC = () => {
     ),
     education: (
       <Section>
-        <SectionTitle>Education and languages</SectionTitle>
+        <SectionTitle>{cv.labels.education}</SectionTitle>
         <EducationList>
           {cv.education.map((e) => (
             <EducationItem key={`${e.title}-${e.meta}`}>
@@ -183,7 +176,7 @@ export const CVPageClient: React.FC = () => {
               <EducationMeta>{e.meta}</EducationMeta>
             </EducationItem>
           ))}
-          <LanguagesContainer>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</LanguagesContainer>
+          <LanguagesContainer>{cv.languages}</LanguagesContainer>
         </EducationList>
       </Section>
     ),
@@ -191,19 +184,34 @@ export const CVPageClient: React.FC = () => {
 
   return (
     <PageWrapper>
+      <PrintPage $font={cvFont.style.fontFamily} $name={cv.header.name} $page={cv.labels.page} />
       <Controls>
-        {variants.map((v) => (
-          <VariantButton key={v.id} $active={activeVariant === v.id} onClick={() => setActiveVariant(v.id)}>
-            {v.label}
+        {cvLangs.map((l) => (
+          <VariantButton
+            key={l.id}
+            lang={l.id}
+            $active={lang === l.id}
+            aria-pressed={lang === l.id}
+            onClick={() => setLang(l.id)}
+          >
+            {l.label}
           </VariantButton>
         ))}
-        <PrintButton onClick={() => handlePrint()}>
-          <Printer />
-          Print / Save PDF
+        <PrintButton
+          href={`/cv/pdf?lang=${lang}`}
+          onClick={(e) => {
+            e.preventDefault();
+            void downloadPdf();
+          }}
+          aria-disabled={exporting}
+        >
+          <Download aria-hidden />
+          {exporting ? 'Making PDF…' : 'Download PDF'}
         </PrintButton>
       </Controls>
+      {exportError && <ExportNote role="alert">{exportError}</ExportNote>}
 
-      <CVContainer ref={cvRef}>
+      <CVContainer data-cv lang={cv.lang}>
         {/* Header */}
         <Header>
           <Name>{cv.header.name}</Name>
@@ -214,39 +222,31 @@ export const CVPageClient: React.FC = () => {
         <ContactBar>
           <ContactRow>
             <ContactItem>
-              <MapPin />
               <span>{cv.contact.location}</span>
             </ContactItem>
             <ContactItem>
-              <Mail />
               <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a>
             </ContactItem>
-            {cv.contact.phone && (
-              <ContactItem>
-                <Phone />
-                <a href={`tel:${cv.contact.phone.replaceAll(' ', '')}`}>{cv.contact.phone}</a>
-              </ContactItem>
-            )}
           </ContactRow>
           <ContactRow>
             <ContactItem>
-              <Globe />
               <a href={cv.contact.websiteUrl}>{cv.contact.websiteLabel}</a>
             </ContactItem>
             <ContactItem>
-              <Linkedin />
               <a href={cv.contact.linkedinUrl}>{cv.contact.linkedinLabel}</a>
             </ContactItem>
             <ContactItem>
-              <Github />
               <a href={cv.contact.githubUrl}>{cv.contact.githubLabel}</a>
             </ContactItem>
           </ContactRow>
         </ContactBar>
 
-        {(cv.sections ?? DEFAULT_ORDER).map((id) => (
-          <React.Fragment key={id}>{sections[id]}</React.Fragment>
-        ))}
+        {sections.summary}
+        {sections.skills}
+        {sections.experience}
+        {sections.projects}
+        {sections.systems}
+        {sections.education}
       </CVContainer>
     </PageWrapper>
   );

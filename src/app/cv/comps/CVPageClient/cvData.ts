@@ -1,18 +1,33 @@
-import type { CV, CVVariant, ExperienceEntry, ProjectEntry, SectionId, VariantId } from './types';
+import type { CV, CVLang } from './types';
 
-// Every number and client description below was checked against commit history or a primary
-// document before it went in (review: wiki-port/cv-review, 15 December 2026). Client names under
-// NDA are replaced with a description of the client. Keep it that way when editing: a precise
-// modest claim beats a vague grand one. The CV says what the website says, in the same words
-// where it can (src/messages/en.json).
-// Each variant must still print on two A4 pages, so adding a line means cutting one.
+// One CV, in English and Lithuanian. The website links it for download, so it has no phone number.
+//
+// Every number and client description was checked against commit history or a primary document
+// (review: wiki-port/research/2026-12-15-cv-review). Clients under NDA are described, never named.
+// The CV says what the website says, in the same words where it can (src/messages/en.json and
+// lt.json). Keep the two languages saying the same facts: change one, change the other.
+// Each language must print on two A4 pages, with the page break between roles, not inside one.
+//
+// Facts that are easy to get wrong:
+// - Agent board (review-log.md, 30 Nov to 8 Dec 2026): 82 development cards, 32 sent back, all 32
+//   approved after fixes. Review agents checked them. Do not say a person approved every merge: in
+//   the 7-8 December night run the operator session approved cards itself. Never "a person reviewed
+//   every change".
+// - AI policy (dated August 2026): since 28 November 2026 board cards ship on a person's approval on
+//   the board, so do not say a person reviews every change.
+// - Cyber-risk platform: "main engineer" holds for the frontend only (82%, 85% and 68% of its
+//   commits in 2024-2026; under half of the whole platform's; none in its AI engine).
+// - Video app: no import count (the only figure is a full backup), no handover date (not confirmed).
+// - Client work ended in 2026 (bank) and 2025 (insurers): past tense, never "led", never names.
+// - Design firm: never named, never "payroll". Its AI proposals are designed, not built; no model ran.
+// - Strive: the newer model costs the same per token but needs about a third more tokens.
+// - Repperoni: Google Play since 4 December 2026, App Store outside the EU; agents worked from the
+//   spec in Notion, not from a task board. About 1,000 test files.
+// - Kas pirmas: no AI label (owner decision, 27 October 2026); the rules engine covers junction
+//   questions only; Google Play only.
+// - Languages: Swift (small Expo modules) is left off, as on the site. PHP rests on client work.
 
-// ─── Shared data ───────────────────────────────────────────────
-
-const contact: CV['contact'] = {
-  location: 'Klaipėda, Lithuania',
-  email: 'hello@simaszurauskas.com',
-  phone: '+370 666 97781',
+const links = {
   websiteLabel: 'simaszurauskas.com',
   websiteUrl: 'https://simaszurauskas.com',
   linkedinLabel: 'linkedin.com/in/simas-zurauskas',
@@ -21,327 +36,292 @@ const contact: CV['contact'] = {
   githubUrl: 'https://github.com/Simas-Zurauskas',
 };
 
-const languages: CV['languages'] = [
-  { name: 'English', level: 'fluent' },
-  { name: 'Lithuanian', level: 'native' },
-];
+const systemsLink = {
+  systemsLinkLabel: 'github.com/Simas-Zurauskas/agent-skills',
+  systemsLinkUrl: 'https://github.com/Simas-Zurauskas/agent-skills',
+};
 
-const education: CV['education'] = [
-  {
-    title: 'Turing College, AI Engineering',
-    meta: '2025 · 200+ hours · LLMs, RAG and agents · certificate TC2506108004',
+const productLinks = {
+  strive: { linkLabel: 'strive-learning.com', linkUrl: 'https://www.strive-learning.com' },
+  repperoni: { linkLabel: 'repperoni.com', linkUrl: 'https://repperoni.com' },
+  kasPirmas: { linkLabel: 'kaspirmas.lt', linkUrl: 'https://kaspirmas.lt' },
+};
+
+const NAME = 'Simas Žurauskas';
+const NBSP = ' ';
+
+// ─── English ───────────────────────────────────────────────────
+
+const en: CV = {
+  lang: 'en',
+  labels: {
+    summary: 'Summary',
+    skills: 'Skills',
+    experience: 'Experience',
+    projects: 'Own products',
+    systems: 'How I work with agents',
+    education: 'Education and languages',
+    page: ['Page ', ' of '],
   },
-];
-
-// Every item is backed by an entry below or by a product's code. "Evals": the agent skills are
-// tested against runs without them; Strive and the video app track cost per run.
-const skills: CV['skills'] = [
-  {
-    category: 'Applied AI',
-    items: ['LangGraph', 'LangChain', 'LLM APIs (Anthropic, OpenAI)', 'RAG (Pinecone)', 'evals', 'cost tracking'],
-  },
-  {
-    category: 'Agentic engineering',
-    items: ['Claude Code', 'Codex', 'MCP', 'agent skills', 'multi-agent workflows', 'AI code review'],
-  },
-  {
-    category: 'Web and mobile',
-    items: ['TypeScript', 'React', 'Next.js', 'Apollo GraphQL', 'React Native', 'Expo'],
-  },
-  {
-    category: 'Backend',
-    items: ['Node.js', 'Express', 'MongoDB', 'REST', 'OpenAPI', 'Stripe'],
-  },
-  {
-    category: 'DevOps and testing',
-    items: ['AWS (S3, EC2, Fargate)', 'Docker', 'GitHub Actions', 'Vercel', 'Vitest', 'Cypress', 'Playwright'],
-  },
-];
-
-// ─── Experience entries ────────────────────────────────────────
-
-// The Radical Company title changed from Full-Stack Developer to Tech Lead & AI Engineer in 2026.
-// To show the month, set this to e.g. 'Sep 2026'.
-const RADICAL_TITLE_CHANGE = '2026';
-const RADICAL = 'Radical Company · UK · Remote · Full-time';
-
-const radicalLead = (points: string[]): ExperienceEntry => ({
-  role: 'Tech lead and AI engineer',
-  date: `${RADICAL_TITLE_CHANGE} – Present`,
-  company: RADICAL,
-  points,
-});
-
-const radicalDev = (points: string[]): ExperienceEntry => ({
-  role: 'Full-stack developer',
-  date: `2021 – ${RADICAL_TITLE_CHANGE}`,
-  company: RADICAL,
-  points,
-});
-
-const frontIT = (points: string[]): ExperienceEntry => ({
-  role: 'Mobile engineer',
-  date: '2025 – 2026',
-  company: 'FrontIT · Lithuania · Remote · Part-time',
-  points,
-});
-
-const freelance = (points: string[]): ExperienceEntry => ({
-  role: 'Freelance engineer',
-  date: '2023 – Present',
-  company: 'Self-employed · Lithuania · Remote',
-  points,
-});
-
-// ─── Bullet pool ───────────────────────────────────────────────
-// Written once and picked per variant, so the same fact never reads two ways. The public
-// variant uses the same strings with the employer's name taken out (see `anonymise`).
-
-const lead = {
-  // The policy page dates from August 2026. Since 28 November 2026 agent-board cards ship on a
-  // person's approval on the board, so do not write that a person reviews every change.
-  policy:
-    'Wrote the AI development policy Radical Company adopted in August 2026: which tools may see which data, an approved plan before coding and a person’s approval before any change ships.',
-  // review-log.md, 30 Nov to 8 Dec 2026: 82 distinct development cards, 32 with a fix verdict,
-  // each approved after revision. Review agents checked each card; Simas approved the merge by
-  // moving the card. Never "a person reviewed every change".
-  board:
-    'Connected a Notion task board to AI agents that build, test and document changes to an internal app. In nine days, review agents checked 82 development tasks and sent 32 back; all 32 passed after fixes, and nothing merged until I approved it on the board.',
-  // Handed over on 17 November 2026. The import count is left out: the only number is a full
-  // backup of the old database, not a count of what moved.
-  aiVideo:
-    'Rebuilt a family AI video app as its sole engineer and handed it over in November 2026: a job queue across several image and video providers, a vision model that screens uploads for safety, and cost tracked per job.',
-};
-
-const dev = {
-  // Simas wrote 82%, 85% and 68% of non-merge commits in 2024, 2025 and 2026 (git log).
-  cyber:
-    'Main engineer since late 2023 on a cyber-risk platform I joined in 2021, writing most of each year’s changes: a TypeScript, React and Apollo GraphQL frontend with Cypress end-to-end tests.',
-  reports:
-    'Built its report service on AWS Fargate: one risk assessment becomes the board’s PDF, PowerPoint and Word reports, with charts rendered on the server and no browser in the container.',
-  // The bank work ended in February 2026 and the insurer work in September 2025: past tense only.
-  // Never "led", never the bank's or insurers' names.
-  clients:
-    'Since 2022, lead or sole engineer on other client projects: a working capital planning tool for a UK bank and software for several insurers, including a claims portal.',
-  storybook:
-    'Shipped client LLM products from 2025, including a storybook generator that turns a photo of a child’s toy into a character that stays recognisable on every page.',
-};
-
-const fleet = {
-  team: 'Worked on a React Native Android app and built its Kotlin modules for HERE Maps navigation and background GPS.',
-  gps: 'Traced an 18-hour GPS gap to Android restarting the tracking service. Moved recovery into native code and verified it on drivers’ tablets.',
-};
-
-// The client is a building-design firm and is not named. Never call the system "payroll" in public
-// text. Facts: wiki-port/research/07-internal-tool-case.md (checked 10 and 15 December 2026).
-const solo = {
-  tool: 'Sole engineer on a building-design firm’s project tracking system. Project leads report progress and outside engineers get their own view; once the owner approves the work, it calculates monthly pay and bonuses.',
-  ownership: 'The firm’s owner and I decide what to build next. I handle releases and support.',
-  // "More than half" is the approved wording; the figures are estimates from hosting prices.
-  hardening:
-    'In November 2026 added about 240 automated tests, moved it from Node 16 to 24 and to a new server without logging anyone out, and cut its hosting cost by more than half.',
-  // Nothing from the audit is built yet, and no model was run. Keep "designed" in the wording.
-  audit:
-    'Audited where AI could help the system and designed the two strongest ideas, testing them by hand on real notes. Most of the value was plain software, and AI stays away from pay.',
-};
-
-// ─── Own products ───────────────────────────────────────────────
-
-const strive: ProjectEntry = {
-  name: 'Strive',
-  meta: 'Founder · AI course builder',
-  linkLabel: 'strive-learning.com',
-  linkUrl: 'https://www.strive-learning.com',
-  // The newer model costs the same per token but needs about a third more tokens for the same text
-  // (Strive ai-upgrade PLAN.md). Never write that token prices rose.
-  description:
-    'Learners upload notes, slides or recordings, and LangGraph agents build lessons, quizzes and a tutor from them. I built and run it, and track what every course costs to generate. When a better model needed about a third more tokens for the same text, I kept prices the same for learners and took the cost from my margin.',
-};
-
-// No AI label on Kas pirmas (owner decision, 27 October 2026). The rules engine covers junction
-// questions only. Google Play since 13 November 2026; not on the App Store yet.
-const kasPirmas: ProjectEntry = {
-  name: 'Kas pirmas',
-  meta: 'Founder · Driving theory practice',
-  linkLabel: 'kaspirmas.lt',
-  linkUrl: 'https://kaspirmas.lt',
-  description:
-    'I built it alone and shipped it to Google Play ten weeks after the first commit: the Python content pipeline, the React Native app and an on-phone rules engine for junction questions. It works offline and shows the traffic rule behind each answer.',
-};
-
-// Built with one other person from 24 September 2026. Google Play since 4 December 2026; the App
-// Store outside the EU (Apple holds the EU release on the trader declaration). About 1,000 test
-// files in rep-app.
-const repperoni: ProjectEntry = {
-  name: 'Repperoni',
-  meta: 'Co-creator · Private challenges for friends',
-  linkLabel: 'repperoni.com',
-  linkUrl: 'https://repperoni.com',
-  description:
-    'Live on Google Play and, outside the EU, on the App Store. Two of us built it from September 2026: AI agents took tasks from a Notion board and wrote the code, design and documentation, and a separate agent reviewed the code. We decided what to build and tested it on our phones. It runs on about 1,000 automated test files.',
-};
-
-// ─── How I work with agents ────────────────────────────────────
-// My own skills for Claude Code and Codex (~/dev/ai/SKILLS). Each entry is named by what it does,
-// with the skill's name in the meta, so a reader can find it in the public repository.
-
-const wikiSystem: ProjectEntry = {
-  name: 'Codebase maps',
-  meta: 'wiki-system',
-  description:
-    'Shows coding agents where a feature starts and what it depends on. Used across Radical Company project workspaces. I tested its unattended GitHub Actions run in 18 failure scenarios; it ignored a prompt injection planted in the code.',
-};
-
-const engRulebook: ProjectEntry = {
-  name: 'Standards and audits',
-  meta: 'eng-rulebook',
-  description:
-    'Engineering standards and codebase audits for coding agents. A second agent must confirm each serious finding before it is reported.',
-};
-
-const blueprint: ProjectEntry = {
-  name: 'Requirements',
-  meta: 'blueprint',
-  description:
-    'Turns client notes into requirements. Each one cites its source, is marked as a default or becomes a question for the client.',
-};
-
-// Same claims as the site's "How I work with agents" (Agents.INTRO, ITEMS[0], ITEMS[1]).
-const systemsNote =
-  'Agents write most of my code, to standards I’ve written and tested against runs without them. The agent that builds a change never approves it. Eight of these skills are public:';
-const systemsLinkLabel = 'github.com/Simas-Zurauskas/agent-skills';
-const systemsLinkUrl = 'https://github.com/Simas-Zurauskas/agent-skills';
-const systems = [wikiSystem, engRulebook, blueprint];
-
-// ─── Variants ──────────────────────────────────────────────────
-
-export const variants: CVVariant[] = [
-  { id: 'general', label: 'General' },
-  { id: 'freelance', label: 'Freelance' },
-  { id: 'fulltime', label: 'Full-time' },
-  { id: 'contract', label: 'Contract' },
-  { id: 'public', label: 'Public' },
-];
-
-// The label is always followed by the languages that shipped, so screens still find them. Same
-// wording as the site (Experience.STACK). Kotlin: the FrontIT Android modules. Python: the Kas pirmas
-// content pipeline. PHP: client work under NDA, so it is not named or described. Swift ships only in
-// small Expo native modules, so it stays off until the owner decides, on the site and here alike.
-const rangeLine = 'I’m language-agnostic and work mainly in TypeScript; I’ve also shipped Kotlin, Python and PHP.';
-
-// The site's title and headline, word for word (Meta.TITLE, Nav.ROLE, Hero.TITLE).
-const header = { name: 'Simas Žurauskas', title: 'Tech lead and applied AI engineer' };
-const headline = 'I build products with AI agents and check their work before it ships.';
-
-const shared = {
-  header,
-  contact,
-  skills,
-  languages,
-  education,
-  projects: [strive, repperoni, kasPirmas],
-  systemsNote,
-  systemsLinkLabel,
-  systemsLinkUrl,
-  systems,
-};
-
-// Client buyers judge shipped work first and tool names last; employers and screens read skills
-// and history first.
-const productsFirst: SectionId[] = ['summary', 'projects', 'experience', 'systems', 'skills', 'education'];
-const methodFirst: SectionId[] = ['summary', 'skills', 'experience', 'systems', 'projects', 'education'];
-
-// The public PDF is linked from the website, which names no employer: same facts, no names.
-const anonymise = (text: string) =>
-  text
-    .replace('Radical Company adopted', 'the agency adopted')
-    .replace(' Used across Radical Company project workspaces.', '');
-
-export const cvVariants: Record<VariantId, CV> = {
-  public: {
-    ...shared,
-    contact: {
-      location: contact.location,
-      email: contact.email,
-      websiteLabel: contact.websiteLabel,
-      websiteUrl: contact.websiteUrl,
-      linkedinLabel: contact.linkedinLabel,
-      linkedinUrl: contact.linkedinUrl,
-      githubLabel: contact.githubLabel,
-      githubUrl: contact.githubUrl,
+  header: { name: NAME, title: 'Tech lead and applied AI engineer' },
+  contact: { location: 'Klaipėda, Lithuania', email: 'hello@simaszurauskas.com', ...links },
+  summary:
+    'I build products with AI agents and check their work before it ships. At Radical Company, a UK software agency, I lead development of a cyber-risk platform and wrote the rules our engineers follow when they build with AI agents. I’m language-agnostic and work mainly in TypeScript; I’ve also shipped Kotlin, Python and PHP.',
+  skills: [
+    {
+      category: 'Applied AI',
+      items: ['LangGraph', 'LangChain', 'LLM APIs (Anthropic, OpenAI)', 'RAG (Pinecone)', 'evals', 'cost tracking'],
     },
-    summary: `${headline} In my full-time role at a UK software agency, I lead development of a cyber-risk platform and wrote the rules our engineers follow when they build with AI agents. I work remotely from Lithuania with UK, EU and US teams. ${rangeLine}`,
-    experience: [
-      {
-        role: 'Full-stack developer, then tech lead and AI engineer',
-        company: 'Software agency · UK · Remote · Full-time',
-        date: '2021 – Present',
-        points: [dev.cyber, dev.reports, anonymise(lead.policy), lead.aiVideo, dev.storybook, dev.clients],
-      },
-      freelance([solo.tool, solo.ownership, solo.audit]),
-      {
-        role: 'Mobile engineer',
-        date: '2025 – 2026',
-        company: 'Software company · Lithuania · Remote · Part-time',
-        points: [fleet.team, fleet.gps],
-      },
-    ],
-    systems: systems.map((s) => ({ ...s, description: anonymise(s.description) })),
-    education: [{ title: 'Turing College, AI Engineering', meta: '2025 · 200+ hours · LLMs, RAG and agents' }],
-  },
-
-  // ── General ────────────────────────────────────────────────
-  general: {
-    ...shared,
-    summary: `${headline} At Radical Company, a UK software agency, I lead development of a cyber-risk platform and wrote the rules our engineers follow when they build with AI agents. ${rangeLine}`,
-    experience: [
-      radicalLead([lead.policy, lead.board, lead.aiVideo]),
-      radicalDev([dev.cyber, dev.reports, dev.clients]),
-      freelance([solo.tool]),
-      frontIT([fleet.team, fleet.gps]),
-    ],
-  },
-
-  // ── Freelance ──────────────────────────────────────────────
-  // For a founder or small company buying a product, an AI feature or an internal tool.
-  freelance: {
-    ...shared,
-    sections: productsFirst,
-    summary: `I build products with AI agents and check their work before it ships: web, mobile, backend and the AI features inside them. I also keep them running: a building-design firm has run its projects and monthly pay on my software since 2023. I work remotely from Lithuania with UK, EU and US teams. ${rangeLine}`,
-    experience: [
-      freelance([solo.tool, solo.hardening, solo.audit]),
-      radicalLead([lead.board, lead.aiVideo]),
-      radicalDev([dev.cyber, dev.clients, dev.storybook]),
-      frontIT([fleet.team]),
-    ],
-  },
-
-  // ── Full-time ──────────────────────────────────────────────
-  fulltime: {
-    ...shared,
-    summary: `${headline} At Radical Company I lead development of a cyber-risk platform I’ve worked on since 2021, and I wrote the AI development policy our engineers follow. ${rangeLine}`,
-    experience: [
-      radicalLead([lead.policy, lead.board, lead.aiVideo]),
-      radicalDev([dev.cyber, dev.reports, dev.clients]),
-      freelance([solo.tool, solo.hardening]),
-      frontIT([fleet.team, fleet.gps]),
-    ],
-  },
-
-  // ── Contract / B2B ─────────────────────────────────────────
-  // For a head of engineering or an agency hiring a contractor into their own codebase.
-  contract: {
-    ...shared,
-    sections: methodFirst,
-    summary: `${headline} I’ve been the main engineer on a cyber-risk platform since late 2023 and set up a task board where AI agents turn cards into tested changes. I work remotely from Lithuania, inside the client’s repository and review process. ${rangeLine}`,
-    experience: [
-      radicalLead([lead.board, lead.policy, lead.aiVideo]),
-      radicalDev([dev.cyber, dev.reports, dev.clients]),
-      freelance([solo.tool, solo.ownership]),
-      frontIT([fleet.team, fleet.gps]),
-    ],
-  },
+    {
+      category: 'Agentic engineering',
+      items: ['Claude Code', 'Codex', 'MCP', 'agent skills', 'multi-agent workflows', 'AI code review'],
+    },
+    { category: 'Web and mobile', items: ['TypeScript', 'React', 'Next.js', 'Apollo GraphQL', 'React Native', 'Expo'] },
+    { category: 'Backend', items: ['Node.js', 'Express', 'MongoDB', 'REST', 'OpenAPI', 'Stripe'] },
+    {
+      category: 'DevOps and testing',
+      items: ['AWS (S3, EC2, Fargate)', 'Docker', 'GitHub Actions', 'Vercel', 'Vitest', 'Cypress', 'Playwright'],
+    },
+  ],
+  experience: [
+    {
+      role: 'Tech lead and AI engineer',
+      date: '2026 – Present',
+      company: 'Radical Company · UK · Remote · Full-time',
+      points: [
+        'Wrote the AI development policy Radical Company adopted in August 2026: which tools may see which data, an approved plan before coding and a review before any change ships.',
+        'Set up a Notion task board where AI agents build, test and document changes to an internal app. In nine days, review agents checked 82 development tasks and sent 32 back; all 32 passed after fixes. Nothing merged before its review passed and its checks were green.',
+        'Rebuilt a family AI video app as its sole engineer: a job queue across several image and video providers, a vision model that screens uploads for safety, and cost tracked per job.',
+      ],
+    },
+    {
+      role: 'Full-stack developer',
+      date: '2021 – 2026',
+      company: 'Radical Company · UK · Remote · Full-time',
+      points: [
+        'On a cyber-risk platform since 2021 and the main engineer of its frontend since late 2023, writing most of each year’s frontend changes: TypeScript, React and Apollo GraphQL, with Cypress end-to-end tests.',
+        'Built its report service on AWS Fargate: one risk assessment becomes PDF, PowerPoint and Word reports for the client’s directors, with charts rendered on the server and no browser in the container.',
+        'From 2022 to 2026, lead or sole engineer on other client projects: a working capital planning tool for a UK bank and software for several insurers, including a claims portal.',
+      ],
+    },
+    {
+      role: 'Freelance engineer',
+      date: '2023 – Present',
+      company: 'Self-employed · Lithuania · Remote',
+      points: [
+        'Sole engineer on a building-design firm’s project tracking system. Project leads report progress and outside engineers get their own view; once the owner approves the work, it calculates monthly pay and bonuses.',
+        'In November 2026 added about 240 automated tests, moved it from Node 16 to 24 and to a new server without logging anyone out, and cut its hosting cost by more than half.',
+        'Audited where AI could help the system and tested the two strongest ideas by hand on real project notes. The proposals are designed, not built. Most of the value was plain software, and I kept AI away from pay.',
+      ],
+    },
+    {
+      role: 'Mobile engineer',
+      date: '2025 – 2026',
+      company: 'FrontIT · Lithuania · Remote · Part-time',
+      points: [
+        'Worked on a React Native Android app and wrote its Kotlin modules for HERE Maps navigation and GPS.',
+        'Traced an 18-hour GPS gap to Android restarting the tracking service. Moved recovery into native code and verified it on drivers’ tablets.',
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: 'Strive',
+      meta: 'Founder · AI course builder',
+      ...productLinks.strive,
+      description:
+        'Learners upload notes, slides or recordings, and LangGraph agents build lessons, quizzes and a tutor from them. I built and run it, and track what every course costs to generate. When a better model needed about a third more tokens for the same text, I kept lesson prices the same and took the cost from my margin.',
+    },
+    {
+      name: 'Repperoni',
+      meta: 'Co-creator · Private challenges for friends',
+      ...productLinks.repperoni,
+      description:
+        'Live on Google Play and, outside the EU, the App Store. Two of us built it from September 2026: AI agents worked from our spec in Notion and wrote the code, design and documentation, and a separate agent reviewed the code. We decided what to build and tested it on our phones. It has about 1,000 automated test files.',
+    },
+    {
+      name: 'Kas pirmas',
+      meta: 'Founder · Driving theory practice',
+      ...productLinks.kasPirmas,
+      description:
+        'I built it alone and shipped it to Google Play ten weeks after the first commit: the Python content pipeline, the React Native app and an on-phone rules engine for junction questions. It works offline and shows the traffic rule behind each answer.',
+    },
+  ],
+  systemsNote:
+    'Agents write most of my code, to standards I’ve written; I test the main ones against runs without them. The agent that builds a change never approves it. Eight are public as agent skills:',
+  ...systemsLink,
+  systems: [
+    {
+      name: 'Codebase maps',
+      meta: 'wiki-system',
+      description:
+        'Shows coding agents where a feature starts and what it depends on. Used across Radical Company project workspaces. I tested its unattended GitHub Actions run in 18 failure scenarios; it ignored a prompt injection planted in the code.',
+    },
+    {
+      name: 'Standards and audits',
+      meta: 'eng-rulebook',
+      description:
+        'Engineering standards and codebase audits for coding agents. Each serious finding goes to a fresh agent to refute, and is proven with a failing test or a reproduction where one can be made.',
+    },
+    {
+      name: 'Requirements',
+      meta: 'blueprint',
+      description:
+        'Turns client notes into requirements. Each one cites its source, is marked as a default or becomes a question for the client.',
+    },
+  ],
+  education: [
+    {
+      title: 'Turing College, AI Engineering',
+      meta: '2025 · 200+ hours · LLMs, RAG and agents · certificate TC2506108004',
+    },
+  ],
+  languages: 'English (fluent), Lithuanian (native)',
 };
 
-// Default export for backwards compatibility
-export const cvData = cvVariants.general;
+// ─── Lietuvių ──────────────────────────────────────────────────
+// Written from the facts in Lithuanian, with the site's terms (lt.json): DI, not AI; product and
+// tool names in quotes in sentences, bare in lists and headings; non-breaking space in 1 000.
+
+const lt: CV = {
+  lang: 'lt',
+  labels: {
+    summary: 'Apie mane',
+    skills: 'Įgūdžiai',
+    experience: 'Patirtis',
+    projects: 'Mano produktai',
+    systems: 'Kaip dirbu su agentais',
+    education: 'Išsilavinimas ir kalbos',
+    page: ['Puslapis ', ' iš '],
+  },
+  header: { name: NAME, title: 'Techninis vadovas ir taikomojo DI inžinierius' },
+  contact: { location: 'Klaipėda, Lietuva', email: 'hello@simaszurauskas.com', ...links },
+  summary:
+    'Kuriu produktus su DI agentais ir tikrinu jų darbą prieš išleidžiant. JK programinės įrangos agentūroje „Radical Company“ vadovauju kibernetinės rizikos platformos kūrimui ir parašiau taisykles, kurių programuotojai laikosi kurdami su DI agentais. Programavimo kalba man nėra kliūtis: dažniausiai rašau „TypeScript“, esu išleidęs kodą ir su „Kotlin“, „Python“ bei PHP.',
+  skills: [
+    {
+      category: 'Taikomasis DI',
+      items: [
+        'LangGraph',
+        'LangChain',
+        'LLM API (Anthropic, OpenAI)',
+        'RAG (Pinecone)',
+        'evals',
+        'sąnaudų stebėsena',
+      ],
+    },
+    {
+      category: 'Darbas su agentais',
+      items: ['Claude Code', 'Codex', 'MCP', 'agentų įgūdžiai', 'kelių agentų darbo eigos', 'DI kodo peržiūra'],
+    },
+    {
+      category: 'Žiniatinklis ir mobilieji',
+      items: ['TypeScript', 'React', 'Next.js', 'Apollo GraphQL', 'React Native', 'Expo'],
+    },
+    { category: 'Serverio dalis', items: ['Node.js', 'Express', 'MongoDB', 'REST', 'OpenAPI', 'Stripe'] },
+    {
+      category: 'Diegimas ir testavimas',
+      items: ['AWS (S3, EC2, Fargate)', 'Docker', 'GitHub Actions', 'Vercel', 'Vitest', 'Cypress', 'Playwright'],
+    },
+  ],
+  experience: [
+    {
+      role: 'Techninis vadovas ir DI inžinierius',
+      date: 'nuo 2026 m.',
+      company: 'Radical Company · JK · nuotoliu · visu etatu',
+      points: [
+        'Parašiau DI naudojimo programuojant politiką, patvirtintą 2026 m. rugpjūtį: kokius duomenis kuriems įrankiams galima rodyti, patvirtintas planas prieš programuojant ir peržiūra prieš išleidžiant kiekvieną pakeitimą.',
+        'Sukūriau „Notion“ užduočių lentą, kurioje DI agentai kuria, testuoja ir dokumentuoja vidinės programos pakeitimus. Per devynias dienas peržiūros agentai patikrino 82 programavimo užduotis ir 32 grąžino taisyti; pataisytos visos 32 priimtos. Nė vienas pakeitimas nesujungtas, kol nepraėjo peržiūros ir patikrų.',
+        'Vienas perkūriau šeimos vaizdo įrašų programėlę su DI: užduočių eilė keliems vaizdų ir vaizdo įrašų tiekėjams, įkeltų vaizdų saugumą tikrinantis vaizdo modelis ir kiekvienos užduoties kainos stebėsena.',
+      ],
+    },
+    {
+      role: 'Full-stack programuotojas',
+      date: '2021–2026 m.',
+      company: 'Radical Company · JK · nuotoliu · visu etatu',
+      points: [
+        'Nuo 2021 m. kūriau kibernetinės rizikos platformą, nuo 2023 m. pabaigos – pagrindinis jos sąsajos („TypeScript“, „React“, „GraphQL“, „Cypress“) programuotojas, kasmet rašęs daugumą jos pakeitimų.',
+        'Sukūriau jos ataskaitų paslaugą „AWS Fargate“ aplinkoje: iš vieno rizikos vertinimo ji parengia vadovybei PDF, „PowerPoint“ ir „Word“ ataskaitas, o diagramas piešia serveryje, be naršyklės.',
+        '2022–2026 m. buvau pagrindinis ar vienintelis programuotojas kituose klientų projektuose: apyvartinių lėšų planavimo įrankis JK bankui ir programinė įranga keliems draudikams, tarp jų žalos pranešimų portalas.',
+      ],
+    },
+    {
+      role: 'Laisvai samdomas programuotojas',
+      date: 'nuo 2023 m.',
+      company: 'Savarankiška veikla · Lietuva · nuotoliu',
+      points: [
+        'Vienintelis projektavimo įmonės projektų apskaitos sistemos programuotojas. Projektų vadovai žymi atliktus darbus, išorės inžinieriai turi savo prieigą, o savininkui patvirtinus sistema apskaičiuoja atlyginimus ir premijas.',
+        '2026 m. lapkritį pridėjau apie 240 automatinių testų, perkėliau sistemą iš „Node 16“ į „Node 24“ ir į naują serverį neatjungdamas naudotojų, o prieglobos išlaidas sumažinau daugiau nei perpus.',
+        'Įvertinau, kur DI galėtų padėti sistemai, ir dvi stipriausias idėjas išbandžiau rankiniu būdu su tikrais projektų užrašais. Pasiūlymai suprojektuoti, bet neįgyvendinti. Daugiausia naudos davė įprasta programinė įranga, o atlyginimų skaičiavimą palikau be DI.',
+      ],
+    },
+    {
+      role: 'Mobiliųjų programėlių programuotojas',
+      date: '2025–2026 m.',
+      company: 'FrontIT · Lietuva · nuotoliu · puse etato',
+      points: [
+        'Kūriau „React Native“ „Android“ programėlę ir jos „Kotlin“ modulius „HERE Maps“ navigacijai ir GPS sekimui.',
+        'Nustačiau, kad 18 valandų GPS spragą sukeldavo „Android“, iš naujo paleidęs sekimo paslaugą. Atkūrimą perkėliau į savąjį kodą ir patikrinau vairuotojų planšetėse.',
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: 'Strive',
+      meta: 'Įkūrėjas · Kursų kūrimas su DI',
+      ...productLinks.strive,
+      description:
+        'Besimokantieji įkelia užrašus, skaidres ar įrašus, o „LangGraph“ agentai iš jų parengia pamokas, testus ir DI mokytoją. „Strive“ sukūriau ir prižiūriu pats, sekdamas kiekvieno kurso generavimo kainą. Kai geresniam modeliui tam pačiam tekstui prireikė maždaug trečdaliu daugiau žetonų, pamokų kainų nekeičiau, o skirtumą padengiau iš maržos.',
+    },
+    {
+      name: 'Repperoni',
+      meta: 'Bendrakūrėjas · Uždaros draugų varžybos',
+      ...productLinks.repperoni,
+      description: `Programėlė pasiekiama „Google Play“, o už ES ribų – ir „App Store“. Dviese ją kūrėme nuo 2026 m. rugsėjo: DI agentai pagal mūsų aprašą „Notion“ rašė kodą, kūrė dizainą ir dokumentaciją, o kodą peržiūrėjo atskiras agentas. Patys sprendėme, ką kurti, ir bandėme ją savo telefonuose. Ją tikrina apie 1${NBSP}000 automatinių testų failų.`,
+    },
+    {
+      name: 'Kas pirmas',
+      meta: 'Įkūrėjas · Vairavimo teorija',
+      ...productLinks.kasPirmas,
+      description:
+        'Programėlę sukūriau vienas ir „Google Play“ išleidau praėjus dešimčiai savaičių nuo pirmojo kodo: turinio rengimą su „Python“, „React Native“ programėlę ir telefone veikiantį sankryžų klausimų taisyklių variklį. Ji veikia be interneto ir prie atsakymo parodo Kelių eismo taisyklių punktą.',
+    },
+  ],
+  systemsNote:
+    'Didžiąją dalį mano kodo rašo agentai pagal mano parašytus standartus; pagrindinius išbandau lygindamas su darbu be jų. Pakeitimą sukūręs agentas jo netvirtina. Aštuoni standartai vieši kaip agentų įgūdžiai:',
+  ...systemsLink,
+  systems: [
+    {
+      name: 'Kodo žemėlapiai',
+      meta: 'wiki-system',
+      description:
+        'Įrankis programavimo agentams parodo, kur kode prasideda funkcija ir nuo ko ji priklauso. Naudojamas „Radical Company“ projektuose. Jo neprižiūrimą paleidimą per „GitHub Actions“ išbandžiau 18 gedimų scenarijų; į kodą įterptų instrukcijų jis nevykdė.',
+    },
+    {
+      name: 'Standartai ir auditai',
+      meta: 'eng-rulebook',
+      description:
+        'Inžineriniai standartai ir kodo auditai programavimo agentams. Kiekvieną rimtą radinį bando paneigti naujas agentas, o kur įmanoma, jis įrodomas nepraeinančiu testu ar atkartojimu.',
+    },
+    {
+      name: 'Reikalavimai',
+      meta: 'blueprint',
+      description:
+        'Iš kliento užrašų parengia reikalavimus. Kiekvienas jų nurodo šaltinį, yra pažymėtas kaip numatytasis arba tampa klausimu klientui.',
+    },
+  ],
+  education: [
+    {
+      title: 'DI inžinerija, „Turing College“',
+      meta: `2025 m. · 200+${NBSP}val. · kalbos modeliai, RAG ir agentai · sertifikatas TC2506108004`,
+    },
+  ],
+  languages: 'lietuvių (gimtoji), anglų (laisvai)',
+};
+
+export const cvByLang: Record<CVLang, CV> = { en, lt };
+
+export const cvLangs: Array<{ id: CVLang; label: string }> = [
+  { id: 'en', label: 'English' },
+  { id: 'lt', label: 'Lietuvių' },
+];

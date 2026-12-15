@@ -19,12 +19,21 @@ export type ProjectEntry = {
   linkUrl?: string;
 };
 
-/** The sections below the contact block, in the order a variant prints them. */
-export type SectionId = 'summary' | 'skills' | 'experience' | 'projects' | 'systems' | 'education';
+export type CVLang = 'en' | 'lt';
 
 export type CV = {
-  /** Print order of the sections. Leave it out for the default order. */
-  sections?: SectionId[];
+  lang: CVLang;
+  /** Section headings and the running footer, in the CV's language. */
+  labels: {
+    summary: string;
+    skills: string;
+    experience: string;
+    projects: string;
+    systems: string;
+    education: string;
+    /** Footer page counter: the text before the page number and between it and the page count. */
+    page: [string, string];
+  };
   header: {
     name: string;
     title: string;
@@ -32,7 +41,6 @@ export type CV = {
   contact: {
     location: string;
     email: string;
-    phone?: string;
     websiteLabel: string;
     websiteUrl: string;
     linkedinLabel: string;
@@ -40,23 +48,15 @@ export type CV = {
     githubLabel: string;
     githubUrl: string;
   };
-  skills: SkillGroup[];
-  languages: Array<{ name: string; level: string }>;
-  education: Array<{ title: string; meta: string }>;
   summary: string;
+  skills: SkillGroup[];
   experience: ExperienceEntry[];
   projects: ProjectEntry[];
-  /** My own agent skills, shown under "How I work with agents". */
-  systemsNote?: string;
-  /** The public repository the note points to, clickable in the exported PDF. */
-  systemsLinkLabel?: string;
-  systemsLinkUrl?: string;
+  /** Opens "How I work with agents" and links the public skills repository. */
+  systemsNote: string;
+  systemsLinkLabel: string;
+  systemsLinkUrl: string;
   systems: ProjectEntry[];
-};
-
-export type VariantId = 'freelance' | 'fulltime' | 'contract' | 'general' | 'public';
-
-export type CVVariant = {
-  id: VariantId;
-  label: string;
+  education: Array<{ title: string; meta: string }>;
+  languages: string;
 };

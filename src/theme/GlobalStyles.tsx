@@ -144,6 +144,13 @@ export const GlobalStyles = createGlobalStyle`
     }
   }
 
+  /* The page stays still behind an open gallery on touch screens */
+  @media (pointer: coarse) {
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+
   /* Hide reCAPTCHA badge - the footer carries the required notice */
   .grecaptcha-badge {
     display: none !important;

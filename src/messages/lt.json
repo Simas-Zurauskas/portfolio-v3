@@ -33,8 +33,7 @@
     "JUMP": "Ką esu sukūręs",
     "SKILLS": "Agentų įgūdžiai „GitHub“ saugykloje",
     "LINKS": "Vieši darbai ir profilis",
-    "ROTATE": "Trimatė skulptūra. Sukite tempdami arba rodyklių klavišais. Pradinę padėtį atkursite klavišu Home.",
-    "WORK": "Peržiūrėti darbus"
+    "ROTATE": "Trimatė skulptūra. Sukite tempdami arba rodyklių klavišais. Pradinę padėtį atkursite klavišu Home."
   },
   "Work": {
     "TITLE": "Darbai",
@@ -121,9 +120,8 @@
     "EXIT_FULL": "Išeiti iš viso ekrano režimo",
     "ZOOM": "Priartinti",
     "FIT": "Nutolinti",
-    "EXPAND": "Rodyti dar 3 projektus",
+    "EXPAND": "Rodyti daugiau projektų",
     "COLLAPSE": "Rodyti mažiau projektų",
-    "APPS": "Mobiliosios programėlės",
     "SAMPLE": "Pavyzdiniai duomenys",
     "APPROVED": "Patvirtinta",
     "PAY": "Atlyginimas",
@@ -243,7 +241,7 @@
         "text": "Domiuosi vyresniojo inžinieriaus ir techninio vadovo pareigomis. Visą patirtį rasite mano CV."
       }
     ],
-    "CV": "Atsisiųsti CV anglų kalba (PDF)",
+    "CV": "Atsisiųsti CV (PDF)",
     "OTHER": "Darbas pagal sutartį ir pareigos"
   },
   "Contact": {

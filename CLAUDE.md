@@ -6,9 +6,11 @@ Personal Workspace is the bilingual (EN/LT) portfolio website for Simas Zurauska
 
 | Resource | Description |
 |---|---|
-| [wiki/README.md](wiki/README.md) | Product overview, tech stack, repository layout, and documentation index |
-| [wiki/architecture/](wiki/architecture/) | System architecture — App Router structure, provider hierarchy, server/client boundaries |
-| [wiki/profile.md](wiki/profile.md) | Developer profile — skills, experience, industry domains, pitch assessment guide |
+| [../wiki-port/README.md](../wiki-port/README.md) | Index of the shared wiki |
+| [../wiki-port/docs/pf-me/README.md](../wiki-port/docs/pf-me/README.md) | Product overview, repository layout and documentation index |
+| [../wiki-port/ui/pf-me.md](../wiki-port/ui/pf-me.md) | Design rules for this site. Read before changing anything a visitor sees, and record new design decisions there |
+| [../wiki-port/rules/development.md](../wiki-port/rules/development.md) | Rules for working in the repo |
+| [../wiki-port/rules/public-claims.md](../wiki-port/rules/public-claims.md) | What may be said in public |
 
 > This is living documentation. It must be updated whenever significant changes are made to the codebase, APIs, integration contracts, or architecture.
 

@@ -22,7 +22,7 @@ export default async function HomeScreen({ params }: { params: Promise<{ locale:
           <AgentsSection copy={copy.Agents} skills={copy.Hero.SKILLS} />
           <SecuritySection copy={copy.Security} />
           <ExperienceSection copy={copy.Experience} />
-          <HireSection copy={copy.Hire} emailMe={copy.Nav.EMAIL_ME} />
+          <HireSection copy={copy.Hire} emailMe={copy.Nav.EMAIL_ME} locale={locale} />
           <ContactSection />
         </main>
         <Footer nav={copy.Nav} recaptcha={copy.Contact.RECAPTCHA} />

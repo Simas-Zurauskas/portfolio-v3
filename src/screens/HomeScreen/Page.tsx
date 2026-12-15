@@ -207,6 +207,9 @@ export const Page = styled.div`
     font-size: var(--small);
     font-weight: 500;
   }
+  .avatar {
+    display: none;
+  }
   .proof {
     grid-area: proof;
     max-width: 40ch;
@@ -327,12 +330,6 @@ export const Page = styled.div`
       flex: 1;
     }
   }
-  .app-track {
-    display: contents;
-  }
-  .app-choices {
-    display: none;
-  }
   .film {
     display: block;
     width: 100%;
@@ -399,7 +396,7 @@ export const Page = styled.div`
     justify-content: space-between;
     border-top: 1px solid var(--line);
   }
-  .disclosure[open] svg {
+  .disclosure[open] > summary svg {
     transform: rotate(45deg);
   }
   .disclosure p,
@@ -921,12 +918,11 @@ export const Page = styled.div`
     h1 {
       letter-spacing: -0.03em;
     }
-    h2,
-    .apps-title,
-    .other h3 {
-      font-size: clamp(28px, 7.7vw, 36px);
+    /* Three clear levels: section, project, row. */
+    h2 {
+      font-size: clamp(32px, 9vw, 42px);
       margin-bottom: 24px;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.035em;
     }
     header {
       min-height: 60px;
@@ -960,31 +956,31 @@ export const Page = styled.div`
     .menu:not([open]) summary > span:last-child {
       display: none;
     }
-    header:has(details[open])::before {
-      content: '';
-      position: absolute;
-      inset: 100% 0 auto;
-      height: 100dvh;
-      background: rgb(12 13 16 / 38%);
-    }
+    /* Full screen. The large viewport height covers the strip behind Safari's floating toolbar, and
+       the bottom padding keeps the last row above it. Nav.tsx locks the page behind. */
     .menu-panel {
       position: absolute;
       inset: 100% 0 auto;
-      max-height: calc(100dvh - 60px);
+      height: calc(100lvh - 60px);
+      display: flex;
+      flex-direction: column;
       overflow-y: auto;
       overscroll-behavior: contain;
       background: var(--paper);
-      padding: 8px var(--gutter) max(16px, env(safe-area-inset-bottom));
-      border-bottom: var(--rule);
+      padding: 12px var(--gutter) calc(100lvh - 100dvh + max(20px, env(safe-area-inset-bottom)));
     }
     .menu nav {
       display: grid;
-      margin-bottom: 16px;
+      margin-bottom: auto;
+      padding-bottom: 24px;
     }
     .menu nav a {
-      min-height: clamp(44px, 7svh, 60px);
-      font-size: clamp(22px, 6vw, 28px);
+      min-height: clamp(44px, 8svh, 72px);
+      font-size: clamp(26px, 7.4vw, 34px);
+      font-weight: 500;
       letter-spacing: -0.03em;
+    }
+    .menu nav a + a {
       border-top: var(--rule);
     }
     .menu nav a:last-child {
@@ -1029,9 +1025,9 @@ export const Page = styled.div`
     }
     .opening {
       grid-template-columns: auto 1fr;
-      grid-template-areas: 'role role' 'title title' 'art art' 'proof proof' 'actions jump' 'reach reach';
-      padding-block: clamp(18px, 3.2svh, 32px) 36px;
-      row-gap: 12px;
+      grid-template-areas: 'role role' 'title title' 'proof proof' 'actions actions' 'reach reach';
+      padding-block: clamp(24px, 5svh, 44px) 40px;
+      row-gap: 16px;
       min-height: 0;
     }
     .role {
@@ -1041,61 +1037,46 @@ export const Page = styled.div`
     .proof {
       max-width: 42ch;
       line-height: 1.4;
+      margin-top: 6px;
     }
     .reach {
       font-size: 15px;
       margin-top: 2px;
     }
+    /* Portrait phones open on type alone: the sculpture would push Email me below the first screen. */
     .sculpture {
-      grid-area: art;
-      position: relative;
-      top: auto;
-      transform: none;
-      width: 100%;
-      height: clamp(190px, min(85vw, 43svh), 384px);
+      display: none;
     }
-    .email-action,
-    .jump {
+    .email-action {
       font-size: 16px;
-      margin-block: 6px 0;
-    }
-    .jump {
-      grid-area: jump;
-      font-weight: 500;
-      justify-self: center;
-      gap: 10px;
+      margin-block: 10px 0;
     }
     .primary {
       min-height: 50px;
       padding: 10px 24px;
       gap: 12px;
     }
+    /* An ink rule opens every section; light rules only divide what is inside one. */
     .chapter {
-      scroll-margin-top: 40px;
-    }
-    #work {
-      border-top: var(--rule);
+      border-top: 1px solid var(--ink);
       border-bottom: none;
-      padding-top: 32px;
+      padding-block: 24px 72px;
     }
     .projects {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
-      margin-bottom: 32px;
+      margin-bottom: 0;
     }
     article,
     article.lead {
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
-      padding-bottom: 32px;
+      padding-bottom: 36px;
       width: 100%;
     }
     article.lead .film,
     article.lead .caption {
       grid-area: auto;
-    }
-    article:last-child {
-      padding-bottom: 0;
     }
     article + article {
       padding-top: 18px;
@@ -1110,13 +1091,14 @@ export const Page = styled.div`
       max-width: none;
     }
     .caption h3,
-    .projects .row h3 {
-      font-size: clamp(27px, 7.6vw, 36px);
-      margin-bottom: 10px;
-      letter-spacing: -0.035em;
+    .projects .row h3,
+    .other h3 {
+      font-size: clamp(24px, 6.6vw, 30px);
+      margin-bottom: 8px;
+      letter-spacing: -0.028em;
     }
     .meta {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .caption .disclosure,
     #work-cyber-platform .disclosure {
@@ -1135,6 +1117,9 @@ export const Page = styled.div`
     }
     .resources {
       gap: 0 18px;
+    }
+    .resources a {
+      min-width: 44px;
     }
     .gallery-link:not(.preview) {
       margin-left: auto;
@@ -1155,7 +1140,7 @@ export const Page = styled.div`
       gap: 16px;
     }
     .row {
-      padding-block: 28px;
+      padding-block: 36px;
     }
     #work-internal-tool > .tool-side {
       max-width: none;
@@ -1167,22 +1152,14 @@ export const Page = styled.div`
       margin-top: 22px;
     }
     #work-cyber-platform {
-      padding-bottom: 26px;
-      gap: 12px;
+      padding-bottom: 20px;
+      gap: 0;
     }
     .row hgroup p {
-      margin: 0;
-    }
-    .apps-title {
-      border-top: var(--rule);
-      padding-top: 28px;
-      margin-bottom: 6px;
+      margin: 0 0 4px;
     }
     .other {
-      padding-top: 24px;
-    }
-    .other h3 {
-      margin-bottom: 8px;
+      padding-top: 36px;
     }
     .other-note {
       margin-bottom: 20px;
@@ -1205,27 +1182,24 @@ export const Page = styled.div`
     .other details:not([open]) summary span:nth-child(2) {
       display: none;
     }
-    .other summary span:last-child {
-      font-size: 24px;
-    }
-    .other details[open] summary span:last-child {
-      transform: rotate(45deg);
-    }
     .brief {
       gap: 20px;
     }
     .brief h2 {
       margin-bottom: 14px;
     }
-    .brief dl div {
+    .brief dl div,
+    .consulting > div > dl div {
       border-top: 1px solid var(--line);
-      padding-top: 16px;
+      padding-top: 18px;
     }
-    .brief dl div + div {
-      margin-top: 16px;
-      padding-top: 16px;
+    .brief dl div + div,
+    .consulting > div > dl div + div {
+      margin-top: 18px;
+      padding-top: 18px;
     }
-    .brief dd {
+    .brief dd,
+    .consulting dd {
       font-size: 16px;
     }
     .profile {
@@ -1243,11 +1217,6 @@ export const Page = styled.div`
     .consulting > div {
       max-width: none;
     }
-    #experience,
-    #hire {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
     .profile .disclosure,
     .consulting .compact .disclosure {
       margin-bottom: 0;
@@ -1257,15 +1226,18 @@ export const Page = styled.div`
       border: 0;
       padding: 0;
     }
+    /* Contact starts right below, with the address and the form. */
     .consulting .primary {
-      margin-top: 24px;
-      font-size: 16px;
+      display: none;
+    }
+    .consulting .disclosure {
+      margin-block: 18px 0;
     }
     .consulting .compact .disclosure {
       margin-top: 0;
     }
     #contact {
-      padding-bottom: 32px;
+      padding-bottom: 48px;
     }
     .get-in-touch {
       gap: 22px;
@@ -1305,6 +1277,7 @@ export const Page = styled.div`
       border-radius: 8px;
     }
     footer {
+      border-top: var(--rule);
       padding-block: 24px max(24px, env(safe-area-inset-bottom));
       gap: 10px 24px;
     }
@@ -1342,10 +1315,7 @@ export const Page = styled.div`
       scroll-margin-top: 74px;
     }
     .chapter {
-      scroll-margin-top: 44px;
-    }
-    #work {
-      scroll-margin-top: 52px;
+      scroll-margin-top: 60px;
     }
   }
   @media (min-width: 681px) and (max-width: 900px) {
@@ -1375,61 +1345,21 @@ export const Page = styled.div`
       aspect-ratio: 1;
       max-width: 425px;
     }
-    .app-choices {
-      display: flex;
-      margin-bottom: 8px;
-      border-bottom: var(--rule);
+    /* The square films carry their own space around the devices. */
+    .film {
+      margin-bottom: -16px;
     }
-    .app-choices button {
-      flex: 1;
-      justify-content: center;
-      min-height: 48px;
-      font-size: 17px;
-      color: var(--dim);
+    article.lead .film {
+      margin-top: -22px;
     }
-    .app-choices button[aria-pressed='true'] {
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 2px var(--accent);
+    article + article {
+      padding-top: 0;
     }
-    @media (forced-colors: active) {
-      .app-choices button[aria-pressed='true'] {
-        border-bottom: 3px solid Highlight;
-      }
-    }
-    .app-track {
-      display: flex;
-      width: calc(100% + 2 * var(--gutter));
-      margin-inline: calc(-1 * var(--gutter));
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .app-track .app-panel {
-      scroll-margin-top: 118px;
-      flex: 0 0 100%;
-      padding: 0 var(--gutter) 6px;
-      border: none;
-      scroll-snap-align: start;
-    }
-    .app-panel .caption h3 {
-      display: none;
-    }
-    .app-panel .meta {
-      font-size: 23px;
-      color: var(--ink);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .app-panel .resources {
+    .caption .resources {
       justify-content: space-between;
       column-gap: 8px;
     }
-    .app-panel .resources a svg {
+    .caption .resources a svg {
       display: none;
     }
     .app-panel .gallery-link:not(.preview) {
@@ -1476,15 +1406,13 @@ export const Page = styled.div`
       row-gap: 14px;
     }
     .sculpture {
+      display: block;
       grid-area: art;
       position: relative;
       width: 100%;
       height: min(40vw, 72svh);
       top: auto;
       transform: none;
-    }
-    .jump {
-      display: none;
     }
     .proof {
       padding-right: 10px;
@@ -1503,6 +1431,12 @@ export const Page = styled.div`
     .menu nav {
       grid-template-columns: 1fr 1fr;
       column-gap: 24px;
+    }
+    .menu nav a {
+      font-size: 24px;
+    }
+    .menu nav a:nth-child(2) {
+      border-top: 0;
     }
     dialog[open] {
       display: grid;
@@ -1584,9 +1518,38 @@ export const Page = styled.div`
       column-gap: 16px;
     }
   }
+  /* Portrait phones, where the sculpture is hidden: the person and the promise carry the opening. */
+  @media (max-width: 559px), (max-width: 680px) and (min-height: 501px) {
+    .opening .role {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+    }
+    .avatar {
+      display: block;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+    /* The same portrait and name open the page here. */
+    .profile {
+      display: block;
+    }
+    .profile figure,
+    .profile-name {
+      display: none;
+    }
+    #offer span:last-child {
+      color: var(--accent);
+    }
+  }
   @media (max-height: 660px) and (max-width: 559px) {
     .opening {
-      grid-template-areas: 'role role' 'title title' 'proof proof' 'actions jump' 'reach reach' 'art art';
+      grid-template-areas: 'role role' 'title title' 'proof proof' 'actions actions' 'reach reach';
       row-gap: 10px;
       padding-bottom: 16px;
     }

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { Messages } from '@/messages';
 import { EMAIL, SKILLS, LINKEDIN } from '@/conf';
@@ -10,7 +11,10 @@ export function Hero({ hero, nav }: Props) {
   return (
     <>
       <section className="opening" aria-labelledby="offer">
-        <p className="role">{nav.ROLE}</p>
+        <p className="role">
+          <Image className="avatar" unoptimized src="/images/simas-avatar.jpg" width={96} height={96} alt="" />
+          {nav.ROLE}
+        </p>
         <h1 id="offer">
           <span>{hero.TITLE[0]}</span> <span>{hero.TITLE[1]}</span>
         </h1>
@@ -19,9 +23,6 @@ export function Hero({ hero, nav }: Props) {
         <a className="primary email-action" href={'mailto:' + EMAIL}>
           {nav.EMAIL_ME}
           <ArrowUpRight />
-        </a>
-        <a className="compact jump" href="#work">
-          {hero.WORK} <ArrowDown />
         </a>
         <p className="reach">{hero.REACH}</p>
       </section>

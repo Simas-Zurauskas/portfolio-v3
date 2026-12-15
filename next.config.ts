@@ -4,6 +4,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 const nextConfig: NextConfig = {
+  // Used only by the dev-only CV PDF route; keep it out of the server bundle.
+  serverExternalPackages: ['puppeteer-core'],
   compiler: {
     styledComponents: true,
   },
