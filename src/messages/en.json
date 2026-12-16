@@ -166,7 +166,7 @@
       },
       {
         "title": "Tested against attack",
-        "text": "Before I trust an agent to run unattended, I test it on failure cases, including instructions planted in the code it reads to try to take it over. It ignored them."
+        "text": "Before I trust an agent to run unattended, I test it on failure cases, including instructions planted in the code it reads to try to take it over."
       },
       {
         "title": "The law, not just the code",
@@ -241,7 +241,7 @@
         "text": "I’m open to senior engineering and tech lead roles. My CV has the full history."
       }
     ],
-    "CV": "Download my CV (PDF)",
+    "CV": "Download my CV",
     "OTHER": "Contract work and roles"
   },
   "Contact": {

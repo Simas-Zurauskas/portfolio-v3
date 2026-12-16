@@ -166,7 +166,7 @@
       },
       {
         "title": "Išbandyta prieš atakas",
-        "text": "Prieš leisdamas agentui dirbti be priežiūros, išbandau jį nesėkmės atvejais, tarp jų su instrukcijomis, įterptomis į jo skaitomą kodą, kad juo būtų galima perimti valdymą. Agentas jų nepaisė."
+        "text": "Prieš leisdamas agentui dirbti be priežiūros, išbandau jį nesėkmės atvejais, tarp jų su instrukcijomis, įterptomis į jo skaitomą kodą, kad juo būtų galima perimti valdymą."
       },
       {
         "title": "Įstatymas, ne tik kodas",
@@ -241,7 +241,7 @@
         "text": "Domiuosi vyresniojo inžinieriaus ir techninio vadovo pareigomis. Visą patirtį rasite mano CV."
       }
     ],
-    "CV": "Atsisiųsti CV (PDF)",
+    "CV": "Atsisiųsti CV",
     "OTHER": "Darbas pagal sutartį ir pareigos"
   },
   "Contact": {
