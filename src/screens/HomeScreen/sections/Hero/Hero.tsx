@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Messages } from '@/messages';
 import { EMAIL, SKILLS, LINKEDIN } from '@/conf';
 import { External } from '../../Shared';
@@ -27,10 +27,6 @@ export function Hero({ hero, nav }: Props) {
         <p className="reach">{hero.REACH}</p>
       </section>
       <nav className="links" aria-label={hero.LINKS}>
-        <a href="#work">
-          {hero.JUMP}
-          <ArrowDown />
-        </a>
         <External href={SKILLS}>{hero.SKILLS}</External>
         <External href={LINKEDIN}>LinkedIn</External>
       </nav>

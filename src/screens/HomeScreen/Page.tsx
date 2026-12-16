@@ -183,8 +183,7 @@ export const Page = styled.div`
     font-size: 18px;
     border-radius: 50%;
   }
-  .direct,
-  .links a:first-child {
+  .direct {
     font-weight: 600;
   }
   .menu {
