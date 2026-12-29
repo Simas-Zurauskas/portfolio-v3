@@ -1,7 +1,7 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Techninis vadovas ir taikomojo DI inžinierius",
-    "DESCRIPTION": "Simas Žurauskas kuria programas ir dirbtinio intelekto (DI) funkcijas su DI agentais ir patikrina jų darbą prieš išleidžiant. Dirba su įmonėmis Lietuvoje ir užsienyje."
+    "DESCRIPTION": "Simas Žurauskas kuria ir diegia patikimus dirbtinio intelekto (DI) sprendimus. Dirba su įmonėmis Lietuvoje ir užsienyje."
   },
   "Nav": {
     "WORK": "Darbai",
@@ -25,10 +25,10 @@
   },
   "Hero": {
     "TITLE": [
-      "Kuriu produktus su DI agentais",
-      "ir tikrinu jų darbą prieš išleidžiant."
+      "Kuriu ir diegiu patikimus",
+      "DI sprendimus."
     ],
-    "PROOF": "Agentai rašo kodą pagal mano parengtus ir išbandytus standartus. Jų darbą peržiūri atskiras agentas, o ką išleisti, sprendžiu aš.",
+    "PROOF": "Integruoju DI į naujas programas ir jau veikiančias įmonių sistemas, o prieš diegimą kruopščiai testuoju. Taip pat įvertinu, kur DI neatsipirktų. Tokius sprendimus kūriau teisės paslaugų, personalo atrankos, projektavimo ir kitoms įmonėms, o programinę įrangą – JK bankui ir kelioms draudimo bendrovėms. Plėtoju ir savo platformą „Strive“, kurioje kursus parengia DI.",
     "REACH": "Gyvenu Klaipėdoje. Dirbu su įmonėmis Lietuvoje ir užsienyje, dažniausiai nuotoliu.",
     "SKILLS": "Agentų įgūdžiai „GitHub“ saugykloje",
     "LINKS": "Vieši darbai ir profilis",
@@ -50,8 +50,8 @@
         "title": "Repperoni",
         "category": "Uždaros draugų varžybos",
         "text": "Draugai uždaroje grupėje varžosi, kas padarys daugiau atsispaudimų ar perskaitys daugiau puslapių. Kiekvienas įrašas iškart atnaujina grupės rezultatų lentelę.",
-        "detail": "Patys dviese rinkomės funkcijas ir bandėme jas savo telefonuose. Ekranus kūrė ir kodą rašė DI agentai, o jų darbą tikrino atskiras agentas. Nuo pirmojo kodo iki išleidimo praėjo maždaug mėnuo, o dabar programėlę tikrina apie 1 000 automatinių testų failų.",
-        "summary": "Programėlę dviese sukūrėme su DI agentais maždaug per mėnesį. Draugai varžosi uždarose grupėse ir po kiekvieno įrašo mato, kaip keičiasi rezultatai.",
+        "detail": "Patys dviese rinkomės funkcijas ir bandėme jas savo telefonuose. Ekranus kūrė ir kodą rašė DI agentai, o jų darbą tikrino atskiras agentas. Pirmieji bandytojai programėlę gavo maždaug po mėnesio, o „Google Play“ ji pasirodė po dešimties savaičių. Dabar ją tikrina apie 1 000 automatinių testų failų.",
+        "summary": "Programėlę sukūrėme dviese su DI agentais, o pirmieji bandytojai ją gavo maždaug po mėnesio. Draugai varžosi uždarose grupėse ir po kiekvieno įrašo mato, kaip keičiasi rezultatai.",
         "note": "Kaip ją kūrė DI agentai",
         "more": "Patys rinkomės funkcijas ir bandėme jas savo telefonuose. Ekranus kūrė ir kodą rašė DI agentai, o jų darbą tikrino atskiras agentas. Dabar programėlę tikrina apie 1 000 automatinių testų failų."
       },
@@ -67,7 +67,7 @@
       "tool": {
         "title": "Vidaus sistema pagal užsakymą",
         "text": "Projektavimo įmonei sukūriau projektų apskaitos sistemą ir nuo 2023 m. esu vienintelis jos programuotojas. Kai savininkas patvirtina projektų vadovų pažymėtus darbus, sistema pagal įmonės taisykles apskaičiuoja mėnesio atlyginimus ir premijas.",
-        "detail": "Ką kurti toliau, sprendžiame kartu su savininku, o naujas versijas ir priežiūrą rūpinuosi aš. Šį rudenį pridėjau automatinius testus ir perkėliau sistemą į naują serverį bei „Node 24“, neatjungdamas nė vieno naudotojo.",
+        "detail": "Ką kurti toliau, sprendžiame kartu su savininku, o naujomis versijomis ir priežiūra rūpinuosi aš. Prieš diegdamas DI, dvi stipriausias idėjas rankiniu būdu išbandžiau su tikrais projektų užrašais, o atlyginimų skaičiavimą palikau be DI. Šį rudenį pridėjau automatinius testus ir perkėliau sistemą į naują serverį bei „Node 24“, neatjungdamas nė vieno naudotojo.",
         "gallery": "Peržiūrėti ekranų pavyzdžius",
         "summary": "Projektavimo įmonei sukūriau projektų apskaitos sistemą. Kai savininkas patvirtina projektų vadovų pažymėtus darbus, ji pagal įmonės taisykles apskaičiuoja atlyginimus ir premijas.",
         "heading": "Projektų ir atlyginimų apskaita",
@@ -75,19 +75,27 @@
       },
       "risk": {
         "title": "Kibernetinės rizikos platforma",
-        "role": "Esu pagrindinis platformos programuotojas. Šį darbą dirbu visu etatu JK programinės įrangos kūrimo agentūroje.",
+        "role": "Esu pagrindinis platformos naudotojo sąsajos programuotojas. Šį darbą dirbu visu etatu JK programinės įrangos kūrimo agentūroje.",
         "text": "Šia platforma saugumo komandos įvertina, kurie kibernetiniai incidentai jų organizacijai kainuotų brangiausiai. Valdyba gali palyginti, kiek kainuotų siūlomos apsaugos priemonės ir kiek metinių nuostolių jos padėtų išvengti.",
         "detail": "Sukūriau jos ataskaitų paslaugą: iš vieno rizikos vertinimo ji parengia valdybai PDF, „PowerPoint“ ir „Word“ ataskaitas. Pasikeitus įverčiui, komanda jį pataiso vienoje vietoje.",
         "summary": "Sukūriau jos ataskaitų paslaugą: iš vieno rizikos vertinimo ji parengia valdybai PDF, „PowerPoint“ ir „Word“ ataskaitas. Pasikeitus įverčiui, jį pakanka pataisyti vienoje vietoje.",
-        "context": "Pagrindinis programuotojas, dirbu visu etatu",
+        "context": "Pagrindinis sąsajos programuotojas, dirbu visu etatu",
         "topic": "Ką daro platforma"
       }
     },
     "MORE": "Kiti projektai",
     "ITEMS": [
       {
-        "title": "Vaizdo įrašų generavimas su DI",
-        "text": "Būdamas vienintelis programuotojas, perkūriau šeimos vaizdo įrašų programėlę ir prijungiau kelių tiekėjų DI vaizdų ir vaizdo įrašų modelius. Vaizdo modelis įkomponuoja veikėją į naudotojo nuotrauką ir patikrina, ar įkelti vaizdai saugūs, o aš stebiu, kiek kainuoja kiekviena užduotis."
+        "title": "Teisės paslaugų įmonės pokalbių robotas",
+        "text": "Teisės paslaugų įmonei sukūriau pokalbių robotą, kuris atsako į žmonių klausimus apie teisę. Jis jau veikia, bet dėl konfidencialumo sutarties negaliu nei įvardyti įmonės, nei jo parodyti."
+      },
+      {
+        "title": "CV agentas atrankų agentūrai",
+        "text": "Personalo atrankos agentūrai sukūriau agentą. Atrankos specialistas įkelia kandidato CV, o agentas perrašo jį agentūros formatu. Specialistas gali paprašyti pataisymų ir parsisiųsti agentūros stiliaus PDF."
+      },
+      {
+        "title": "Šeimos vaizdo įrašų programėlė",
+        "text": "Šeima įkelia nuotrauką ir gauna vaizdo įrašą su veikėju. Programėlę perkūriau dirbdamas visu etatu. Ji naudoja kelių tiekėjų DI vaizdų ir vaizdo įrašų modelius, patikrina, ar įkeltos nuotraukos saugios, ir fiksuoja, kiek kainuoja sukurti kiekvieną vaizdo įrašą."
       },
       {
         "title": "Asmeninės pasakų knygelės",
@@ -134,12 +142,12 @@
     "INTRO": "Didžiąją dalį mano kodo rašo agentai. Ką kurti, sprendžiu aš, ir aš patvirtinu, kas išleidžiama.",
     "ITEMS": [
       {
-        "title": "Rašytas standartas kiekvienam etapui",
-        "text": "Nuo reikalavimų iki išleidimo agentai laikosi mano parašytų instrukcijų. Daugumą jų išbandau lygindamas su darbu be jų, o jei pakeitimas pablogina rezultatą, jį atšaukiu. Aštuonios instrukcijos yra viešos „GitHub“ saugykloje, su testais, kurie paleidžiami kiekvienai naujai versijai."
+        "title": "Išbandau ir agentų instrukcijas",
+        "text": "Prieš pasikliaudamas instrukcijomis, dažniausiai duodu agentams tas pačias užduotis su jomis ir be jų. Per vieną bandymą agentai su instrukcijomis įvykdė 23 iš 24 reikalavimų, be jų – 17. Jei pakeitimas rezultatą pablogina, jo atsisakau. Septyni instrukcijų rinkiniai yra viešoje „GitHub“ saugykloje."
       },
       {
-        "title": "Kiekvieną svarbų pakeitimą tikrina antras agentas",
-        "text": "Agentas, kuris sukūrė pakeitimą, pats jo netvirtina. Prieš sujungiant kodą naujas agentas patikrina, ar pakeitimas atitinka reikalavimą. „Repperoni“ kiekvieną pakeitimą peržiūrėjo atskiras agentas, o kiekvieną versiją bandėme savo telefonuose."
+        "title": "Paskutinis tikrinu pats",
+        "text": "Pirmiausia paleidžiami automatiniai testai. Tada kitas agentas patikrina, ar padaryta tai, ko prašyta, o jei yra dizaino maketas, atskiras įrankis palygina su juo ekraną. Galiausiai atsidarau produktą ir pats išbandau, kas nauja."
       },
       {
         "title": "Modelis tik ten, kur jo reikia",
@@ -149,19 +157,11 @@
   },
   "Security": {
     "TITLE": "Saugumas",
-    "INTRO": "DI agentas yra naujas kelias į jūsų sistemas: per tai, ką jis skaito, kokius raktus turi ir ką jam leidžiama daryti. Šiuos kelius uždarau prieš paleisdamas agentą.",
+    "INTRO": "DI agentą gali suklaidinti tai, ką jis perskaito, pavyzdžiui, dokumente paslėptas nurodymas, ir niekas negali pažadėti, kad taip nenutiks. Todėl prieš prijungdamas agentą prie jūsų sistemų su jumis sutariu, ką jis gali skaityti, ką keisti ir kada pirmiausia turi atsiklausti jūsų.",
     "ITEMS": [
       {
         "title": "Sistema saugumo komandoms",
-        "text": "Esu pagrindinis programuotojas platformoje, kuria saugumo komandos vertina kibernetinę riziką ir teikia ataskaitas valdybai."
-      },
-      {
-        "title": "Sutartos ribos",
-        "text": "Prieš prijungiant agentą prie jūsų sistemų, sutariame, kokius duomenis jis galės skaityti, ką galės keisti ir kada turės prašyti jūsų leidimo."
-      },
-      {
-        "title": "Duomenys lieka jūsų",
-        "text": "Agentas gali veikti jūsų pačių debesijos paskyroje ir turėti tik tas teises, dėl kurių sutarėme."
+        "text": "Esu pagrindinis sąsajos programuotojas platformoje, kuria saugumo komandos vertina kibernetinę riziką ir teikia ataskaitas valdybai."
       },
       {
         "title": "Išbandyta prieš atakas",
@@ -179,7 +179,7 @@
     "SIDE": "Taip pat kuriu ir prižiūriu savo produktus: „Strive“ iš užrašų parengia mokymosi kursą, „Kas pirmas“ – vairavimo teorijos programėlė, kurią sukūriau vienas, o „Repperoni“ sukūrėme su partneriu ir DI agentais. Su „Strive“ išmokau skaičiuoti, kiek modelis kainuoja vienam kursui ir vienam besimokančiajam.",
     "STACK": {
       "title": "Ką naudoju",
-      "text": "Programavimo kalba man nėra kliūtis, tačiau dažniausiai rašau „TypeScript“ ir naudoju „React“, „Next.js“, „React Native“, „Node.js“ bei AWS. DI projektams naudoju „LangGraph“, „Anthropic“ ir „OpenAI“ API. Esu išleidęs kodą ir su „Kotlin“, „Python“ bei PHP."
+      "text": "Programavimo kalba man nėra kliūtis, tačiau dažniausiai rašau „TypeScript“ ir naudoju „React“, „Next.js“, „React Native“, „Node.js“ bei AWS. DI projektams naudoju „LangGraph“, RAG su „Pinecone“, vertinimo testus (angl. evals), „Anthropic“ ir „OpenAI“ API. Esu išleidęs kodą ir su „Kotlin“, „Python“ bei PHP."
     },
     "EDUCATION": {
       "title": "DI inžinerija, „Turing College“",
@@ -195,8 +195,8 @@
     "OFFERS_LABEL": "Kokių darbų imuosi",
     "OFFERS": [
       {
-        "title": "Produktas nuo pradžios iki galo",
-        "text": "Interneto ir mobiliosios programos, serverio dalis ir jose veikiantis DI, iki pat paleidimo, kaip su „Kas pirmas“."
+        "title": "Visas produktas",
+        "text": "Sukuriu interneto ar mobiliąją programą, serverio dalį bei reikalingas DI funkcijas ir viską paleidžiu. „Strive“ taip sukūriau vienas ir prižiūriu iki šiol."
       },
       {
         "title": "DI agentas užduočiai, kurią jūsų komanda jau atlieka",
@@ -207,8 +207,8 @@
         "text": "Tokia pati sąranga, kokią naudoju savo produktams: rašyti standartai, kodo žemėlapiai, antras agentas, tikrinantis kiekvieną svarbų pakeitimą, ir mokymai jūsų programuotojams."
       },
       {
-        "title": "Peržiūra prieš kuriant",
-        "text": "Peržiūriu DI darbo eigą, agentų parašytą kodą arba jo saugumą ir pasakau, ką taisyti pirmiausia."
+        "title": "Patarimas prieš kuriant",
+        "text": "Pasižiūriu, kaip dirba jūsų komanda, ir raštu išdėstau, kur DI padėtų, kur ne, kaip patikrintume, ar jis veikia, ir kiek kainuotų jį naudoti. Jei jau ką nors sukūrėte, galiu tai peržiūrėti."
       }
     ],
     "TERMS_LABEL": "Kaina, teisės į kodą ir priežiūra",
@@ -227,7 +227,7 @@
       },
       {
         "title": "Priežiūra",
-        "text": "Jei reikia, po paleidimo prižiūriu sistemą ir rengiu naujas versijas."
+        "text": "Po paleidimo galiu toliau taisyti klaidas ir rengti naujas versijas. Jei norėsite sistemą prižiūrėti patys, galime sutarti dėl jos perdavimo kartu su testais ir agentų instrukcijomis."
       }
     ],
     "WAYS": [

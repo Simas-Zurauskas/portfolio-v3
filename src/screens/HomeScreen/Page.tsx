@@ -88,6 +88,12 @@ export const Page = styled.div`
     display: block;
     text-wrap: balance;
   }
+  /* Each half of the headline stays on one line beside the sculpture. */
+  @media (min-width: 901px) {
+    h1 span {
+      white-space: nowrap;
+    }
+  }
   h2 {
     font-size: clamp(34px, 3.05vw, 52px);
     margin-bottom: clamp(24px, 2.7vw, 46px);

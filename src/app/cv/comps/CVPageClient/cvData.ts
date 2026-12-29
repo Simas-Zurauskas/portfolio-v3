@@ -19,7 +19,8 @@ import type { CV, CVLang } from './types';
 //   commits in 2024-2026; under half of the whole platform's; none in its AI engine).
 // - Video app: no import count (the only figure is a full backup), no handover date (not confirmed).
 // - Client work ended in 2026 (bank) and 2025 (insurers): past tense, never "led", never names.
-// - Design firm: never named, never "payroll". Its AI proposals are designed, not built; no model ran.
+// - Design firm: never named, never "payroll". The owner says AI in it is live (2026-12-29); which
+//   feature is not recorded, so do not describe one. The audit's screens are designs.
 // - Strive: the newer model costs the same per token but needs about a third more tokens.
 // - Repperoni: Google Play since 4 December 2026, App Store outside the EU; agents worked from the
 //   spec in Notion, not from a task board. About 1,000 test files.
@@ -66,7 +67,7 @@ const en: CV = {
   header: { name: NAME, title: 'Tech lead and applied AI engineer' },
   contact: { location: 'Klaipėda, Lithuania', email: 'hello@simaszurauskas.com', ...links },
   summary:
-    'I build products with AI agents and check their work before it ships. At Radical Company, a UK software agency, I lead development of a cyber-risk platform and wrote the rules our engineers follow when they build with AI agents. I’m language-agnostic and work mainly in TypeScript; I’ve also shipped Kotlin, Python and PHP.',
+    'I design and build reliable AI systems, including a live legal chatbot for a law firm and an agent that rewrites candidates’ CVs for a recruitment agency. At Radical Company, a UK software agency, I lead development of a cyber-risk platform and wrote the rules our engineers follow when they build with AI agents. I’m language-agnostic and work mainly in TypeScript; I’ve also shipped Kotlin, Python and PHP.',
   skills: [
     {
       category: 'Applied AI',
@@ -91,7 +92,7 @@ const en: CV = {
       points: [
         'Wrote the AI development policy Radical Company adopted in August 2026: which tools may see which data, an approved plan before coding and a review before any change ships.',
         'Set up a Notion task board where AI agents build, test and document changes to an internal app. In nine days, review agents checked 82 development tasks and sent 32 back; all 32 passed after fixes. Nothing merged before its review passed and its checks were green.',
-        'Rebuilt a family AI video app as its sole engineer: a job queue across several image and video providers, a vision model that screens uploads for safety, and cost tracked per job.',
+        'Rebuilt a family AI video app: a job queue across several image and video providers, a vision model that screens uploads for safety, and cost tracked per job.',
       ],
     },
     {
@@ -101,7 +102,7 @@ const en: CV = {
       points: [
         'On a cyber-risk platform since 2021 and the main engineer of its frontend since late 2023, writing most of each year’s frontend changes: TypeScript, React and Apollo GraphQL, with Cypress end-to-end tests.',
         'Built its report service on AWS Fargate: one risk assessment becomes PDF, PowerPoint and Word reports for the client’s directors, with charts rendered on the server and no browser in the container.',
-        'From 2022 to 2026, lead or sole engineer on other client projects: a working capital planning tool for a UK bank and software for several insurers, including a claims portal.',
+        'From 2022 to 2026, main or sole engineer on other client projects: a working capital planning tool for a UK bank and software for several insurers, including a claims portal.',
       ],
     },
     {
@@ -111,7 +112,7 @@ const en: CV = {
       points: [
         'Sole engineer on a building-design firm’s project tracking system. Project leads report progress and outside engineers get their own view; once the owner approves the work, it calculates monthly pay and bonuses.',
         'In November 2026 added about 240 automated tests, moved it from Node 16 to 24 and to a new server without logging anyone out, and cut its hosting cost by more than half.',
-        'Audited where AI could help the system and tested the two strongest ideas by hand on real project notes. The proposals are designed, not built. Most of the value was plain software, and I kept AI away from pay.',
+        'Added AI to the system after auditing where it could help and testing the two strongest ideas by hand on real project notes. Kept AI away from pay, and used plain software where it did the job better.',
       ],
     },
     {
@@ -148,7 +149,7 @@ const en: CV = {
     },
   ],
   systemsNote:
-    'Agents write most of my code, to standards I’ve written; I test the main ones against runs without them. The agent that builds a change never approves it. Eight are public as agent skills:',
+    'Agents write most of my code, to standards I’ve written; I test the main ones against runs without them. The agent that builds a change never approves it. Seven are public as agent skills:',
   ...systemsLink,
   systems: [
     {
@@ -197,7 +198,7 @@ const lt: CV = {
   header: { name: NAME, title: 'Techninis vadovas ir taikomojo DI inžinierius' },
   contact: { location: 'Klaipėda, Lietuva', email: 'hello@simaszurauskas.com', ...links },
   summary:
-    'Kuriu produktus su DI agentais ir tikrinu jų darbą prieš išleidžiant. JK programinės įrangos agentūroje „Radical Company“ vadovauju kibernetinės rizikos platformos kūrimui ir parašiau taisykles, kurių programuotojai laikosi kurdami su DI agentais. Programavimo kalba man nėra kliūtis: dažniausiai rašau „TypeScript“, esu išleidęs kodą ir su „Kotlin“, „Python“ bei PHP.',
+    'Kuriu ir diegiu patikimus DI sprendimus. Teisės paslaugų įmonei sukūriau jau veikiantį pokalbių robotą, personalo atrankos agentūrai – kandidatų CV perrašantį agentą. JK programinės įrangos agentūroje „Radical Company“ vadovauju kibernetinės rizikos platformos kūrimui ir parašiau taisykles, kurių programuotojai laikosi kurdami su DI agentais. Programavimo kalba man nėra kliūtis: dažniausiai rašau „TypeScript“, esu išleidęs kodą ir su „Kotlin“, „Python“ bei PHP.',
   skills: [
     {
       category: 'Taikomasis DI',
@@ -232,7 +233,7 @@ const lt: CV = {
       points: [
         'Parašiau DI naudojimo programuojant politiką, patvirtintą 2026 m. rugpjūtį: kokius duomenis kuriems įrankiams galima rodyti, patvirtintas planas prieš programuojant ir peržiūra prieš išleidžiant kiekvieną pakeitimą.',
         'Sukūriau „Notion“ užduočių lentą, kurioje DI agentai kuria, testuoja ir dokumentuoja vidinės programos pakeitimus. Per devynias dienas peržiūros agentai patikrino 82 programavimo užduotis ir 32 grąžino taisyti; pataisytos visos 32 priimtos. Nė vienas pakeitimas nesujungtas, kol nepraėjo peržiūros ir patikrų.',
-        'Vienas perkūriau šeimos vaizdo įrašų programėlę su DI: užduočių eilė keliems vaizdų ir vaizdo įrašų tiekėjams, įkeltų vaizdų saugumą tikrinantis vaizdo modelis ir kiekvienos užduoties kainos stebėsena.',
+        'Perkūriau šeimos vaizdo įrašų programėlę su DI: užduočių eilė keliems vaizdų ir vaizdo įrašų tiekėjams, įkeltų vaizdų saugumą tikrinantis vaizdo modelis ir kiekvienos užduoties kainos stebėsena.',
       ],
     },
     {
@@ -252,7 +253,7 @@ const lt: CV = {
       points: [
         'Vienintelis projektavimo įmonės projektų apskaitos sistemos programuotojas. Projektų vadovai žymi atliktus darbus, išorės inžinieriai turi savo prieigą, o savininkui patvirtinus sistema apskaičiuoja atlyginimus ir premijas.',
         '2026 m. lapkritį pridėjau apie 240 automatinių testų, perkėliau sistemą iš „Node 16“ į „Node 24“ ir į naują serverį neatjungdamas naudotojų, o prieglobos išlaidas sumažinau daugiau nei perpus.',
-        'Įvertinau, kur DI galėtų padėti sistemai, ir dvi stipriausias idėjas išbandžiau rankiniu būdu su tikrais projektų užrašais. Pasiūlymai suprojektuoti, bet neįgyvendinti. Daugiausia naudos davė įprasta programinė įranga, o atlyginimų skaičiavimą palikau be DI.',
+        'Įdiegiau sistemoje DI: pirmiausia įvertinau, kur jis galėtų padėti, ir dvi stipriausias idėjas rankiniu būdu išbandžiau su tikrais projektų užrašais. Atlyginimų skaičiavimą palikau be DI.',
       ],
     },
     {
@@ -288,7 +289,7 @@ const lt: CV = {
     },
   ],
   systemsNote:
-    'Didžiąją dalį mano kodo rašo agentai pagal mano parašytus standartus; pagrindinius išbandau lygindamas su darbu be jų. Pakeitimą sukūręs agentas jo netvirtina. Aštuoni standartai vieši kaip agentų įgūdžiai:',
+    'Didžiąją dalį mano kodo rašo agentai pagal mano parašytus standartus; pagrindinius išbandau lygindamas su darbu be jų. Pakeitimą sukūręs agentas jo netvirtina. Septyni standartai vieši kaip agentų įgūdžiai:',
   ...systemsLink,
   systems: [
     {

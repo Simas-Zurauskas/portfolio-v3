@@ -1,7 +1,7 @@
 {
   "Meta": {
     "TITLE": "Simas Žurauskas | Tech lead and applied AI engineer",
-    "DESCRIPTION": "Tech lead and applied AI engineer in Lithuania. I build apps and AI features with AI agents, check their work before it ships, and work remotely with UK, EU and US teams."
+    "DESCRIPTION": "Tech lead and applied AI engineer in Lithuania. I design and build reliable AI systems, in new apps and in software companies already use, and work remotely with UK, EU and US teams."
   },
   "Nav": {
     "WORK": "Work",
@@ -25,10 +25,10 @@
   },
   "Hero": {
     "TITLE": [
-      "I build products with AI agents",
-      "and check their work before it ships."
+      "I design and build",
+      "reliable AI systems."
     ],
-    "PROOF": "Agents write the code to standards I’ve written and tested. A separate agent reviews their work, and I decide what ships.",
+    "PROOF": "I add AI to new apps and to the systems companies already run, test it thoroughly before launch, and advise where it wouldn’t pay off. I’ve done this for a law firm, a recruitment agency, a design firm and others. I’ve also built software for a UK bank and several insurers, and I run Strive, my own AI course builder.",
     "REACH": "Based in Klaipėda, Lithuania. Available for remote work with UK, EU and US teams.",
     "SKILLS": "Agent skills on GitHub",
     "LINKS": "Public work and profile",
@@ -50,8 +50,8 @@
         "title": "Repperoni",
         "category": "Private challenges for friends",
         "text": "Friends compete to see who can do the most push-ups or read the most pages. Every entry updates the group’s scoreboard in real time.",
-        "detail": "Two of us chose the features and tested them on our phones. AI agents designed the screens and wrote the code, and a separate agent reviewed their work. It went from first commit to release in about a month, and it now runs on about 1,000 automated test files.",
-        "summary": "Two of us built Repperoni with AI agents in about a month. Friends compete in private challenges and see the scores change with every entry.",
+        "detail": "Two of us chose the features and tested them on our phones. AI agents designed the screens and wrote the code, and a separate agent reviewed their work. The first testers had it in about a month, and it was on Google Play after ten weeks. It now has about 1,000 automated test files.",
+        "summary": "Two of us built Repperoni with AI agents, and the first testers had it in about a month. Friends compete in private challenges and see the scores change with every entry.",
         "note": "How AI agents built it",
         "more": "We chose the features and tested them on our phones. AI agents designed the screens and wrote the code, and a separate agent reviewed their work. The app now runs on about 1,000 automated test files."
       },
@@ -67,7 +67,7 @@
       "tool": {
         "title": "Custom internal tool",
         "text": "I built a project tracking system for a building-design firm and have been its sole developer since 2023. Once the owner approves the work project leads report, it calculates monthly pay and bonuses by the firm’s own rules.",
-        "detail": "The owner and I decide what to build next, and I handle releases and support. This autumn I added automated tests and moved it to a new server and Node 24 without logging anyone out.",
+        "detail": "The owner and I decide what to build next, and I handle releases and support. Before adding AI, I tried the two strongest ideas by hand on real project notes, and I kept it away from pay. This autumn I added automated tests and moved it to a new server and Node 24 without logging anyone out.",
         "gallery": "View sample screens",
         "summary": "I built a project tracking system for a building-design firm. Once the owner approves the work project leads report, it calculates pay and bonuses by the firm’s own rules.",
         "heading": "Project and pay tracking",
@@ -75,19 +75,27 @@
       },
       "risk": {
         "title": "Cyber-risk platform",
-        "role": "I’m the platform’s main engineer, in my full-time role at a UK software agency.",
+        "role": "I’m the main engineer on the platform’s frontend, in my full-time role at a UK software agency.",
         "text": "Security teams use the platform to identify which cyber incidents could cost their organisation the most. The board can weigh the cost of new safeguards against the losses they could prevent each year.",
         "detail": "I built its report service: one risk assessment becomes the board’s PDF, PowerPoint and Word reports. When an estimate changes, the team updates it once.",
         "summary": "I built its report service: one risk assessment becomes the board’s PDF, PowerPoint and Word reports. When an estimate changes, the team updates it once.",
-        "context": "Main engineer, in my full-time role",
+        "context": "Main frontend engineer, in my full-time role",
         "topic": "What the platform does"
       }
     },
     "MORE": "More projects",
     "ITEMS": [
       {
-        "title": "AI video generation",
-        "text": "As its sole engineer, I rebuilt a family video app around several AI image and video providers. A vision model places the character in the user’s photo and screens uploads for safety, and I track what each job costs."
+        "title": "Law firm chatbot",
+        "text": "I built a chatbot for a law firm that answers people’s questions about the law. It’s live, but it’s under NDA, so I can’t name the firm or show it."
+      },
+      {
+        "title": "CV agent for recruiters",
+        "text": "I built an agent for a recruitment agency. A recruiter uploads a candidate’s CV and the agent rewrites it in the agency’s format. The recruiter can ask for changes, then export a branded PDF."
+      },
+      {
+        "title": "Family video app",
+        "text": "Families upload a photo and get back a video with a character in it. I rebuilt the app in my full-time role. It uses several AI image and video providers, screens uploads for safety and records what each video costs to make."
       },
       {
         "title": "Personalised storybooks",
@@ -134,12 +142,12 @@
     "INTRO": "Agents write most of my code. I decide what gets built, and I approve what ships.",
     "ITEMS": [
       {
-        "title": "A written standard for each stage",
-        "text": "From requirements to release, agents follow instructions I’ve written. I test most of them against runs without them, and when a change loses, I roll it back. Eight are public on GitHub, with tests that run on every release."
+        "title": "I test the instructions the agents follow",
+        "text": "Before I rely on a set of instructions, I usually run the same tasks with it and without it. In one test, the agents passed 23 of 24 checks with it and 17 without. If a change makes the results worse, I drop it. Seven sets are public on GitHub."
       },
       {
-        "title": "A second agent checks every change that matters",
-        "text": "The agent that builds a change never approves it. A fresh one checks it against the requirement before it can merge. On Repperoni, a separate agent reviewed every change and we tested each release on our own phones."
+        "title": "I check it myself last",
+        "text": "Automated tests run first. Then a second agent checks the change against what was asked for, and where there’s a design, a script compares the screen with it. After that I open the product and try the feature myself."
       },
       {
         "title": "No model where it doesn’t belong",
@@ -149,19 +157,11 @@
   },
   "Security": {
     "TITLE": "Security",
-    "INTRO": "An AI agent is a new way into your systems: through what it reads, the keys it holds and what it’s allowed to do. I close those doors before it goes live.",
+    "INTRO": "An agent can be tricked by something it reads, like an instruction hidden in a document, and nobody can promise it won’t be. So before it touches your systems, we agree what it can read, what it can change and when it has to ask you first.",
     "ITEMS": [
       {
         "title": "Built for security teams",
-        "text": "I’m the main engineer on a platform security teams use to measure their cyber risk and report it to the board."
-      },
-      {
-        "title": "Agreed limits",
-        "text": "Before an agent touches your systems, we settle what it can read, what it can change and when it needs your approval."
-      },
-      {
-        "title": "Your data stays yours",
-        "text": "An agent can run inside your own cloud account, with only the access we agreed."
+        "text": "I’m the main frontend engineer on a platform security teams use to measure their cyber risk and report it to the board."
       },
       {
         "title": "Tested against attack",
@@ -179,7 +179,7 @@
     "SIDE": "I also build and run my own products: Strive, an AI course builder; Kas pirmas, a driving theory app I built alone; and Repperoni, built with a partner and AI agents. Strive is where I learned to measure what a model costs, per course and per learner.",
     "STACK": {
       "title": "Tools I use",
-      "text": "I’m language-agnostic and work mainly in TypeScript: React, Next.js, React Native, Node.js and AWS. For AI I use LangGraph and the Anthropic and OpenAI APIs. I’ve also shipped code in Kotlin, Python and PHP."
+      "text": "I’m language-agnostic, but most of my work is in TypeScript: React, Next.js, React Native, Node.js and AWS. For AI I use LangGraph, RAG with Pinecone, evals, and the Anthropic and OpenAI APIs. I’ve also shipped code in Kotlin, Python and PHP."
     },
     "EDUCATION": {
       "title": "AI engineering, Turing College",
@@ -195,8 +195,8 @@
     "OFFERS_LABEL": "What I take on",
     "OFFERS": [
       {
-        "title": "A product, built end to end",
-        "text": "Web, mobile, backend and the AI inside them, taken through launch, as I did with Kas pirmas."
+        "title": "A whole product",
+        "text": "I build the web or mobile app, the backend and the AI in it, and get it live. That’s how I made Strive, on my own, and I still run it."
       },
       {
         "title": "An AI agent in a task your team already does",
@@ -207,8 +207,8 @@
         "text": "The setup I use on my own products: written standards, codebase maps, a second agent checking every change that matters, and training for your developers."
       },
       {
-        "title": "A review before you build",
-        "text": "I review an AI workflow, agent-written code or how secure it is, and tell you which fixes to make first."
+        "title": "Advice before you build",
+        "text": "I look at how your team works and write down where AI would help, where it wouldn’t, how we’d check it works and what it would cost to run. If you’ve already built something, I can review that instead."
       }
     ],
     "TERMS_LABEL": "Pricing, ownership and support",
@@ -227,7 +227,7 @@
       },
       {
         "title": "After launch",
-        "text": "I can stay on for fixes and further releases."
+        "text": "I can stay on for fixes and new releases. If you’d rather run it yourselves, we can agree a handover, with its tests and the instructions the agents use."
       }
     ],
     "WAYS": [
